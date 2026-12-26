@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]') && !contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]') && !contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]') && !contains(github.event.head_commit.message, '[dasheng-premium-r6]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -2293,3 +2293,298 @@ jobs:
           compression-level: 0
           retention-days: 5
           if-no-files-found: error
+
+  dasheng-premium-r6:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[dasheng-premium-r6]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    permissions:
+      contents: read
+      actions: read
+    env:
+      TMB_BLENDER_VERSION: '5.3.1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/game-production/
+            /tools/qa/
+      - uses: actions/download-artifact@v4
+        with:
+          name: wk-dasheng-r3-editable-cd3d2f7b016c5b965f7b4492febf09a485c72a83
+          run-id: 51727165192
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/dasheng-master
+      - uses: actions/download-artifact@v4
+        with:
+          name: blackmyth-conversion-efa5063d7fc808e89187f8961810ad8571d73d7b
+          run-id: 51708430931
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/wk-conversion
+      - uses: actions/download-artifact@v4
+        with:
+          name: blackmyth-wk-nlt-motion-eceb6c672584f17b5eafb6da07ba6d18336ddc1f
+          run-id: 51713860220
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/wk-motion
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/shared-blender-531
+          key: tmb-blender-linux-x64-5.3.1-32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe-v1
+      - name: Restore pinned tools (no private OAuth required)
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/dasheng-r6"
+          mkdir -p "$O"
+          echo '{"status":"R5_STARTED_PENDING_REVIEW"}' > "$O/receipt.json"
+          export GAME_TOOLCHAIN_HOME="$RUNNER_TEMP/tmb-toolchain"
+          export TMB_BLENDER_ARCHIVE_DIR="$RUNNER_TEMP/shared-blender-531"
+          echo "GAME_TOOLCHAIN_HOME=$GAME_TOOLCHAIN_HOME" >> "$GITHUB_ENV"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri libgl1 libegl1 libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 python3-pil python3-numpy ffmpeg
+          bash tools/game-production/blender-install.sh
+          echo '32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe  blender-5.3.1-linux-x64.tar.xz' | (cd "$GAME_TOOLCHAIN_HOME/downloads" && sha256sum --check --strict)
+          python3 -m py_compile tools/game-production/character-studio/blackmyth_dasheng_premium_r51.py tools/game-production/character-studio/blackmyth_dasheng_premium_codec_r5.py tools/game-production/character-studio/blackmyth_dasheng_premium_prepare_r5.py
+      - name: Bake only new original-source clips with unchanged grip gates
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/dasheng-r6"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("tools/game-production/character-studio/blackmyth_dasheng_premium_r51.py")
+          s=p.read_text()
+          def rep(a,b):
+              global s
+              assert s.count(a)==1,a
+              s=s.replace(a,b)
+          rep(next(l for l in s.splitlines() if l.startswith("clips={")),'clips={"attack_q3":("AS_Wukong_V3_q3",None),"staff_skill":("AS_Wukong_V2_potiangun_01",None),"hair_spell":("AS_Wukong_chuimaoshu_01",None)}')
+          rep('first=motion/"Wukong"/(clips["idle"][0]+".psa")','first=motion/"Wukong"/"AS_Wukong_stand01.psa"')
+          a=s.index("# Retain each fully passing clip;")
+          b=s.index("# Build editable original-rig action candidates",a)
+          s=s[:a]+'''r["baseline_sprite_count"]=184
+          r["delta_only"]=True
+          r["accepted_gate_clips"]=list(data)
+          r["running_clip_available"]=False
+          if not data:
+           r["status"]="R6_NO_NEW_CLIP_PASSED";r["geometry_rig_uv_weight_after"]=sig();save();sys.exit(0)
+          save()
+          '''+s[b:]
+          rep('k,sc,end=data["idle"];pose(k[0],sc[0])','k,sc,end=next(iter(data.values()));pose(k[0],sc[0])')
+          s=s.replace("Dasheng_R51_staff_candidate.blend","Dasheng_R6_delta_staff_candidate.blend").replace('"Dasheng_R5_"+key','"Dasheng_R6_"+key')
+          rep('r["status"]="R51_RAW_SPRITES_RENDERED_VISUAL_PENDING" if r["combat_eligible"] else "R51_PARTIAL_MOTION_RENDERED_ATTACK_BLOCKED";save()','r["status"]="R6_NEW_SPRITES_RENDERED_VISUAL_PENDING";save()')
+          target=p.with_name("blackmyth_dasheng_premium_r6_generated.py")
+          compile(s,str(target),"exec")
+          target.write_text(s)
+          PY
+          "$GAME_TOOLCHAIN_HOME/bin/blender" -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P "tools/game-production/character-studio/blackmyth_dasheng_premium_r6_generated.py" -- "$RUNNER_TEMP/dasheng-master/WK_Dasheng_R3_review.blend" "$RUNNER_TEMP/wk-motion" "$RUNNER_TEMP/wk-conversion" "$O"
+      - name: Encode only completed delta clips
+        if: always()
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/dasheng-r6"
+          if test -s "$O/motion_manifest_raw.json"; then
+            /usr/bin/python3 "tools/game-production/character-studio/blackmyth_dasheng_premium_codec_r5.py" "$O"
+          fi
+      - name: Seal delta and editable master separately
+        if: always()
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/dasheng-r6"
+          mkdir -p "$O" "$RUNNER_TEMP/r6-master"
+          if test -s "$O/Dasheng_R6_delta_staff_candidate.blend"; then
+            mv "$O/Dasheng_R6_delta_staff_candidate.blend" "$RUNNER_TEMP/r6-master/"
+            cp -r "$O/weapon_cache" "$RUNNER_TEMP/r6-master/"
+            cp "$O/motion_receipt.json" "$RUNNER_TEMP/r6-master/"
+            python3 "tools/game-production/character-studio/blackmyth_native_recovery_r2.py" seal "$RUNNER_TEMP/r6-master" "tools/game-production/character-studio/wk_r2_review_public.pem" "$RUNNER_TEMP/r6-master.cms"
+          fi
+          python3 "tools/game-production/character-studio/blackmyth_native_recovery_r2.py" seal "$O" "tools/game-production/character-studio/wk_r2_review_public.pem" "$RUNNER_TEMP/dasheng-r6.cms"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dasheng-r6-delta-sealed-${{ github.sha }}
+          path: ${{ runner.temp }}/dasheng-r6.cms
+          retention-days: 5
+          if-no-files-found: error
+      - name: Split sealed master into verified bounded parts
+        if: always()
+        id: splitmaster
+        run: |
+          python3 - <<'PY'
+          import os,pathlib,hashlib,json
+          t=pathlib.Path(os.environ["RUNNER_TEMP"]);p=t/"r6-master.cms";o=t/"r6-master-parts";o.mkdir(exist_ok=True)
+          rows=[]
+          if p.is_file():
+              with p.open("rb") as f:
+                  while b:=f.read(48*1024*1024):
+                      q=o/("part-%02d.bin"%(len(rows)+1));q.write_bytes(b)
+                      rows.append({"name":q.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()})
+              assert len(rows)<=18
+              (o/"manifest.json").write_text(json.dumps({"sha256":hashlib.file_digest(p.open("rb"),"sha256").hexdigest(),"parts":rows,"sealed":True},indent=2))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("parts="+str(len(rows))+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && steps.splitmaster.outputs.parts != '0' }}
+        with:
+          name: dasheng-r6-master-manifest-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/manifest.json
+          retention-days: 5
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 1 }}
+        with:
+          name: dasheng-r6-master-01-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-01.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 2 }}
+        with:
+          name: dasheng-r6-master-02-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-02.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 3 }}
+        with:
+          name: dasheng-r6-master-03-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-03.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 4 }}
+        with:
+          name: dasheng-r6-master-04-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-04.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 5 }}
+        with:
+          name: dasheng-r6-master-05-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-05.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 6 }}
+        with:
+          name: dasheng-r6-master-06-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-06.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 7 }}
+        with:
+          name: dasheng-r6-master-07-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-07.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 8 }}
+        with:
+          name: dasheng-r6-master-08-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-08.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 9 }}
+        with:
+          name: dasheng-r6-master-09-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-09.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 10 }}
+        with:
+          name: dasheng-r6-master-10-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-10.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 11 }}
+        with:
+          name: dasheng-r6-master-11-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-11.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 12 }}
+        with:
+          name: dasheng-r6-master-12-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-12.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 13 }}
+        with:
+          name: dasheng-r6-master-13-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-13.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 14 }}
+        with:
+          name: dasheng-r6-master-14-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-14.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 15 }}
+        with:
+          name: dasheng-r6-master-15-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-15.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 16 }}
+        with:
+          name: dasheng-r6-master-16-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-16.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 17 }}
+        with:
+          name: dasheng-r6-master-17-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-17.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.splitmaster.outputs.parts != '' && fromJSON(steps.splitmaster.outputs.parts) >= 18 }}
+        with:
+          name: dasheng-r6-master-18-${{ github.sha }}
+          path: ${{ runner.temp }}/r6-master-parts/part-18.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - name: Gate complete q3 delta (not runtime acceptance)
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os,json,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"dasheng-r6"
+          r=json.loads((p/"motion_receipt.json").read_text())
+          m=json.loads((p/"motion_manifest.json").read_text())
+          print("R6_DELTA_STATUS",r["status"],{k:len(v["frames"]) for k,v in m["clips"].items()})
+          assert len(m["clips"]["attack_q3"]["frames"])==62
+          assert r["geometry_rig_uv_weight_before"]==r["geometry_rig_uv_weight_after"]
+          assert all(x["visible_rgba_exact"] for v in m["clips"].values() for x in v["frames"])
+          PY
