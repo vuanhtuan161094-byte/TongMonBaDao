@@ -148,5 +148,47 @@
     },
     "beauty": "OPEN",
     "rollout": false
+  },
+  "premium_composition": {
+    "status": "SOURCE_CANDIDATE_NATIVE_PENDING",
+    "intake_head": "82c606c4ea269159777d9d0fbcfd0728263824be",
+    "baseline": {
+      "run": 51898443581,
+      "job": 160456005118,
+      "artifact": 17892608782,
+      "source": "3bc51ead1720e5a01190ff748f1f20d04099ca98",
+      "drive_id": "1XQ4sFJFgjiP2SsNZn5UMGBlBYFNZhtv6",
+      "sha256": "a755098f6a528df10016d9ab7c1ddcdc491029186570dd9b1d029e67977b5ff5",
+      "scope": "native facility review only",
+      "png_count": 3
+    },
+    "design": {
+      "window": [
+        48,
+        28,
+        1184,
+        664
+      ],
+      "overview_product_px": 200,
+      "metric_rail": true,
+      "overview_facility_illustration": false,
+      "bottom_cards": [
+        "furnace",
+        "crew",
+        "jobs"
+      ],
+      "other_tabs_art": [
+        352,
+        166
+      ],
+      "recipe_button_width": 224
+    },
+    "consumer_blob": "6ac203b729c9209192ee34a9569fe30aa85585d5",
+    "profile": "Celestial only; Imperial and release unchanged by design",
+    "commands": "existing recipe, crew, tab and production callbacks",
+    "new_artwork": 0,
+    "canonical_map": false,
+    "web": false,
+    "beauty": "OPEN"
   }
 }

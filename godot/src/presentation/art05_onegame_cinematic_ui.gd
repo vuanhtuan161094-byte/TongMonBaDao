@@ -811,6 +811,7 @@ func _facility_apply_tab() -> void:
                 overview_action.text = "Giao dịch  ›"
     else:
         _fg_restore_artwork()
+    _cj18_composition_geometry(overview)
     _fg06_utility_summary(overview)
     _facility_actions_sync()
     _ir02_sync_receipt_notice(overview and dashboard)
@@ -904,9 +905,14 @@ func _facility_fullscreen_reflow() -> void:
     if cj02_ornament != null:
         cj02_ornament.hide()
     building_operation_panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
-    building_operation_panel.position = Vector2.ZERO
-    building_operation_panel.size = Vector2(1280,720)
+    building_operation_panel.position = Vector2(48,28) if _cj18_composition_active() else Vector2.ZERO
+    building_operation_panel.size = Vector2(1184,664) if _cj18_composition_active() else Vector2(1280,720)
     building_operation_panel.z_index = 90
+    for key in ["BuildingOperationArtFrame","FacilityArtworkCaption","FacilitySectionTitle"]:
+        var restored := building_operation_panel.get_node_or_null(key) as Control
+        if restored != null and restored.has_meta("cj18_overview_hidden"):
+            restored.show()
+            restored.remove_meta("cj18_overview_hidden")
     var shell_style := IMPERIAL_UI02.surface_style("shell")
     shell_style.set_corner_radius_all(0)
     shell_style.set_border_width_all(0)
@@ -1044,6 +1050,167 @@ func _facility_fullscreen_reflow() -> void:
 # UI03: structured read-only dashboards for the five production facilities.
 # Existing state, selection signals, upgrade/production controls and receipt
 # ownership are deliberately untouched. No values are baked into the artwork.
+# Review-only geometry, using the existing dashboard and native controls.
+func _cj18_composition_geometry(overview: bool) -> void:
+    var rail := building_operation_panel.get_node_or_null("AlchemyMetricRail") as Panel
+    var cards := building_operation_panel.get_node_or_null("AlchemyPilotBottomCards") as Control
+    if not _cj18_composition_active():
+        if rail != null:
+            rail.hide()
+        if cards != null:
+            cards.hide()
+        return
+    var close := building_operation_panel.get_node_or_null("CloseBuildingOperation") as Button
+    if close != null:
+        close.position = Vector2(982,18)
+        close.size = Vector2(174,44)
+    var rule := building_operation_panel.get_node_or_null("FacilityHeaderRule") as ColorRect
+    if rule != null:
+        rule.size.x = 1136
+    var surface := building_operation_panel.get_node_or_null("FacilityReadingSurface") as Panel
+    if surface != null:
+        surface.position = Vector2(24,198) if overview else Vector2(392,198)
+        surface.size = Vector2(1136,440) if overview else Vector2(768,440)
+    for key in ["BuildingOperationArtFrame","FacilityArtworkCaption","FacilitySectionTitle"]:
+        var control := building_operation_panel.get_node_or_null(key) as Control
+        if control == null:
+            continue
+        if overview:
+            if control.visible:
+                control.set_meta("cj18_overview_hidden",true)
+            control.hide()
+        else:
+            control.show()
+            if control.has_meta("cj18_overview_hidden"):
+                control.remove_meta("cj18_overview_hidden")
+            match key:
+                "BuildingOperationArtFrame":
+                    control.position = Vector2(24,214)
+                    control.size = Vector2(352,166)
+                "FacilityArtworkCaption":
+                    control.position = Vector2(24,384)
+                    control.size = Vector2(352,28)
+                "FacilitySectionTitle":
+                    control.position = Vector2(406,203)
+                    control.size = Vector2(730,31)
+    if building_operation_metrics != null:
+        if rail == null:
+            rail = Panel.new()
+            rail.name = "AlchemyMetricRail"
+            rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            building_operation_panel.add_child(rail)
+            building_operation_panel.move_child(rail,building_operation_metrics.get_index())
+        rail.position = Vector2(24,128)
+        rail.size = Vector2(1136,64)
+        rail.add_theme_stylebox_override("panel",CJ02_LIVING.native_metric_style(_review_art_profile()))
+        rail.show()
+        var count := maxi(1,building_operation_metrics.get_child_count())
+        var width := floorf((1104.0-float(count-1)*6.0)/float(count))
+        building_operation_metrics.position = Vector2(40,128)
+        building_operation_metrics.add_theme_constant_override("separation",6)
+        for child in building_operation_metrics.get_children():
+            var metric := child as PanelContainer
+            if metric == null:
+                continue
+            metric.custom_minimum_size = Vector2(width,64)
+            var inset := StyleBoxFlat.new()
+            inset.bg_color = Color.TRANSPARENT
+            inset.border_color = Color("9ab7b6")
+            inset.border_width_right = 1 if metric.get_index() < count-1 else 0
+            inset.content_margin_left = 9
+            inset.content_margin_right = 9
+            inset.content_margin_top = 9
+            inset.content_margin_bottom = 6
+            metric.add_theme_stylebox_override("panel",inset)
+        building_operation_metrics.size = Vector2(1104,64)
+    var scroll := building_operation_panel.get_node_or_null("FacilityDashboard") as ScrollContainer
+    if scroll != null:
+        scroll.position = Vector2(36,204)
+        scroll.size = Vector2(1112,230 if not building_management_feedback.is_empty() else 250)
+        if scroll.get_child_count() > 0 and scroll.get_child(0) is Control:
+            (scroll.get_child(0) as Control).custom_minimum_size.x = 1082
+    var feedback := building_operation_panel.get_node_or_null("FacilityDashboardFeedback") as Label
+    if feedback != null:
+        feedback.position = Vector2(36,438) if overview else Vector2(406,604)
+        feedback.size = Vector2(1112,24) if overview else Vector2(730,28)
+    var crew := building_operation_panel.get_node_or_null("FacilityDashboardCrew") as Panel
+    if crew != null:
+        crew.position = Vector2(412,464) if overview else Vector2(24,420)
+        crew.size = Vector2(352,166)
+        if crew.get_child_count() > 0 and crew.get_child(0) is Control:
+            (crew.get_child(0) as Control).size = Vector2(332,154)
+    if cards != null:
+        cards.visible = overview and cards.get_child_count() > 0
+    building_operation_scroll.position = Vector2(406,242)
+    building_operation_scroll.size = Vector2(740,386)
+    building_operation_content.custom_minimum_size.x = 710
+    building_management_container.custom_minimum_size.x = 710
+    building_operation_live_panel.position = Vector2(404,242)
+    building_operation_live_panel.size = Vector2(744,386)
+    building_operation_live_scroll.size = Vector2(740,378)
+    building_operation_live_content.custom_minimum_size.x = 700
+
+func _cj18_build_status_cards(site: BuildingState) -> void:
+    var rail := building_operation_panel.get_node_or_null("AlchemyPilotBottomCards") as Control
+    if rail == null:
+        rail = Control.new()
+        rail.name = "AlchemyPilotBottomCards"
+        rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        building_operation_panel.add_child(rail)
+    _facility_dash_clear(rail)
+    rail.position = Vector2(36,464)
+    rail.size = Vector2(1112,166)
+    if site == null:
+        rail.hide()
+        return
+    var system := BuildingSystem.new()
+    var jobs := system.alchemy_jobs(state,site)
+    var assigned := system.assigned_worker_ids(state,site)
+    var furnace := _facility_dash_card(rail)
+    var furnace_frame := furnace.get_parent() as PanelContainer
+    furnace_frame.name = "AlchemyPilotWorkStatus"
+    furnace_frame.position = Vector2.ZERO
+    furnace_frame.size = Vector2(360,166)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation",12)
+    furnace.add_child(row)
+    _facility04_picture(row,_cj01_texture("icon_alchemy"),Vector2(72,72))
+    var detail := VBoxContainer.new()
+    detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    row.add_child(detail)
+    _facility_dash_label(detail,"Lò đan",19)
+    var active := site.status == BuildingSystem.STATUS_ACTIVE
+    var status := _facility_dash_label(detail,"Hoạt động" if active else "Tạm dừng",17,Color("235b4d") if active else Color("a33d32"))
+    status.tooltip_text = "Trạng thái công trình; không đồng nghĩa đang có mẻ sản xuất."
+    _facility_dash_label(detail,"%d / %d suất" % [assigned.size(),system.worker_slots(site)],14)
+    var manage := Button.new()
+    manage.text = "Điều hành"
+    manage.custom_minimum_size.y = 48
+    _facility04_action_skin(manage,false)
+    manage.pressed.connect(_facility_set_tab.bind(1))
+    furnace.add_child(manage)
+    var batches := _facility_dash_card(rail)
+    var batch_frame := batches.get_parent() as PanelContainer
+    batch_frame.name = "AlchemyPilotBatchStatus"
+    batch_frame.position = Vector2(744,0)
+    batch_frame.size = Vector2(368,166)
+    var batch_row := HBoxContainer.new()
+    batch_row.add_theme_constant_override("separation",12)
+    batches.add_child(batch_row)
+    _facility04_picture(batch_row,IMPERIAL_UI02.texture("resources/jade_pills"),Vector2(68,68))
+    var batch_detail := VBoxContainer.new()
+    batch_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    batch_row.add_child(batch_detail)
+    _facility_dash_label(batch_detail,"Mẻ luyện đan",18)
+    _facility_dash_label(batch_detail,str(jobs.size()),30)
+    var open := Button.new()
+    open.text = "Xem tình trạng"
+    open.custom_minimum_size.y = 48
+    _facility04_action_skin(open,false)
+    open.pressed.connect(_facility_set_tab.bind(2))
+    batches.add_child(open)
+    rail.visible = _facility_tab_index == 0
+
 func _facility_dashboard_enabled() -> bool:
     return selected_building in [
         SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,
@@ -2495,6 +2662,9 @@ func _alchemy_pilot_recipe_action(parent: Node) -> void:
         _neo_review_button(controls,true,false,false)
         if _cj01_active() and _cj01_texture("icon_recipe") != null:
             controls.icon = _cj01_texture("icon_recipe")
+    if _cj18_composition_active():
+        controls.custom_minimum_size = Vector2(224,48)
+        controls.clip_text = false
     controls.pressed.connect(_ir04_open_recipe_controls)
     parent.add_child(controls)
 
@@ -2518,6 +2688,9 @@ const UI_ART_PROFILE = preload("res://src/presentation/uiux/ui_art_profile.gd")
 
 func _cj01_active() -> bool:
     return OS.is_debug_build() and selected_building == SectMapPresentation.DEST_ALCHEMY_HALL and OS.get_environment("TMB_ALCHEMY_UI_DIRECTION").strip_edges().to_lower() in ["celestial","imperial_profile"]
+
+func _cj18_composition_active() -> bool:
+    return _cj01_active() and OS.get_environment("TMB_ALCHEMY_UI_DIRECTION").strip_edges().to_lower() == "celestial"
 
 func _review_art_profile() -> UI_ART_PROFILE:
     return CJ02_LIVING.review_profile(OS.get_environment("TMB_ALCHEMY_UI_DIRECTION").strip_edges().to_lower())
@@ -2677,7 +2850,8 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
     var reveal := HBoxContainer.new()
     reveal.add_theme_constant_override("separation",18 if direction == "modern" else 14)
     product.add_child(reveal)
-    var icon_extent := Vector2(112,112) if direction == "modern" or contemporary else (Vector2(84,84) if direction == "ink" else Vector2(96,96))
+    var premium_composition := _cj18_composition_active()
+    var icon_extent := Vector2(200,200) if premium_composition else (Vector2(112,112) if direction == "modern" or contemporary else (Vector2(84,84) if direction == "ink" else Vector2(96,96)))
     var image := _facility04_picture(reveal,_production_raster_texture(output),icon_extent)
     image.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     if _cj01_active():
@@ -2704,23 +2878,39 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
         title_ink = Color("173a36")
         data_ink = Color("244c4d")
         secondary_ink = Color("345657")
-    _facility_dash_label(description,"ĐAN PHƯƠNG ĐANG CHỌN",12,accent)
-    var title := _facility_dash_label(description,output_name,26 if direction == "modern" or contemporary else 22,title_ink)
+    var heading_parent: VBoxContainer = description
+    if premium_composition:
+        var heading_row := HBoxContainer.new()
+        heading_row.add_theme_constant_override("separation",12)
+        description.add_child(heading_row)
+        heading_parent = VBoxContainer.new()
+        heading_parent.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        heading_row.add_child(heading_parent)
+        var action_rail := VBoxContainer.new()
+        action_rail.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+        heading_row.add_child(action_rail)
+        _alchemy_pilot_recipe_action(action_rail)
+    else:
+        _facility_dash_label(description,"ĐAN PHƯƠNG ĐANG CHỌN",12,accent)
+    var title := _facility_dash_label(heading_parent,output_name,32 if premium_composition else (26 if direction == "modern" or contemporary else 22),title_ink)
     if _cj01_active():
-        CJ02_LIVING.native_title(title,SECT_UI_THEME.profile_font(_review_art_profile(),"title"),26)
+        CJ02_LIVING.native_title(title,SECT_UI_THEME.profile_font(_review_art_profile(),"display" if premium_composition else "title"),32 if premium_composition else 26)
     elif ink:
         title.add_theme_font_override("font",SECT_UI_THEME.font_face("title"))
     title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    var forecast := _facility_dash_label(description,"Dự kiến %d viên / mẻ · %d phút" % [int(plan.get("output_quantity",0)),int(plan.get("cycle_ticks",0))],14,data_ink)
+    var forecast := _facility_dash_label(heading_parent,"Dự kiến %d viên / mẻ · %d phút" % [int(plan.get("output_quantity",0)),int(plan.get("cycle_ticks",0))],14,data_ink)
     forecast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    var note := _facility_dash_label(description,sample+(" · Theo nhu cầu" if demand else ""),13,secondary_ink)
+    var note := _facility_dash_label(heading_parent,sample+(" · Theo nhu cầu" if demand else ""),13,secondary_ink)
     note.clip_text = true
     note.tooltip_text = note.text
-    _facility_dash_label(parent,"Nguyên liệu   ·   Có / cần",16)
+    if premium_composition:
+        note.hide()
+    var materials_parent: Node = description if premium_composition else parent
+    _facility_dash_label(materials_parent,"Nguyên liệu   ·   Có / cần",16)
     var inputs: Dictionary = plan.get("requirements_v3",{}) if exact else plan.get("requirements",{})
     var ids: Array = inputs.keys()
     ids.sort()
-    var materials: Node = parent if direction == "neo" else _facility_dash_grid(parent,2)
+    var materials: Node = materials_parent if direction == "neo" else _facility_dash_grid(materials_parent,2)
     var warehouse := WarehouseSystem.new()
     var base_herbs: Dictionary = plan.get("v3_base_herbs",{})
     var missing := 0
@@ -2741,18 +2931,18 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
             _facility_dash_resource(materials,id,"%d / %d" % [available,needed],detail,available >= needed)
     if output != &"":
         var stock := warehouse.v3_available_quantity(state,output) if exact else warehouse.available_quantity(state,output)
-        _facility_dash_label(description,"Trong kho: %d viên" % stock,13,title_ink)
+        _facility_dash_label(heading_parent,"Trong kho: %d viên" % stock,13,title_ink)
         product_frame.tooltip_text = output_name+" · "+_alchemy_product_effect_text(recipe,output)
         if direction == "neo":
             product_frame.mouse_filter = Control.MOUSE_FILTER_PASS
             title.tooltip_text = product_frame.tooltip_text
             title.mouse_filter = Control.MOUSE_FILTER_PASS
-    if direction == "neo" and hero_parent != null:
+    if direction == "neo" and hero_parent != null and not premium_composition:
         var action_rail := VBoxContainer.new()
         action_rail.size_flags_vertical = Control.SIZE_SHRINK_CENTER
         reveal.add_child(action_rail)
         _alchemy_pilot_recipe_action(action_rail)
-    var summary := _facility_dash_card(parent)
+    var summary := _facility_dash_card(materials_parent)
     var summary_frame := summary.get_parent() as PanelContainer
     summary_frame.name = "AlchemyPilotMaterialStatus"
     var summary_style := IMPERIAL_UI02.surface_style("quiet" if missing==0 else "warning")
@@ -2828,7 +3018,7 @@ func _facility_dash_crew(site: BuildingState) -> void:
     var header := HBoxContainer.new()
     box.add_child(header)
     var capacity := BuildingSystem.new().worker_slots(site) if site != null else 0
-    var title := _facility_dash_label(header,"%d thành viên · %d suất làm" % [ids.size(),capacity],14,Color("f4e6c6"))
+    var title := _facility_dash_label(header,("Đệ tử · %d / %d" if _cj18_composition_active() else "%d thành viên · %d suất làm") % [ids.size(),capacity],14,Color("f4e6c6"))
     title.tooltip_text="Số thành viên đội và sức chứa làm việc; không đồng nghĩa tất cả đang nhận việc."
     title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     var manage := Button.new()
@@ -2838,6 +3028,9 @@ func _facility_dash_crew(site: BuildingState) -> void:
     if _neo_alchemy_active():
         _neo_review_button(manage,false,false,true)
         manage.custom_minimum_size.y = 36
+    if _cj18_composition_active():
+        manage.custom_minimum_size = Vector2(134,44)
+        manage.clip_text = false
     manage.pressed.connect(_facility04_open_crew.bind(""))
     header.add_child(manage)
     var row := HBoxContainer.new()
@@ -2847,7 +3040,7 @@ func _facility_dash_crew(site: BuildingState) -> void:
     var work := _facility04_worker_jobs(site)
     var shown := 0
     for raw_id in ids:
-        if shown >= (3 if mine else 4):
+        if shown >= (3 if mine or _cj18_composition_active() else 4):
             break
         var actor: DiscipleState = state.disciples.get(StringName(raw_id))
         if actor == null:
@@ -2883,6 +3076,9 @@ func _facility_dash_crew(site: BuildingState) -> void:
         panel.add_theme_stylebox_override("panel",crew_surface)
         panel.size.y = 110.0 if shown == 0 and _cj01_active() else (96.0 if shown == 0 else 150.0)
         box.size.y = panel.size.y-12.0
+    if _cj18_composition_active():
+        panel.size = Vector2(352,166)
+        box.size = Vector2(332,154)
     panel.show()
 
 func _facility_dashboard_refresh() -> void:
@@ -2907,6 +3103,8 @@ func _facility_dashboard_refresh() -> void:
     column.add_theme_constant_override("separation",8)
     scroll.add_child(column)
     _facility_dash_crew(site)
+    if _cj18_composition_active():
+        _cj18_build_status_cards(site)
     var feedback := building_operation_panel.get_node_or_null("FacilityDashboardFeedback") as Label
     if feedback == null:
         feedback = _facility_dash_label(building_operation_panel,"",13)
@@ -2974,60 +3172,63 @@ func _facility_dashboard_refresh() -> void:
                 for id in ResourceRegistry.V3_SPECIAL_HERBS:
                     _facility_dash_stock(special_grid,StringName(id))
         elif selected_building == SectMapPresentation.DEST_ALCHEMY_HALL:
-            # Decision first: actual recipe/material/job controls, three review compositions.
-            # Only the explicit debug flag changes layout; production remains IR04.
-            var direction := _alchemy_review_direction()
-            var hero_parent: VBoxContainer
-            if direction in ["ink","neo"]:
-                hero_parent = VBoxContainer.new()
-                hero_parent.name = "AlchemyPilotScrollHero"
-                hero_parent.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-                column.add_child(hero_parent)
-                if direction == "ink":
-                    _alchemy_pilot_recipe_action(hero_parent)
-            var split := HBoxContainer.new()
-            split.name = "AlchemyGoldenPilotLayout"
-            split.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-            split.add_theme_constant_override("separation",16 if direction in ["modern","neo"] else 12)
-            column.add_child(split)
-            var recipe_column := VBoxContainer.new()
-            recipe_column.name = "AlchemyPilotRecipeColumn"
-            recipe_column.custom_minimum_size.x = 422
-            recipe_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-            recipe_column.size_flags_stretch_ratio = 1.70 if direction == "modern" else (1.25 if direction == "ink" else 1.55)
-            recipe_column.add_theme_constant_override("separation",8)
-            var activity_column := VBoxContainer.new()
-            activity_column.name = "AlchemyPilotActivityColumn"
-            activity_column.custom_minimum_size.x = 280
-            activity_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-            activity_column.add_theme_constant_override("separation",8)
-            split.add_child(recipe_column)
-            split.add_child(activity_column)
-            if hero_parent == null:
-                _alchemy_pilot_recipe_action(recipe_column)
-            _facility_dash_recipe(recipe_column,site,hero_parent,direction)
-            var state_card := _facility_dash_card(activity_column)
-            var state_frame := state_card.get_parent() as PanelContainer
-            state_frame.name = "AlchemyPilotWorkStatus"
-            # _facility_dash_card already binds the selected native profile.
-            # Avoid replacing that surface with the old review palette.
-            if direction in ["modern","neo"] and not _cj01_active():
-                var quiet_style := IMPERIAL_UI02.surface_style("quiet")
-                quiet_style.set_border_width_all(0)
-                quiet_style.shadow_size = 0
-                if direction == "neo":
-                    quiet_style.bg_color = Color("cbdcda")
-                state_frame.add_theme_stylebox_override("panel",quiet_style)
-            var alchemy_jobs := system.alchemy_jobs(state,site)
-            var assigned_alchemists := system.assigned_worker_ids(state,site)
-            _facility_dash_label(state_card,"Lò đan",17,Color("263a32"))
-            var status := _facility_dash_label(state_card,"Hoạt động" if site.status == BuildingSystem.STATUS_ACTIVE else "Tạm dừng",16,Color("235b4d") if site.status == BuildingSystem.STATUS_ACTIVE else Color("a33d32"))
-            status.tooltip_text = "Trạng thái công trình; không đồng nghĩa đang có mẻ sản xuất."
-            _facility_dash_label(state_card,"%d mẻ · %d / %d suất" % [alchemy_jobs.size(),assigned_alchemists.size(),system.worker_slots(site)],13,Color("77715f"))
-            if alchemy_jobs.is_empty():
-                _facility_dash_empty_state(activity_column,"resources/jade_pills","Chưa có mẻ","Mẻ đã nhận sẽ xuất hiện tại đây.")
+            if _cj18_composition_active():
+                _facility_dash_recipe(column,site,column,"neo")
             else:
-                _facility_dash_jobs(activity_column,site,true)
+                # Decision first: actual recipe/material/job controls, three review compositions.
+                # Only the explicit debug flag changes layout; production remains IR04.
+                var direction := _alchemy_review_direction()
+                var hero_parent: VBoxContainer
+                if direction in ["ink","neo"]:
+                    hero_parent = VBoxContainer.new()
+                    hero_parent.name = "AlchemyPilotScrollHero"
+                    hero_parent.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+                    column.add_child(hero_parent)
+                    if direction == "ink":
+                        _alchemy_pilot_recipe_action(hero_parent)
+                var split := HBoxContainer.new()
+                split.name = "AlchemyGoldenPilotLayout"
+                split.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+                split.add_theme_constant_override("separation",16 if direction in ["modern","neo"] else 12)
+                column.add_child(split)
+                var recipe_column := VBoxContainer.new()
+                recipe_column.name = "AlchemyPilotRecipeColumn"
+                recipe_column.custom_minimum_size.x = 422
+                recipe_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+                recipe_column.size_flags_stretch_ratio = 1.70 if direction == "modern" else (1.25 if direction == "ink" else 1.55)
+                recipe_column.add_theme_constant_override("separation",8)
+                var activity_column := VBoxContainer.new()
+                activity_column.name = "AlchemyPilotActivityColumn"
+                activity_column.custom_minimum_size.x = 280
+                activity_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+                activity_column.add_theme_constant_override("separation",8)
+                split.add_child(recipe_column)
+                split.add_child(activity_column)
+                if hero_parent == null:
+                    _alchemy_pilot_recipe_action(recipe_column)
+                _facility_dash_recipe(recipe_column,site,hero_parent,direction)
+                var state_card := _facility_dash_card(activity_column)
+                var state_frame := state_card.get_parent() as PanelContainer
+                state_frame.name = "AlchemyPilotWorkStatus"
+                # _facility_dash_card already binds the selected native profile.
+                # Avoid replacing that surface with the old review palette.
+                if direction in ["modern","neo"] and not _cj01_active():
+                    var quiet_style := IMPERIAL_UI02.surface_style("quiet")
+                    quiet_style.set_border_width_all(0)
+                    quiet_style.shadow_size = 0
+                    if direction == "neo":
+                        quiet_style.bg_color = Color("cbdcda")
+                    state_frame.add_theme_stylebox_override("panel",quiet_style)
+                var alchemy_jobs := system.alchemy_jobs(state,site)
+                var assigned_alchemists := system.assigned_worker_ids(state,site)
+                _facility_dash_label(state_card,"Lò đan",17,Color("263a32"))
+                var status := _facility_dash_label(state_card,"Hoạt động" if site.status == BuildingSystem.STATUS_ACTIVE else "Tạm dừng",16,Color("235b4d") if site.status == BuildingSystem.STATUS_ACTIVE else Color("a33d32"))
+                status.tooltip_text = "Trạng thái công trình; không đồng nghĩa đang có mẻ sản xuất."
+                _facility_dash_label(state_card,"%d mẻ · %d / %d suất" % [alchemy_jobs.size(),assigned_alchemists.size(),system.worker_slots(site)],13,Color("77715f"))
+                if alchemy_jobs.is_empty():
+                    _facility_dash_empty_state(activity_column,"resources/jade_pills","Chưa có mẻ","Mẻ đã nhận sẽ xuất hiện tại đây.")
+                else:
+                    _facility_dash_jobs(activity_column,site,true)
         elif selected_building == SectMapPresentation.DEST_FORGE:
             var split := HBoxContainer.new()
             split.name = "ForgeGoldenPilotLayout"
@@ -3798,6 +3999,11 @@ func _facility_actions_sync() -> void:
     building_operation_scroll.position = Vector2(466,top+nav_gap)
     var bottom := 646 if not building_management_feedback.is_empty() else 684
     building_operation_scroll.size = Vector2(764,bottom-top-nav_gap)
+    if _cj18_composition_active():
+        nav.position = Vector2(406,242)
+        nav.size = Vector2(740,48)
+        building_operation_scroll.position = Vector2(406,296)
+        building_operation_scroll.size = Vector2(740,(600 if not building_management_feedback.is_empty() else 628)-296)
     for child in nav.get_children():
         var button := child as Button
         var active := str(button.name) == "FacilityAction_"+_facility_action_section
@@ -3834,6 +4040,14 @@ func _facility_actions_style(node: Node) -> void:
             button.alignment = HORIZONTAL_ALIGNMENT_CENTER
             if button.tooltip_text.is_empty():
                 button.tooltip_text = button.text
+            if _cj18_composition_active() and button.text.length() > 32 and button.text.count(" · ") >= 2 and not button.text.contains("\n"):
+                var full_text := button.text
+                var parts := full_text.split(" · ",true,1)
+                button.text = parts[0]+"\n"+parts[1]
+                if not button.tooltip_text.contains(full_text):
+                    button.tooltip_text = full_text+"\n"+button.tooltip_text
+                button.add_theme_font_size_override("font_size",14)
+                button.custom_minimum_size.y = 64
     elif node is OptionButton and selected_building == SectMapPresentation.DEST_MINE:
         var option := node as OptionButton
         option.custom_minimum_size.y = maxi(40,int(option.custom_minimum_size.y))
