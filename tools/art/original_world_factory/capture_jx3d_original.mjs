@@ -10,6 +10,8 @@ import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import { spawn } from 'node:child_process'
 const out=resolve(process.argv[2]), phase=process.argv[3]||'original'
+const facility=phase==='academy'?process.env.TMB_DIRECT_FACILITY||'':''
+if(facility&&!/^(alchemy_hall|forge|cultivation|spirit_field|linh_forest|mine|warehouse|formation_study)$/.test(facility))throw Error('Invalid facility '+facility)
 await mkdir(out,{recursive:true})
 const sha=b=>createHash('sha256').update(b).digest('hex')
 const pin='3882274d58905ed8f01ed8d6dd57eb2c1db53c08'
@@ -176,6 +178,15 @@ if((phase==='transfer'||phase==='exact'||phase==='academy')){
     }
   }})
 `:'')+"\n  shadow.autoUpdate=false\n")
+  if(facility){
+    s=checkedReplace(s,"import { buildAcademy } from './tmb_academy_composition'","import { buildFacility } from './tmb_facility_composition'")
+    s=checkedReplace(s,"const academy=buildAcademy(scene)","const academy=buildFacility(scene,"+JSON.stringify(facility)+")")
+    s=checkedReplace(s,"camera.left=-39;camera.right=39;camera.top=39*720/1280;camera.bottom=-camera.top","camera.left=-academy.viewWidth/2;camera.right=academy.viewWidth/2;camera.top=academy.viewWidth/2*720/1280;camera.bottom=-camera.top")
+    s=checkedReplace(s,"parcel:academy.parcel,scope:academy.scope,records:academy.records,trees:academy.treeCount","key:academy.key,parcel:academy.parcel,scope:academy.scope,records:academy.records,features:academy.features,trees:academy.treeCount")
+    s=checkedReplace(s,"const tc=new T.OrthographicCamera(-39,39,39*720/1280,-39*720/1280,.1,2600)","const hw=academy.viewWidth/2;const tc=new T.OrthographicCamera(-hw,hw,hw*720/1280,-hw*720/1280,.1,2600)")
+    s=checkedReplace(s,"const spanZ=52,spanX=52*1280/720","const spanZ=(academy.parcel[3]-academy.parcel[1])*1.12,spanX=spanZ*1280/720")
+    report.facility=facility
+  }
   await writeFile('src/main.ts',s)
   report.scratch_instrumented_main_sha256=sha(s)
   await writeFile(join(out,'scratch_capture_main.ts'),s)
