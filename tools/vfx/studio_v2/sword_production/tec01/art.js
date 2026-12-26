@@ -577,3 +577,283 @@ function quake(p, u, reach) {
     })
   }
 }
+
+// Sword scars are cut into the projected target plane; broken gilt
+// ridges catch the light in sequence along each registered axis.
+function giltScar(o, z, u) {
+  const L = len(o, z),
+    a = bearing(o, z),
+    s = zoom,
+    v = 1 - u
+  if (L < 1) return
+  local(o, a, L / 180, s, v, () => {
+    const y = (x) => sin(x * 0.01745) * (8 - 17 * u)
+    strand(
+      0,
+      180,
+      y,
+      (_, t) => sin(Math.PI * t) * 13 * v,
+      gradient(ctx, [0, 0], [180, 0], ['#160f2800', '#391820', '#662511', '#221632', '#44132200']),
+    )
+    for (const sign of [-1, 1]) {
+      for (let j = 0; j < 15; j++) {
+        const start = j * 10,
+          end = start + 16 + noise(j) * 14
+        strand(
+          start,
+          end,
+          (x) => y(x) + sign * (6 + 4 * sin(x / 27) + 19 * u * noise(j)),
+          (_, t) => sin(Math.PI * t) * (j % 3 ? 1.2 : 3.1),
+          j % 3 ? '#bf702b' : '#ffdf91',
+        )
+      }
+      strand(
+        0,
+        180,
+        (x) => y(x) + sign * 7 * sin(x * 0.01745),
+        (_, t) => sin(Math.PI * t) * 1.9,
+        '#ffda73',
+      )
+    }
+    strand(0, 180, y, (_, t) => sin(Math.PI * t) * 2.7, '#fffee0')
+  })
+  glint(mix(o, z, ease(u * 1.6)), a + 1, kGold, 28 * s, v)
+}
+const kGold = 'sun'
+function guardArt(p, n) {
+  for (let i = 0; i < n; i++) {
+    const v = i / (n - 1) - 0.5,
+      a = -1.57 + v * 2.64 + 0.08 * sin(time * 3)
+    const r = zoom * (127 - 47 * abs(v) + 5 * sin(time * 4 - i))
+    const q = polar(p, a, r),
+      root = polar(q, a, -r * 0.54)
+    local(root, a, zoom, zoom, 0.8, () => {
+      inkPath(
+        'M-18 0 C11 -18 31 4 52 -25 C35 4 17 -5 11 0 Q34 10 45 21 Q21 9 -18 0',
+        gradient(ctx, [-12, 0], [43, 0], ['#ba311000', '#fa742a', '#fbe4a300']),
+      )
+    })
+    decree(q, a, r * 0.62, 0.97, 'sun', 1.42)
+    light(root, 'sun', 30 * zoom, 0.42)
+  }
+}
+function voidCut(p, q, u) {
+  const L = len(p, q),
+    s = zoom,
+    a = bearing(p, q),
+    h = 1 - u
+  local(p, a, L / 200, s, h, () => {
+    const y = (x) => sin(x * 0.015708) * (3 * sin(0.3 * x) + 1.6 * sin(0.65 * x))
+    strand(0, 200, y, (_, t) => sin(t * Math.PI) * 13 * h, '#090c28')
+    for (let i of [-1, 1]) {
+      strand(
+        0,
+        200,
+        (x) => y(x) + i * 11 * sin(x * 0.015708) * h,
+        (_, t) => sin(t * Math.PI) * 2.5,
+        i > 0 ? '#71faff' : '#ab86ff',
+      )
+      for (let j = 1; j < 12; j += 2) {
+        const x = j * 15,
+          f = noise(j + 21 * i)
+        local([x, y(x) + i * (6 + u * 51 * f)], i * (u * 3 + j), f + 0.3, h, 1, () => {
+          inkPath(
+            'M-13 -2 L7 -5 L14 2 L0 6Z',
+            gradient(ctx, [-10, -3], [11, 5], ['#dbe9ff', '#5957c1', '#170d37']),
+            '#adbdff',
+          )
+        })
+      }
+    }
+  })
+  cleave(p, q, 'ice', u)
+}
+function koi(o, z, u) {
+  const tip = mix(o, z, u),
+    a = bearing(o, z),
+    s = zoom
+  const tail = polar(tip, a, -94 * s)
+  local(tail, a, s, s, 1, () => {
+    for (const side of [-1, 1]) {
+      const drift = (x) => side * (19 + 12 * sin(x * 0.056 - u * 7 + side)) + sin(x * 0.06 - u * 14) * 8
+      const g = gradient(ctx, [-107, 0], [62, 0], ['#093f8b00', '#2345a1', '#189ee7', '#adffdf'])
+      strand(
+        -116,
+        58,
+        (x) => drift(x) * (1 - x / 58) * 0.45,
+        (_, t) => sin(Math.PI * t) * 11,
+        g,
+      )
+      for (let i = 0; i < 6; i++)
+        strand(
+          -91 + i * 4,
+          56,
+          (x) => (drift(x) + side * (i * 4 - 8) + sin(0.1 * x + i) * 3) * (1 - x / 58) * 0.47,
+          (_, t) => sin(Math.PI * t) * 0.93,
+          i % 2 ? '#8eeaff' : '#edfaff88',
+        )
+    }
+  })
+  decree(tip, a, 92 * s, 1, 'tide', 1.5)
+  light(tail, 'tide', 68 * s, 0.68)
+}
+// The wheel wake runs along the projected orbit, never the chord.
+function wheel(p, b, ring, tip, dir) {
+  const h = ring ? -1 : 1,
+    k = ring ? 'ice' : 'moon'
+  local(move(p, 0, -24 * zoom), 0, 1, 0.52, 0.76, () => {
+    const r = (ring ? 3.6 : 1.8) * 35.355 * camZoom
+    for (let j = 0; j < 3; j++) {
+      const a = b + 0.7854,
+        w = j * 2 + 1
+      const curve = new Path2D()
+      curve.arc(0, 0, r + w, a - h * (0.47 + 0.12 * j), a, h < 0)
+      inkPath(curve, null, j === 1 ? dye[k][2] : dye[k][1] + '88', 1.7)
+    }
+  })
+  decree(tip, dir + (ring ? 0 : 0.05), 51 * zoom, 0.96, k, 1.57)
+  light(tip, k, 25 * zoom, 0.56)
+}
+function shower(p, u, r) {
+  const s = zoom,
+    v = 1 - u
+  local(p, 0, s, s, v, () => {
+    for (let j = 0; j < 27; j++) {
+      const b = j * 2.4,
+        rho = r * sqrtNoise(j) * 53,
+        L = (0.3 + noise(j + 3)) * 116
+      const q = [cos(b) * rho, sin(b) * rho * 0.52]
+      local(q, -1.33, 1, 1, 0.81, () => {
+        const y = (x) => 4 * sin(x * 0.046 + u * 8 + j)
+        strand(
+          0,
+          L,
+          y,
+          (x, g) => sin(g * Math.PI) * 4.4,
+          gradient(ctx, [0, 0], [L, 0], ['#d1ffff', '#369ee8', '#1157b100']),
+        )
+        strand(0, L * 0.9, y, (x, g) => sin(g * Math.PI) * 1.2, '#86fff8')
+      })
+      local(q, 0, 1, 0.52, v, () => {
+        inkPath('M-22 7 Q0 0 12 1 Q5 -1 8 -12 Q2 -3 -2 -1 L-13 -19 L-3 0Z', '#a1edff')
+      })
+    }
+  })
+  light(p, 'tide', 170 * s, 0.45 * v, 0.52)
+}
+const sqrtNoise = (i) => Math.sqrt(noise(i))
+function horizon(o, z, u) {
+  const L = len(o, z),
+    a = bearing(o, z),
+    v = 1 - u
+  local(o, a, 1, zoom, v, () => {
+    for (let side of [1, -1]) {
+      const field = (x) =>
+        side * sin((Math.PI * x) / L) * (12 + 5 * sin(0.08 * x - 10 * u) + 4 * sin(0.16 * x + u * 4))
+      const g = gradient(ctx, [0, 0], [L, 0], ['#450f2d00', '#782019', '#ffe06b', '#d04314', '#60212d00'])
+      strand(0, L, field, (_, f) => sin(Math.PI * f) * 17, g, 115)
+      for (let j = 0; j < 28; j++) {
+        const x = L * noise(j + 2 + side * 81),
+          w = noise(j + side) * 64 + 17
+        local([x, field(x)], side * (1.16 + 0.4 * sin(x)), 1, 1, v, () => {
+          const y = (r) => sin(r * 0.11 + u * 9 + j) * r * 0.17
+          strand(
+            0,
+            w,
+            y,
+            (_, t) => sin(Math.PI * t) * (4 + 3 * cos(t * 14 + j)),
+            gradient(ctx, [0, 0], [w, 0], ['#fff8d5', '#ffbd49', '#ff321900']),
+          )
+        })
+      }
+    }
+    strand(
+      0,
+      L,
+      (x) => sin(x * 0.4) * 2,
+      (_, t) => sin(Math.PI * t) * (12 + 3 * sin(t * 87)),
+      '#301233',
+    )
+    strand(
+      0,
+      L,
+      () => 0,
+      (_, t) => sin(Math.PI * t) * 4,
+      '#ffdb89',
+    )
+    strand(
+      0,
+      L,
+      () => 0,
+      (_, t) => sin(Math.PI * t) * 1.7,
+      '#fffce7',
+    )
+  })
+  light(mix(o, z, 0.23), 'sun', 126 * zoom, v, 0.39)
+}
+// Palace wards hang from the nine nodes. Only unspent nodes are passed in.
+function palace(q, n) {
+  const s = zoom,
+    b = sin(time * 3 + n.p.x)
+  local(q, 0, s, s, 0.96, () => {
+    const ink = gradient(ctx, [0, -83], [0, 0], ['#f4b2ff', '#613eaa', '#211044', '#c771d3'])
+    inkPath(
+      'M0 -89 C-4 -71 -14 -67 -25 -71 Q-24 -62 -15 -61 L-6 -40 L-12 -25 Q-2 -18 0 0 Q4 -20 12 -25 L6 -40 L15 -61 Q23 -62 25 -71 Q7 -67 0 -89',
+      ink,
+      '#ffd5f8',
+      1.5,
+    )
+    inkPath('M-15 -65 Q0 -74 15 -65 L0 -20Z', '#1c0f46', '#e0bb91', 1.6)
+    for (let side of [-1, 1])
+      local([side * 19, -64], b * 0.18, side, 1, 1, () => {
+        inkPath('M0 0 Q-3 12 2 16 L0 20 L4 30 L0 44 L-3 26Z', '#ffd998')
+      })
+    inkPath('M0 -68 L6 -58 L0 -45 L-6 -58Z', '#e6b9ff', '#ffffff', 1.3)
+  })
+  light(move(q, 0, -54 * s), 'plum', s * 31, 0.58 + 0.18 * b)
+}
+function edict(q, b, L) {
+  const s = L / 99
+  local(q, 0, s, s, 0.94, () => {
+    const g = gradient(ctx, [-23, 0], [25, 0], ['#a73b22', '#fcd684', '#fff6c1', '#ad4217', '#fcc569'])
+    inkPath(
+      'M0 -144 L7 -116 L42 -92 L12 -90 L16 -32 L0 -7 L-16 -32 L-12 -90 L-42 -92 L-7 -116Z',
+      '#6f231e',
+      g,
+      3,
+    )
+    inkPath('M0 -126 Q2 -95 47 -105 Q39 -84 8 -88 L0 -44 L-8 -88 Q-39 -84 -47 -105 Q-2 -95 0 -126', g)
+    for (let j = 0; j < 3; j++)
+      local([0, -77 + j * 18], 0, 1, 1, 0.64 + 0.36 * sin(time * 5 + b - j), () => {
+        inkPath('M-8 -3 L5 -6 L0 2 L7 6 M1 -9 L-3 9 M-10 3 L8 -1', null, '#fff2be', 2.4)
+      })
+    for (let i of [-1, 1])
+      local([i * 29, -93], 0.11 * sin(time * 4 + b), i, 1, 1, () => {
+        inkPath('M-3 0 L0 48 L-6 63 L1 85 L8 62 L3 42 L5 0', g)
+      })
+  })
+  light(q, 'sun', 82 * s, 0.61, 0.28)
+  light(move(q, 0, -92 * s), 'sun', 42 * s, 0.49)
+}
+function storm(f, o, z, u, law) {
+  const a = bearing(o, z),
+    s = zoom,
+    v = 1 - u
+  const slam = fx.some((g) => g.kind === 'giant' && g.id === f.id && g.start === f.start)
+  const split = fx.some((g) => g.kind === 'line' && g.id === f.id && g.start === f.start && g.r !== 1)
+  for (let j = 0; j < f.n; j++) {
+    const x = (j + 0.5) / f.n,
+      b = x * tau + u * 2.9
+    let start = law
+      ? polar(o, b, s * (113 + 26 * sin(b * 3)), 0.58)
+      : polar(o, a + 1.57, (x - 0.5) * s * (split ? 221 : 120))
+    if (slam) start = move(z, s * (x - 0.5) * 206, -s * (137 + 52 * sin(x * Math.PI)))
+    const r = mix(start, z, 0.28 + 0.72 * ease(u))
+    const tip = j === Math.floor(f.n / 2) && !slam ? z : polar(r, b, s * (law ? 21 : 13) * v, 0.57)
+    const dir = bearing(start, z),
+      k = law ? 'sun' : j % 3 ? 'cinnabar' : 'sun'
+    if (!law) firePlume(polar(tip, dir, -82 * s), dir, 65 * s, s * v * 0.51, sin(b) * 17, b, false)
+    else print('silk', 'sun', polar(tip, dir, -86 * s), dir, 80 * s, 0.77, v)
+    decree(tip, dir, (38 + 16 * sin(x * 3.14)) * s, v, k, 1.38)
+  }
+}

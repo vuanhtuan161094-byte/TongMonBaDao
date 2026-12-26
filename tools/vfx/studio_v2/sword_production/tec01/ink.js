@@ -349,13 +349,7 @@ const ink = (() => {
     if (back) {
       if (a.fire > t) phoenix(p, foot, a)
       if (a.guardUntil > t && a.guard > 0) {
-        const n = 3 + age * 3
-        for (let i = 0; i < n; i++) {
-          const angle = -Math.PI / 2 + 2.6 * (i / (n - 1) - 0.5) + 0.1 * sin(time * 4)
-          const q = polar(p, angle, 103 * zoom)
-          bladeAt(q, angle, 60 * zoom, 'sun', 0.94, 1.4)
-          light(q, 'sun', 22, 0.48)
-        }
+        guardArt(p, 3 + age * 3)
       }
       if (a.soulUntil > t) {
         stand(move(p, 0, -42 + sin(time * 5) * 5), 'jade', 128 * zoom, 0.85)
@@ -380,8 +374,7 @@ const ink = (() => {
         for (const n of a.domain.nodes)
           if (n.hp > 0 && !n.spent) {
             const q = project(n.p)
-            stand(move(q, 0, -5 + 4 * sin(n.ring + time * 5)), 'plum', 62 * zoom)
-            print('petal', 'plum', q, bearing(q, project(a.domain.center)), 33, 0.7, 0.8)
+            palace(q, n)
           }
       }
       if (a.law > t && a.lawNodes) {
@@ -390,9 +383,7 @@ const ink = (() => {
             const b = (n.index * tau) / a.lawTotal
             const q = project(n.p || add(a.lawCenter, { x: cos(b), y: sin(b) }, 4.5))
             const L = zoom * (91 + 9 * sin(time * 2 + b))
-            stand(q, 'sun', L)
-            for (const side of [-1, 1])
-              print('plume', 'sun', move(q, 0, -L * 0.67), -Math.PI / 2 + side * 0.66, L * 0.6, side, 1)
+            edict(q, b, L)
           }
       }
       for (const path of a.echoPaths || [])
@@ -411,12 +402,14 @@ const ink = (() => {
         if (behind(q) !== back) continue
         const dir = atan2((cos(b) - sin(b)) * 13, (-sin(b) - cos(b)) * 25) + (v.ring ? Math.PI : 0)
         const point = move(q, 0, -24 * zoom)
-        bladeAt(point, dir, 46 * zoom, v.ring ? 'ice' : 'moon', 0.92, 1.36)
-        print('silk', 'ice', polar(point, dir, -73 * zoom), dir, 54 * zoom, 0.58, 0.64)
+        wheel(foot, b, v.ring, point, dir)
       }
       for (const blade of s.plants || []) {
         const q = project(blade.p)
-        if (behind(q) === back) stand(q, 'tide', 49 * zoom, 0.9)
+        if (behind(q) === back) {
+          decree(q, 1.7, 62 * zoom, 0.94, 'tide', 1.48)
+          light(q, 'tide', 26 * zoom, 0.58, 0.32)
+        }
       }
     }
   }
@@ -496,6 +489,24 @@ const ink = (() => {
     const a = bearing(o, z),
       L = len(o, z),
       s = zoom
+    if (id === 'F27' || id === 'F29') {
+      if (kind === 'group') return storm(f, o, z, u, id === 'F29')
+      if (kind === 'giant') {
+        decree(p, 1.57, 179 * s, fade, k, 1.62)
+        light(p, k, 94 * s, fade, 0.47)
+        return
+      }
+      if (kind === 'area') {
+        if (id === 'F27') return quake(p, u, 108)
+        return verdict(p, k, u, r)
+      }
+    }
+    if (id === 'F21' && kind === 'line') {
+      const tip = mix(o, z, ease(u * 2))
+      decree(tip, a, 56 * s, fade, k, 1.52)
+      echoArt(o, z, k, u)
+      return
+    }
     if (id === 'F11') {
       if (kind === 'charge') return light(o, k, 76 * s, fade * 0.55)
       if (kind === 'area' || kind === 'giant') {
@@ -558,6 +569,13 @@ const ink = (() => {
         return current(mix(o, z, Math.max(0, u - 0.52)), mix(o, z, u), k, 0.08, true, false)
       if (kind === 'impact') return spray(o, k, u, f)
     }
+    if (id === 'F20' && kind === 'area') return quake(p, u, 96)
+    if (['F20', 'F06'].includes(id) && kind === 'impact') return glint(o, -0.84, k, 61 * s, fade ** 4)
+    if (id === 'F06' && kind === 'fracture') {
+      scatter(o, k, u, 79 * s, 16)
+      return
+    }
+    if (id === 'F01' && kind === 'impact') return glint(o, -0.7, k, 44 * s, fade ** 4)
     if (kind === 'impact') {
       const size = (id === 'P07' ? 37 : 84) * s
       light(o, k, size, fade ** 3 * 0.96)
@@ -580,6 +598,7 @@ const ink = (() => {
       }
       return
     }
+    if (id === 'F08' && kind === 'flight') return koi(o, z, u)
     if (kind === 'flight') {
       const tip = mix(o, z, u),
         tail = mix(o, z, Math.max(0, u - 0.48))
@@ -594,10 +613,6 @@ const ink = (() => {
             const angle = a + Math.PI + side * (0.25 + sin(u * tau) * 0.09)
             print('silk', 'jade', polar(tip, a, -l * 0.72), angle, l * 0.8, side * 0.63, 0.85)
           }
-        }
-        if (id === 'F08') {
-          for (const side of [-1, 1])
-            print('plume', 'tide', polar(tip, a, -l * 0.42), a + Math.PI + side * 0.49, l * 0.7, side, 0.84)
         }
         if (id === 'P22') cleave(tail, tip, k, u)
       }
@@ -649,24 +664,9 @@ const ink = (() => {
         light(z, k, 23, fade * 0.48)
         return
       }
-      if (id === 'F06') {
-        cleave(o, z, 'ice', u)
-        print('silk', 'ice', o, a, L, 0.42, fade * 0.8)
-        return
-      }
-      if (id === 'F21') {
-        print('plume', 'plum', o, a, Math.min(L, 110 * s), 1, fade)
-        light(p, k, 59, fade, 0.5)
-      }
-      if (id === 'F20') {
-        strike(o, z, 'sun', u, 1.7)
-        cleave(o, z, 'moon', u * 0.65 + 0.35)
-        for (let i = 1; i < 10; i++) {
-          const x = mix(p, q, i / 10)
-          print('plume', 'sun', x, -1.5 + 0.2 * sin(i), s * noise(i + 30) * 115 * ease(u * 4), 1.1, fade)
-        }
-        return
-      }
+      if (id === 'F01') return giltScar(o, z, u)
+      if (id === 'F06') return voidCut(o, z, u)
+      if (id === 'F20') return horizon(o, z, u)
       if (id === 'F10' || id === 'F27' || id === 'P18' || id === 'F29') {
         print('silk', k, o, a, L, 0.28, 0.81 * fade)
         return
@@ -678,17 +678,13 @@ const ink = (() => {
       stand(p, k, 109 * s, fade)
       return
     }
+    if (kind === 'blade' && id === 'F15') {
+      glint(p, -1.26, k, 24 * s, fade * 0.64)
+      return
+    }
     if (kind === 'area') {
       if (id === 'F15') {
-        const n = chooseForm(id, 'rare') ? 18 : age === 2 ? 12 : 6
-        for (let j = 0; j < n; j++) {
-          const angle = tau * noise(j + 49),
-            distance = r * Math.sqrt(noise(j + 88))
-          const point = project(add(f.a, { x: cos(angle), y: sin(angle) }, distance))
-          const b = 1.2 + noise(j) * 0.2
-          print('silk', k, polar(point, b, -148 * s), b, 148 * s, 1, fade ** 2)
-          bladeAt(point, b, (42 + noise(j) * 44) * s, k, fade)
-        }
+        shower(p, u, r)
       } else if (id === 'P30') {
         bladeAt(o, -0.72, 149 * s, k, fade, 1.4)
         light(o, 'sun', 125 * s, fade, 0.25)

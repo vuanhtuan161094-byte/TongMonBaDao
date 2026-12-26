@@ -6,10 +6,10 @@ Bản duyệt mỹ thuật offline của PR72. Chủ dự án chưa nghiệm thu
 
 - [TEC01 QSYNC03 + Q4](../../../../../docs/design/skill_studio/research/Kiem_Tu_Total_Combat_Experience_TEC01.html) có blob Git `f4a37a57a8fa30b35c1b74fdf72c0817ecd27842`. CI51879082503 là bằng chứng lịch sử về mô phỏng. Bản xuất dùng lại các hàm mô phỏng, thẻ, bộ chọn và điều kiện pháp quyết của chính tệp này. Không ghi vào bản gốc. Mọi thuật ngữ “trúng”, “mất quyền”, “né” trong video thuộc ca mô phỏng.
 - Địa hình lấy từ `godot/art/pve_direct_map/atlas` gồm R04 và các cây trang trí. Nhân vật, hướng nhìn, vị trí và động tác gốc từ TEC01. Phép chiếu 50×26, mặc định 1,15× khi vào trận. Đây là sân khấu cố định, không phải bản đồ có va chạm. Nhân vật mô phỏng có thể có khoảng hở tay–kiếm. Không xác nhận socket, nhân vật thật hay tích hợp game.
-- Hình gốc do  và `ink.js` dựng từ nét vẽ, đường bao, vật liệu, lớp sắc tố chuyển động và hạt. Không dùng ảnh từ atlas 05, 08, Sharp hoặc E01 Final Art R1 đã bị loại. Không gắn nhãn master cho các mẫu mới. Không phục dựng hay sửa F19, C15 R7.1, FX08 R2, Hàng Long R9.4. Chưa có các gói Drive R103–105 hay các lớp riêng tư đã xác minh trong phiên tạo bản này.
+- Hình gốc do `art.js` và `ink.js` dựng từ nét vẽ, đường bao, vật liệu, lớp sắc tố chuyển động và hạt. Không dùng ảnh từ atlas 05, 08, Sharp hoặc E01 Final Art R1 đã bị loại. Không gắn nhãn master cho các mẫu mới. Không phục dựng hay sửa F19, C15 R7.1, FX08 R2, Hàng Long R9.4. Chưa có các gói Drive R103–105 hay các lớp riêng tư đã xác minh trong phiên tạo bản này.
 - F19 giữ mô phỏng TEC01. Có thể nạp MP4 khóa riêng tư trong mục F19, đối chiếu SHA-256 trong trình duyệt trước khi xem. Chỉ nhận `0c85d894f8f96caf2f61524ff4407d7a3959d15213857ed68fffe57628163dbb`. Video này không đi kèm. Xem [biên nhận F19](../../../../../.agents/skills/tmb-vfx-art-director/references/VFX_PRODUCTION_HANDBOOK.md#f19-provisional-offline-visual-lock--2026-12-23-ict).
 - Nhịp tính của TEC01 là 50 ms. Bộ xuất lấy mẫu chuyển động ánh sáng ở 60 Hz, giữ nguyên mốc mô phỏng và chỉ nhận va chạm từ cue impact. Chỉ thể hiện tích lực khi đã có dấu hiệu từ nguồn. Lượt bay, hồi kiếm, thay đổi vị trí, tiêu kiếm và hết hạn không tự sinh hit. Hình thể hiện ý niệm, không thay cho vùng kiểm tra. Số hình kiếm trình diễn ở mật độ cao có thể khác số quyền thật, đặc biệt khi nhóm trùng vị trí.
-- Hình thái hiếm/cực hiếm là ca ép do  và TEC01 cho phép. Video là trích đoạn, một số nhánh có thể giống nhau tới khi xảy ra điều kiện riêng. Không suy ra đã kích hoạt mọi quyền muộn, mọi liên kết hay mọi mốc thành thạo chỉ từ việc chọn hình thái. Chưa duyệt thẩm mỹ cuối, chưa kiểm chứng FPS gameplay, chưa có atlas đầy đủ từng khung hình cho game.
+- Hình thái hiếm/cực hiếm là ca ép do TEC01 cho phép. Video là trích đoạn, một số nhánh có thể giống nhau tới khi xảy ra điều kiện riêng. Không suy ra đã kích hoạt mọi quyền muộn, mọi liên kết hay mọi mốc thành thạo chỉ từ việc chọn hình thái. Chưa duyệt thẩm mỹ cuối, chưa kiểm chứng FPS gameplay, chưa có atlas đầy đủ từng khung hình cho game.
 
 ## Dấu hiệu nhận diện
 
@@ -55,7 +55,7 @@ python -B export.py "$out"
 python -B atlas.py "$out"
 python -B capture.py "$out"
 python -B capture.py "$out" --late
-python -B capture.py "/workspace/Premium" --solo
+python -B capture.py "$out" --solo
 python -B capture.py "$out" --forms
 python -B reel.py "$out"
 python -B reel.py "$out" --forms
@@ -63,7 +63,7 @@ python -B reel.py "$out" --forms
 
 Các lệnh ghi đè đầu ra cùng tên. Để cập nhật một họ, dùng ví dụ `python -B capture.py "$out" P24`. Mỗi JSON có mã nguồn mô phỏng, tham số cảnh, khoảng khung [đầu, cuối), các cue phân biệt quan sát được, trạng thái mẫu, số liệu cuối và SHA-256 video. Hai cue cùng dữ liệu có thể gộp trong JSON, hãy lấy số trúng từ TEC01. Tệp riêng từng họ không có tiếng. Hai bản tổng hợp có tiếng và chương. Thư mục late chứa các pha đến muộn, có cắt thời gian chờ.
 
-Atlas có tám cặp PNG 4×7, mỗi ô 320×192 RGBA thẳng, pivot (76,96), mũi (276,96). Khung 0–11 và 12–23 là hai họ nét chuyển động 23 FPS. Các ô 24–27 là kiếm, cánh hoa, lông, yến. Ghép thân theo alpha, phát sáng theo cộng. Mẫu `ink.gdshader` dùng hai sampler trên cùng UV, cel do  và bên hiển thị cấp, alpha tiền nhân ở đầu ra. Các cặp PNG ngoài atlas chỉ là mẫu tách lớp toàn sân khấu tại một thời điểm. Hậu tố 0/1/2 ứng với Nhân/Tiên/Thần.
+Atlas có tám cặp PNG 4×7, mỗi ô 320×192 RGBA thẳng, pivot (76,96), mũi (276,96). Khung 0–11 và 12–23 là hai họ nét chuyển động 23 FPS. Các ô 24–27 là kiếm, cánh hoa, lông, yến. Ghép thân theo alpha, phát sáng theo cộng. Mẫu `ink.gdshader` dùng hai sampler trên cùng UV, cel do bên hiển thị cấp, alpha tiền nhân ở đầu ra. Các cặp PNG ngoài atlas chỉ là mẫu tách lớp toàn sân khấu tại một thời điểm. Hậu tố 0/1/2 ứng với Nhân/Tiên/Thần.
 
 Hoàn tác bằng cách bỏ bản xuất riêng và hoàn nguyên commit thêm thư mục này cùng thẻ Kiếm Tu trong workspace.mjs. Không có dữ liệu game hay Save phải chuyển đổi.
 
@@ -71,7 +71,7 @@ Hoàn tác bằng cách bỏ bản xuất riêng và hoàn nguyên commit thêm 
 
 - Đã so sánh observe(), synergy() và presentation() sau tối đa 380 bước giữa TEC01 gốc và bản duyệt trên Chromium. 29 ca Thần cấp 100 cùng một ca P14 cấp 1 có mục tiêu di chuyển cho kết quả khớp. P14 cấp 1 với Boss đứng yên và nguồn admitted không có cue P14 trong 19 giây. Ca moving riêng có kích hoạt. Không suy diễn từ một seed sang mọi lần chơi.
 - Đã xem chuỗi hình giải mã, giảm cháy sáng ở giao trục, tách dấu P02 khỏi vết chém, tăng độ rõ hai bờ P14, giữ linh thể P24 tới khi hết hạn dù hết kiếm phụ. Ở mật độ lớn các thanh kiếm vẫn có thể chồng lên nhau. Cần chủ dự án xem chuyển động và quyết định mỹ thuật.
-- Đã thử mở bản xuất trong Studio V2, đổi P28, F19 và F07. Godot 4.8.stable.official.6b1d9928d GL Compatibility, Mesa llvmpipe trên Xvfb đã dựng riêng cel 24 màu sun. Chưa chạy game bằng shader này. Visual Sync vẫn chặn tích hợp do  và baseline cũ và chưa có biên nhận nghiệm thu.
+- Đã thử mở bản xuất trong Studio V2, đổi P28, F19 và F07. Godot 4.8.stable.official.6b1d9928d GL Compatibility, Mesa llvmpipe trên Xvfb đã dựng riêng cel 24 màu sun. Chưa chạy game bằng shader này. Visual Sync vẫn chặn tích hợp do baseline cũ và chưa có biên nhận nghiệm thu.
 
 ## R2 · Kiếm Tu · Bản duyệt riêng
 
