@@ -176,6 +176,10 @@ jobs:
           set -euo pipefail
           python -m pip install --only-binary=:all: numpy==2.2.6 Pillow==11.3.0
           python tools/art/original_world_factory/restore_realm30_geometry_pass.py
+      - uses: actions/setup-python@v5
+        if: ${{ contains(github.event.head_commit.message, '[realm30-camera-focus]') }}
+        with:
+          python-version: '3.12'
       - name: Targeted R02 source-spacing review (no rerender)
         if: ${{ contains(github.event.head_commit.message, '[realm30-camera-focus]') }}
         env:
