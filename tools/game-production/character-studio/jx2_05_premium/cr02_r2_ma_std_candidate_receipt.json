@@ -1,0 +1,83 @@
+{
+  "status": "RENDERED_CANDIDATE__ART_REVIEW_OPEN",
+  "parent": "e08aa8df9d4a41e7377eca6da204f75d8a2c00d8",
+  "pr72_head_at_handoff": "93bec328280030be2db2958386ef598aa643e5cc",
+  "source": {
+    "family": "MA_STD",
+    "model": "m2_wz_mod012",
+    "cf01_archive_drive_id": "18t3OkVrVslK7n4GLVPoFFCYRhgnyuIPR",
+    "cf01_archive_sha256": "2b3e49aceffd8dfeaf03395fd48614d60cee1b61986f860f956b8ac535711f83",
+    "original_CR02_archive": "NOT_RECOVERED",
+    "source_meshes": 3,
+    "vertices": 1247,
+    "triangles": 1116,
+    "native_bones_per_mesh": 50,
+    "source_textures": "128x128",
+    "derived_textures": "1024x1024",
+    "native_source_samples": {
+      "guard": 19,
+      "run": 10,
+      "attack": 28
+    },
+    "source_guard_attack": "unarmed, no socket or motion changes"
+  },
+  "blender": {
+    "version": "5.3.1",
+    "build": "6dba84d904e6",
+    "shared_geometry": true,
+    "max_native_pose_abs_error_m": 1.1920928955078125e-7,
+    "max_weight_abs_error": 0,
+    "max_uv_abs_error": 0,
+    "packed_images": 30,
+    "rig": "Raw native affine hierarchy and matrices retained in original source and derivative NPZ; exact sampled geometry playback as editable shape keys, no editable replacement armature claimed."
+  },
+  "evidence": {
+    "cycles_stills": {
+      "resolution": [
+        1280,
+        720
+      ],
+      "samples": 4,
+      "denoise": true,
+      "yaw": 225,
+      "elevation": 20,
+      "gameplay_px_per_source_unit": 0.82,
+      "close_sha256": "e7f1963c697b7b3cb3637db8b15c6685ef0de3efc02c7f5ecad8d4c03f048c32",
+      "gameplay_sha256": "685f81f4d49204bd3e591d06f983a76b03888a640e03ce2c370c638fce87a6d5"
+    },
+    "video": {
+      "drive_id": "1fWsrFS5FDmdxeML3jAunB-QYkiOWVHzM",
+      "sha256": "d569933d2b99a3913eb0983eb0b1ea43124ce1ef9216efa8c58fad46afc71fd9",
+      "renderer": "CF01 CPU raster PBR extension, not Cycles parity",
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "encoded_frames": 281,
+      "source_samples": 57,
+      "duration": 4.683333,
+      "source_timing": "sample holds; no synthesized in-betweens",
+      "decode": "PASS"
+    },
+    "offline_html": {
+      "drive_id": "103QAtq3FcdfvKYVuLHlBbsp69N3gQU0c",
+      "sha256": "a4da129224d44f891a10f1324e6be9169d089d03ee9591aa188b904b938dff89"
+    },
+    "private_master": {
+      "drive_id": "1CTw8jMUFVJIRO_KCcNAagoYRL2D8c2ky",
+      "sha256": "e75a9f364d490f43ac0a4e0e44c2cfc4f498f610a1e11d806dd33dd77e769770",
+      "bytes": 26081909,
+      "metadata_sha256_readback": true,
+      "crc": "PASS"
+    }
+  },
+  "scope": "05 only; no binary in GitHub, no registry edit, no integration",
+  "blockers": [
+    "Old exact CR02 archive/camera and earlier guard-16 clip not recovered; CF01 source is verified substitute baseline within same family.",
+    "Editable Blender armature not reconstructed; source native weights/matrices retained and exact playback verified.",
+    "EEVEE GPU init failed; Cycles 32-sample render timed out; stills 4 samples, motion CPU raster.",
+    "At game scale material improvement modest; art approval open."
+  ],
+  "master_approved": false,
+  "runtime_activation": false,
+  "rights": "private research only; release not verified"
+}
