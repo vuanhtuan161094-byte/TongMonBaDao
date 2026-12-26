@@ -1,16 +1,16 @@
-name: Q4 Song Dao correction browser
+name: Q4 Sword F03 focused correction browser
 on:
   push:
     branches: [integration/pve-p0-playable-ui-20261103]
     paths:
       - '.github/workflows/tec01-dao-dt14-pilots.yml'
-      - 'docs/design/skill_studio/research/Song_Dao_Total_Creative_Design_SD01.html'
+      - 'docs/design/skill_studio/research/Kiem_Tu_Total_Combat_Experience_TEC01.html'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   browser:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[q4-song-browser]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[q4-sword-browser]')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            docs/design/skill_studio/research/Song_Dao_Total_Creative_Design_SD01.html
+            docs/design/skill_studio/research/Kiem_Tu_Total_Combat_Experience_TEC01.html
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -29,12 +29,12 @@ jobs:
           set -euo pipefail
           python -m pip install --quiet playwright
           python -m playwright install --with-deps chromium
-          mkdir -p "$RUNNER_TEMP/q4"
+          mkdir -p "$RUNNER_TEMP/q4sword"
           python - <<'PY'
           import os,json,pathlib,hashlib,shutil
           from playwright.sync_api import sync_playwright
-          p=pathlib.Path('docs/design/skill_studio/research/Song_Dao_Total_Creative_Design_SD01.html').resolve()
-          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'q4'
+          p=pathlib.Path('docs/design/skill_studio/research/Kiem_Tu_Total_Combat_Experience_TEC01.html').resolve()
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'q4sword'
           report={'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'cases':[],'errors':[]}
           shutil.copyfile(p,out/p.name)
           with sync_playwright() as pw:
@@ -42,61 +42,42 @@ jobs:
               page=browser.new_page(viewport={'width':1440,'height':900})
               page.on('pageerror',lambda e:report['errors'].append(str(e)))
               page.goto(p.as_uri())
-              def run(name,opts,n):
-                  s=page.evaluate('([o,n])=>{TEC01.reset(o);return TEC01.run(n)}',[{'age':2,'level':100,'duration':n,**opts},n])
-                  assert all(abs(r['grant']-r['paid']-r['discard']-r['remaining']-r['neutralized'])<1e-5 for r in s['roots']),name+' root'
-                  assert abs(sum(r['paid'] for r in s['roots'])-s['stats']['damage']-s['stats']['shield'])<1e-4,name+' damage'
-                  assert all(abs(w['grant']-w['left']-w['absorbed']-w['expired'])<1e-6 for w in s['wards']),name+' ward'
-                  assert all(abs(h['raw']-h['blocked']-h['actual']-h['overkill']-h['interrupted']-h['discard'])<1e-6 for h in s['packets'] if h['done']),name+' packet'
-                  for r in s['roots']:
-                      a=next(a for a in s['actors'] if a['id']==r['owner'])
-                      assert not r['skill'].startswith('F') or r['skill'] in a['f']
-                      assert not r['skill'].startswith('P') or r['skill'] in a['p']
-                  q={'name':name,'t':s['t'],'hp':[a['hp'] for a in s['actors']],'alive':sum(a['hp']>0 for a in s['actors']),'kills':s['wave']['killed'],'block':s['stats']['block'],'heal':s['stats']['heal'],'wave':s['wave'],'roots':len(s['roots'])}
+              def run(fid,age=2,lv=100,variant='normal',source='natural',distance=3,pressure=False,n=400):
+                  page.evaluate("""([fid,age,lv,variant,source,distance,pressure])=>{
+                    TEC01.selectFamily(fid);
+                    const $=id=>document.getElementById(id);
+                    $('tecAge').value=String(age);$('tecMastery').value=String(lv);
+                    $('tecScene').value='boss';$('tecWall').checked=false;
+                    $('tecPressure').checked=pressure;$('tecHeavy').checked=false;
+                    $('closureMode').checked=true;$('tecSeed').value='73';
+                    $('synergyMode').value='solo';$('indDistance').value=String(distance);
+                    $('indVariant').value=variant;$('indSource').value=source;
+                    TEC01.reset();
+                  }""",[fid,age,lv,variant,source,distance,pressure])
+                  s=page.evaluate('(n)=>TEC01.run(n)',n)
+                  obs=page.evaluate('()=>TEC01.observe()')
+                  q={'skill':fid,'age':age,'level':lv,'variant':variant,'source':source,'stats':s['stats'],'actors':s['actors'],'receipts':page.evaluate('()=>TEC01.synergy().receipts'),'observe':obs}
                   report['cases'].append(q)
-                  return s,q
-              for seed in [1,17,73,99,2026]:
-                  o={'mixed':True,'allP':True,'scene':'waves5','hp':1500,'enemyRaw':20,'seed':seed}
-                  _,old=run('old five '+str(seed),{**o,'audit04':False},120)
-                  _,new=run('new five '+str(seed),o,120)
-                  assert old['kills']==new['kills']==50 and new['alive']>old['alive'],seed
-              page.screenshot(path=str(out/'Q4_five_waves.png'),full_page=True)
-              o={'f':['F13','F15'],'lowHP':True,'hp':300}
-              s,old=run('F15 invalid source historical',{**o,'audit04':False},5)
-              assert old['heal']==60
-              s,new=run('F15 dead host denied',o,5)
-              r=next(r for r in s['roots'] if r['skill']=='F13')
-              assert new['heal']==0 and new['hp']==[40] and r['neutralized']==0 and abs(r['discard']-285.3)<1e-6
-              _,q=run('F15 live source',{'age':1,'f':['F13','F15'],'lowHP':True},5)
-              assert q['heal']==60
-              s,q=run('F15 threat ward',{'age':1,'f':['F13','F15'],'sd02ThreadFixture':True},8)
-              assert s['stats']['by']['F15']['block']==30 and q['heal']==0
-              _,q=run('three waves',{'mixed':True,'scene':'waves3','hp':950,'enemyRaw':12},120)
-              assert q['kills']==30 and q['alive']==6
-              _,q=run('five partial P',{'mixed':True,'scene':'waves5','hp':1500,'enemyRaw':20},120)
-              assert q['kills']==47 and q['alive']==0
-              _,q=run('strong stress preserved',{'mixed':True,'scene':'waves5','hp':15000,'enemyRaw':32},120)
-              assert q['alive']==0
-              _,q=run('boss mixed',{'mixed':True,'allP':True,'pressure':True,'hp':1000000,'enemyRaw':12},60)
-              assert q['alive']==6
-              _,q=run('wall',{'mixed':True,'wall':True,'scene':'pack','hp':950,'enemyRaw':12},120)
-              assert q['kills']==10 and q['alive']==6
-              page.screenshot(path=str(out/'Q4_wall.png'),full_page=True)
-              page.reload()
-              page.locator('#skill').select_option('P14')
-              assert page.locator('#fixture').input_value()=='shield'
-              s=page.evaluate('()=>TEC01.run(12)')
-              assert any(q['kind'].startswith('SD02 P14 · E') for q in s['log'])
-              report['ui']='P14 selection preserved'
+                  return q
+              q=run('F03',variant='rare')
+              assert q['stats']['F03']['proc']>=1
+              assert q['stats']['F03']['miss']==0
+              page.screenshot(path=str(out/'Q4_F03_runtime.png'),full_page=True)
+              for age in [0,1,2]:
+                  q=run('F03',age=age,variant='normal')
+                  assert q['stats']['F03']['cast']>0 and q['stats']['F03']['hit']>0
+              for age in [1,2]:
+                  q=run('P14',age=age,lv=1,source='moving',distance=4,n=140)
+                  assert any(r['kind']=='P14 · Hiệu chỉnh' for r in q['receipts'])
               browser.close()
           (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
           assert not report['errors'],report['errors']
-          print(json.dumps({'cases':len(report['cases']),'errors':report['errors'],'sha256':report['sha256'],'summary':[{k:q[k] for k in ['name','t','alive','kills','block','heal']} for q in report['cases']]},ensure_ascii=False))
+          print(json.dumps({'cases':len(report['cases']),'errors':report['errors'],'sha256':report['sha256'],'summary':[{'skill':q['skill'],'age':q['age'],'variant':q['variant'],'source':q['source'],'stats':q['stats'].get(q['skill'])} for q in report['cases']]},ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: q4-song-dao-runtime
-          path: ${{ runner.temp }}/q4
+          name: q4-sword-runtime
+          path: ${{ runner.temp }}/q4sword
           retention-days: 7
           if-no-files-found: warn
