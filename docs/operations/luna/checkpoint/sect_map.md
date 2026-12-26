@@ -124,3 +124,5 @@ G2 CI51771540193 SUCCESS. Recovered CRC/SHA verified beauty17843450609 8311705 b
 **G4 PK scene art** — owner redirects to PK map visual revision. See [PvE checkpoint](pve.md) for R02/R05/R09 dedicated review-only derivatives; preserve G1 final LOCK and prior all-30 arrival art, existing geometry and authority. No new factory or Blender rerender. Actual native evidence pending.
 
 **G4 PK beauty readback** — see [PvE checkpoint](pve.md) for CI51926529489 artifact17903234132: three actual native frames present despite strict AS48 missing-resource failure, art REWORK all three. No promotion, no rerender/retry, G1 and 30 approved arrival art untouched.
+
+**PK Natural Landscape Creative Reset** — scoped PvE checkpoint, three map-only derivatives R02/R05/R09; quieter surfaces and connected scenery groups; no art LOCK until actual owner review. G1 and all 30 arrival masters preserved.

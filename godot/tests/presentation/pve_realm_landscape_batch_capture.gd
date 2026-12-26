@@ -365,7 +365,9 @@ func _run() -> void:
         viewport.add_child(presenter)
         presenter.attach_session(session.battle)
         presenter.set_biome_region(session.region_id)
-        if approved_only or (realm==2 and natural_only and golden_only):
+        # PK map-only review deliberately uses existing diagnostic actor markers.
+        # Do not load unbacked AS48 V3 sheets or modify character assets.
+        if not pk_beauty and (approved_only or (realm==2 and natural_only and golden_only)):
             var view_rows: Dictionary={}
             for member in party:
                 var member_id:=str(member["disciple_id"])
