@@ -1,0 +1,48 @@
+{
+  "status": "WEB_CPU_3D_STUDIO_RUNTIME_PROVEN_GODOT_NOT_RUN",
+  "parent": "4ee39a76f481cc96e9b9a883c23ee3f24c503519",
+  "native_candidate_drive_id": "1yI3CpGvmZafNeZmqH147KTfxj5eecxYD",
+  "studio": {
+    "drive_id": "1rzBR4ad5wtLtJdpPcHlkmv8cTMmqCFoS",
+    "bytes": 6919933,
+    "sha256": "2c03a479c4c2de360bf878272f7bc570715a39c8700abcd218a94140673b08a2",
+    "renderer": "Canvas 2D software rasterizer of native skinned 3D mesh triangles with texture alpha and depth buffer, not Godot or WebGL",
+    "offline": "Single self-contained HTML; tested via Chromium page.set_content because file:// blocked in environment",
+    "outfits": 5,
+    "clips": [
+      "guard",
+      "run",
+      "attack",
+      "cast"
+    ],
+    "controls": [
+      "equip",
+      "clip",
+      "yaw",
+      "speed",
+      "pause"
+    ],
+    "head": "Same source HEAD module",
+    "skinning": "Separate module matrix palettes; shared animation clock"
+  },
+  "validation": {
+    "chromium": "144.0.7559.96",
+    "deterministic_swap_checks": 20,
+    "clock_unchanged": 20,
+    "frame_unchanged": 20,
+    "head_vertices_unchanged": 20,
+    "page_errors": [],
+    "runtime_screenshot": true,
+    "continuous_live_swap_test": "NOT_TESTED",
+    "fps": "NOT_BENCHMARKED"
+  },
+  "blockers": {
+    "godot": "Executable absent; Drive engine search empty; Godot runtime not validated",
+    "webgl": "Unavailable in current Chromium; software renderer used",
+    "weapon": "Not tested",
+    "native_shader": "Original proprietary shader not recovered; texture alpha preview only"
+  },
+  "master_promoted": false,
+  "merge_main": false,
+  "new_costume_production": false
+}
