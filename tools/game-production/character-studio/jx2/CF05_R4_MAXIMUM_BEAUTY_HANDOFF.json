@@ -1,0 +1,53 @@
+{
+  "status": "R4_ART_CANDIDATE_PENDING_OWNER",
+  "parent": "446ffcd4f5de4ac88faf5aafdfd458b52fd61eac",
+  "observed_pr72_head": "4d329373e2fcf7b04321e3a27ac08d1f60e36333",
+  "candidate": {
+    "drive_id": "1Wnn0VpKP7iFY34gK9nI6HGclKK9RC9IH",
+    "bytes": 38038011,
+    "sha256": "e636ea4877871a54da09e9438fc362cb476418722cbeb74fddf6a3a05998c02a",
+    "drive_readback_verified": true,
+    "shared": false
+  },
+  "selection": {
+    "MA_STD": "native subdivided head",
+    "MA_SUP": "native subdivided head",
+    "FM_SEX": "JX3 R4-08 donor head and hair",
+    "FM_EFF": "native subdivided head"
+  },
+  "donor": {
+    "drive_id": "1vxqLUGFQlY-BNrYLf_KAGfIOvW-nEKhl",
+    "meshes": [
+      "DrawCall_1054",
+      "DrawCall_1025",
+      "DrawCall_1024"
+    ],
+    "attachment": "Bip01 Head rigid weight; source hair motion not transferred"
+  },
+  "evidence": {
+    "audition_variants": 6,
+    "selected_blends": 4,
+    "packed_images_verified": true,
+    "rest_bones_body_sampled_pose_and_action_ranges_match_R3": 4,
+    "action_datablocks_per_blend": 3,
+    "portrait_px": [
+      1024,
+      1024
+    ],
+    "renderer": "existing source-matrix CPU rasterizer using Blender-exported new mesh, not Blender Cycles",
+    "native_sword_frames": 217,
+    "video_frames": 1394,
+    "width": 1280,
+    "height": 720,
+    "fps": 60,
+    "edge_clipped": 0,
+    "video_sha256": "d5fa9b9517a51e89ca0783231acde087d6e17dfaec2ba2b9c2a4afbecaca9ee8"
+  },
+  "limitations": [
+    "Native male facial art still source-resolution-limited; no suitable high-quality male donor found",
+    "FM_EFF donor not selected to avoid duplicate face",
+    "FM_SEX donor rigid head; hair motion and neck/cloth clearance not exhaustively tested",
+    "High-resolution Cycles render exceeded resource limits; CPU model render used",
+    "No full independent animation or Godot runtime acceptance; no rights asserted; master unchanged"
+  ]
+}
