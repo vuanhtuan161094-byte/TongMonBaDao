@@ -1,0 +1,42 @@
+name: TMB02 R10.1 public pretrained dependency acquisition
+on:
+  push:
+    branches:
+      - jx2/02-costume-equipment
+    paths:
+      - .github/workflows/tmb02-r101-public-model-acquisition.yml
+permissions:
+  contents: read
+jobs:
+  public-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Acquire public upstream weights only
+        shell: bash
+        run: |
+          set -u
+          mkdir -p public-models
+          cd public-models
+          fetch() {
+            local name="$1" url="$2"
+            if curl -fL --retry 1 --connect-timeout 12 --max-time 90 "$url" -o "$name.part"; then
+              mv "$name.part" "$name"
+              printf '%s %s\n' "$name" "$url" >> SOURCES.txt
+            else
+              rm -f "$name.part"
+              printf '%s FAILED %s\n' "$name" "$url" >> SOURCES.txt
+            fi
+          }
+          fetch RealESRGAN_x4plus.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
+          fetch PBRifyV4.pth https://github.com/Kim2091/Kim2091-Models/releases/download/4x-PBRify_UpscalerV4/4x-PBRify_UpscalerV4.pth
+          fetch SwinIR.pth https://github.com/JingyunLiang/SwinIR/releases/download/v0.0/003_realSR_BSRGAN_DFO_s64w8_SwinIR-M_x4_GAN.pth
+          fetch HDcube4Compact.zip https://github.com/Venomalia/HDcube/releases/download/4.0/4xHDcube4Compact.zip
+          python -m pip download --no-deps --only-binary=:all: spandrel -d . || true
+          sha256sum ./*.pth ./*.zip ./*.whl 2>/dev/null > SHA256SUMS || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tmb02-r101-public-model-acquisition
+          path: public-models/
+          retention-days: 1
+          if-no-files-found: error
