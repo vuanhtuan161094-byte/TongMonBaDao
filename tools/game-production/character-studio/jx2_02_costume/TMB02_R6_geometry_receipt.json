@@ -1,0 +1,78 @@
+{
+  "status": "R6_GEOMETRY_CANDIDATE_OWNER_REVIEW",
+  "parent": "04574e1c87f9781aa98a79cf62c8f8d57f11ae33",
+  "pr72_reference": "d2b80f619ff2525295bb4a474d076823b205b60b",
+  "source": {
+    "outfit": "CF02-05",
+    "r2": "1IxFL1uy6vl-ovkpZZYwxmiL0J-ky2u5w",
+    "r5": "1hmm5zL1xUTauNrDfgKzYpkvH_kObMzYh",
+    "r5_sha256": "e866e307b22dee97b48fefd1c7f27bfcabd7cd399ed21f6dbe3b185fee5d8910",
+    "material": "R5 imperial 2K reused"
+  },
+  "geometry": {
+    "body": {
+      "vertices_before": 802,
+      "vertices_after": 5042,
+      "triangles_before": 888,
+      "triangles_after": 7992,
+      "moved_new_vertices": 1509
+    },
+    "legs": {
+      "vertices_before": 387,
+      "vertices_after": 2794,
+      "triangles_before": 549,
+      "triangles_after": 4941,
+      "moved_new_vertices": 553
+    },
+    "feather": {
+      "pieces": 24,
+      "triangles": 480
+    },
+    "method": "barycentric mesh subdivision with interpolated native weights, local normal displacement and separate weighted shoulder feathers; source vertices, UVs and normalized weights retained",
+    "original_vertex_motion_max_abs_error": 0,
+    "max_displacement_source_units": 1.8
+  },
+  "evidence": {
+    "native_samples": {
+      "guard": 16,
+      "run": 10,
+      "attack": 28,
+      "cast": 26
+    },
+    "before_after_frames": 160,
+    "edge_or_empty": 0,
+    "renderer": "CF02 CPU material proxy",
+    "video": {
+      "resolution": [
+        1280,
+        720
+      ],
+      "fps": 60,
+      "frames": 514
+    },
+    "html": "offline rendered atlas; browser interaction not independently tested"
+  },
+  "files": {
+    "delta": {
+      "drive_id": "1BZMZlfxeTapuT7sA5CmpmKYgFm-JHCg4",
+      "sha256": "b23dc9f71f655d00bc044ae24ac6438cfea6d02f386c4a0cd006bc93726e5eb4"
+    },
+    "video": {
+      "drive_id": "1vcmfgFah9x059wZ8uu1WN3-9NVWswI_j",
+      "sha256": "9180d24dbc6947b771937e11a3fe9b6459fb07c7039f02b91dca54cb4274f0b3"
+    },
+    "html": {
+      "drive_id": "1w71WnEHuNLNYFd8yVbkyGEYlf1w9psby",
+      "sha256": "8e3d84b21e52ffd05b10086dd07e579057ad9436bec7a6c9c71e95c398d1336a"
+    }
+  },
+  "limitations": [
+    "No Blender available, no full PBR evaluation for R6",
+    "R5 imperial material retained, no new 4K repaint",
+    "Modest visual uplift relative to triangle cost, no runtime performance benchmark",
+    "No formal interpenetration or weapon clearance certification",
+    "Master unchanged, no batch rollout"
+  ],
+  "costume_master_promoted": false,
+  "rights": "PRIVATE_ONLY_NOT_VERIFIED"
+}
