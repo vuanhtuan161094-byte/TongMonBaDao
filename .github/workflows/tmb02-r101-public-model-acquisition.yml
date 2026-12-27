@@ -28,15 +28,12 @@ jobs:
               printf '%s FAILED %s\n' "$name" "$url" >> SOURCES.txt
             fi
           }
-          fetch RealESRGAN_x4plus.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
-          fetch PBRifyV4.pth https://github.com/Kim2091/Kim2091-Models/releases/download/4x-PBRify_UpscalerV4/4x-PBRify_UpscalerV4.pth
-          fetch SwinIR.pth https://github.com/JingyunLiang/SwinIR/releases/download/v0.0/003_realSR_BSRGAN_DFO_s64w8_SwinIR-M_x4_GAN.pth
-          fetch HDcube4Compact.zip https://github.com/Venomalia/HDcube/releases/download/4.0/4xHDcube4Compact.zip
-          python -m pip download --no-deps --only-binary=:all: spandrel -d . || true
+          fetch PBRifyNormalV3.pth https://github.com/Kim2091/PBRify_Remix/raw/main/Models/1x-PBRify_NormalV3.pth
+          fetch PBRifyRoughnessV2.pth https://github.com/Kim2091/PBRify_Remix/raw/main/Models/1x-PBRify_RoughnessV2.pth
           sha256sum ./*.pth ./*.zip ./*.whl 2>/dev/null > SHA256SUMS || true
       - uses: actions/upload-artifact@v4
         with:
-          name: tmb02-r101-public-model-acquisition
+          name: tmb02-r101-public-pbr-map-models
           path: public-models/
           retention-days: 1
           if-no-files-found: error
