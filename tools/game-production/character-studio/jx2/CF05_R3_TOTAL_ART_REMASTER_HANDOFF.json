@@ -1,0 +1,56 @@
+{
+  "status": "REPAINT_CANDIDATE_PENDING_OWNER",
+  "parent": "ecd02835260217fdc4b33a55821da7fe5d4d6799",
+  "observed_pr72_head": "0a625dd4a96b6b2164fad91c8bd361ce811040a7",
+  "candidate": {
+    "drive_id": "11cWbvJxxagKX7CVSqxxTih9b6yH-Gb6w",
+    "bytes": 41767263,
+    "sha256": "9c0f4b04dcb5407c818575718db090249608d0b20d553720e5be87b202571d6a",
+    "drive_readback_verified": true,
+    "shared": false
+  },
+  "art": {
+    "families": [
+      "MA_STD",
+      "MA_SUP",
+      "FM_SEX",
+      "FM_EFF"
+    ],
+    "source_ids": [
+      "JX2-00112",
+      "JX2-00561",
+      "JX2-00197",
+      "JX2-00457"
+    ],
+    "head_atlas_px": 2048,
+    "variants": 8,
+    "refined": 4,
+    "method": "UV vector eye/brow/lip repaint, broad complexion gradients, large hair block shading, localized EFF alpha reconstruction"
+  },
+  "validation": {
+    "blender": "5.3.1",
+    "blends_reloaded": 4,
+    "geometry_weights_uv_rest_bones_hash_matches_R2": 4,
+    "action_names_and_ranges_match_R2": 4,
+    "packed_images": true,
+    "motion_source_frames": 217,
+    "video_frames": 404,
+    "width": 1280,
+    "height": 720,
+    "fps": 60,
+    "edge_clipped": 0,
+    "renderer": "CF02 source-matrix CPU with 2x supersampling; R84 sword ANI/WP03"
+  },
+  "limitations": [
+    "No new geometry; face still somewhat flat/stylized",
+    "Body and costume remain R2; no full cross-chat outfit test",
+    "Face before/after uses different render sampling/resolution; motion comparison equal 2x supersampling",
+    "No Blender sword action embed or Godot runtime PASS",
+    "Owner approval pending; CF03 master unchanged"
+  ],
+  "evidence": {
+    "face_sha256": "63482a9e37bbe1118f18638a824eb2c801903eaeeff500fe437fbb77ec2bd5c2",
+    "comparison_sha256": "cc8da00ef3653b3df9450763a7b100f6b94edfdb1afd50b0c3107b008302d8c4",
+    "video_sha256": "86c7c910090dcd28f55538a03df767c5c2065c3da23f23a572283b62960dc893"
+  }
+}
