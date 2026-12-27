@@ -1,0 +1,71 @@
+{
+  "status": "R5_MAX_HD_SINGLE_OUTFIT_ART_CANDIDATE",
+  "parent": "27a23839c471262952a918ceb879b42d08db1907",
+  "pr72_reference": "e299c83910008dc5ce0a995c91ba5dbecd547add",
+  "source": {
+    "r2": "1IxFL1uy6vl-ovkpZZYwxmiL0J-ky2u5w",
+    "r4": "1MCR7b_5HPRwj1RYPftLxECndlPJyAr6B",
+    "outfit": "CF02-05",
+    "family": "MA_STD",
+    "geometry_uv_skin_animation_unchanged": true,
+    "head_atlases_unchanged": true
+  },
+  "material": {
+    "variants": [
+      "imperial",
+      "frost"
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "maps": 40,
+    "body_and_legs_per_variant": 2,
+    "authoring": "manually positioned UV polygon material masks, procedural lotus/cloud medallions, border embroidery, brocade palette, generated relief/roughness/metallic/AO",
+    "vfx": false
+  },
+  "evidence": {
+    "source_samples": {
+      "guard": 16,
+      "run": 10,
+      "attack": 28,
+      "cast": 26
+    },
+    "before_after_frames": 160,
+    "edge_or_empty": 0,
+    "renderer": "existing CF02 fast CPU motion/2x supersampled stills, Chat05 GGX matched still pair",
+    "video": {
+      "resolution": [
+        1280,
+        720
+      ],
+      "fps": 60,
+      "frames": 514,
+      "decode": "PASS"
+    },
+    "html": "offline baked review, browser interaction not tested in R5"
+  },
+  "files": {
+    "delta": {
+      "drive_id": "1hmm5zL1xUTauNrDfgKzYpkvH_kObMzYh",
+      "bytes": 51600873,
+      "sha256": "e866e307b22dee97b48fefd1c7f27bfcabd7cd399ed21f6dbe3b185fee5d8910"
+    },
+    "video": {
+      "drive_id": "1pDJxSyRMvayxv0LjY2XcZFjmbotZKpVt",
+      "sha256": "5205b8e3b2f27331ccdf36a0c46d59f867add28fad9aee7c2087ee9c38ce24cd"
+    },
+    "html": {
+      "drive_id": "1Ka_TS3-SPuPVHY46Z6SDHKoPnlGPvtm8",
+      "sha256": "4705d6a3ddaa2482655924ee2f8fe43a5dfec105032491e08fff724c2163d101"
+    }
+  },
+  "limitations": [
+    "Single outfit only, no claim of maximum attainable quality",
+    "Low-poly silhouette and baked source texture remain; motifs are procedural, not full manual repaint",
+    "Normal/roughness sampled in GGX still pair only, fast renderer motion",
+    "No Godot runtime benchmark or owner acceptance"
+  ],
+  "costume_master_promoted": false,
+  "rights": "PRIVATE_ONLY_NOT_VERIFIED"
+}
