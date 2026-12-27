@@ -1,0 +1,92 @@
+{
+  "schema": "JX2_CF03_NATIVE_TRANSFER_R1",
+  "status": "NATIVE_MESH_PARITY_RENDERED_PENDING_OWNER",
+  "branch": "jx2/01-character-animation",
+  "parent": "c4d3480aafe86bc00dff90da0a9bf7be07be225c",
+  "observed_pr72_head": "cb80de0eccd07e8c96edf1921200457abecfb6d5",
+  "cf01": {
+    "drive": "18t3OkVrVslK7n4GLVPoFFCYRhgnyuIPR",
+    "sha256": "2b3e49aceffd8dfeaf03395fd48614d60cee1b61986f860f956b8ac535711f83"
+  },
+  "cf02": {
+    "sha256": "147108ae0905a53b5fea4c997602b0cae0eb5e8b270a04d444dccc12a2900773",
+    "parts": [
+      {
+        "id": "14uiSymS4nk4uHzuWi9M3CU5Y1CCnilZU",
+        "bytes": 83886080,
+        "sha256": "d7fba10aefb4440c995c1afe7fcceaf3f582d09e5847910417eb5186d19d2a8b"
+      },
+      {
+        "id": "1Z1BogwMS0TLHadHnwfJia3GMXEfZ8Www",
+        "bytes": 74318586,
+        "sha256": "d54ff8af4daa0ef54f3ada495fb295edf3f1c92869214050280c4664867f4213"
+      }
+    ]
+  },
+  "blender": {
+    "version": "5.3.1",
+    "build": "6dba84d904e6",
+    "archive_sha256": "32949925325bb85ee4273ea4c05841aa7abad81c5549f6824bc182fe",
+    "restore_folder": "1SBSMoBlPd7J1WzCjPFsmyiviOOs9JdK3",
+    "restore_ci": 51670079540
+  },
+  "source_files_verified": 64,
+  "mesh_parity": {
+    "families": 4,
+    "meshes": 12,
+    "clips": 28,
+    "source_frames": 474,
+    "vertex_samples": 527484,
+    "max_error_source_units": 0.0001373291015625,
+    "tolerance": 0.001,
+    "method": "actual Blender depsgraph Armature Modifier, original weighted hierarchy and source matrix pose compensation; no retarget or cache replacement"
+  },
+  "render": {
+    "engine": "Cycles CPU",
+    "frames": 474,
+    "yaw_deg": 180,
+    "samples": "16 then 4 for preview; master 16",
+    "edge_clipped": 0,
+    "mean_clip_silhouette_iou": 0.9704550083366673,
+    "min_frame_silhouette_iou": 0.9454066265060241,
+    "video_frames": 646,
+    "fps": 60,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "browser": {
+    "dom_pairs": 28,
+    "pause_replay_resume": true,
+    "direct_file_navigation": "not verified; administrator block"
+  },
+  "private_drive": {
+    "folder": "1OmMAPSVDd8TaUbfHCgGILamjbIsGSNgt",
+    "master": {
+      "id": "11k7bmseZ_ENlKuIX-CNPLcPa_hgMa2eb",
+      "bytes": 34148809,
+      "sha256": "ba253f05891a50579f5671b60749659f5aa8b0ab04b1b3cc467cb64813d68d20"
+    },
+    "video": {
+      "id": "12eCJWXX7Fz81Ae_77XPMmsgY9ONltMvQ",
+      "sha256": "e64806ed6fc233bd9f246a38b51388f0120760855a31f9c9cd7c3792e2d120ef"
+    },
+    "html": {
+      "id": "1SqO5QQ0CzvJkL-2IITv0eTDqiXGv1Xyf",
+      "sha256": "593aca4933cdfd8fbb48a6e0ecdb1fd75a345af6cdcf17436baf48b40d1fa9fc"
+    },
+    "contact": {
+      "id": "1nqKw4w1XF6cHpCG9jGwZesjidYLk7Zsp",
+      "sha256": "6fd262b485462abc6faa90936efec1fa8d2ee3a9a04f1c6ef69c56effbb56137"
+    }
+  },
+  "limitations": [
+    "FM_EFF Footsteps nondeforming shear retained exactly in source NPZ; TRS approximation in Blender",
+    "Per-mesh source hierarchy maintained, not consolidated",
+    "One native yaw; remaining seven directions not rendered in Blender",
+    "Eevee failed Vulkan/EGL; Cycles CPU successful",
+    "No release rights; owner review pending"
+  ],
+  "scope": "Private research assets only, no shared registry edits, no integration, no main merge"
+}
