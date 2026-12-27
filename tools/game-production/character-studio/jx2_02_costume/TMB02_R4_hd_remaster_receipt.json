@@ -1,0 +1,85 @@
+{
+  "status": "R4_HD_MATERIAL_CANDIDATE_NOT_APPROVED",
+  "parent": "9035adf7f792f00b4c23db4cad95554ad8fb1f83",
+  "pr72_reference": "0a625dd4a96b6b2164fad91c8bd361ce811040a7",
+  "source": {
+    "r2": "1IxFL1uy6vl-ovkpZZYwxmiL0J-ky2u5w",
+    "r3": "1sSHxrC-xpU6JmoxdGAne8gqWj3gftRLb",
+    "cf03": "11k7bmseZ_ENlKuIX-CNPLcPa_hgMa2eb",
+    "chat05_candidate": "1CTw8jMUFVJIRO_KCcNAagoYRL2D8c2ky",
+    "chat05_head": "950e804ebe9277ba429a908b3c98806d7ba3c7e2",
+    "chat01_head": "434766f897fa6e0510a483d5b64baaf02f11facf",
+    "chat01_cf05_pending_owner": true
+  },
+  "audition": {
+    "native_screened": 58,
+    "compatible_four_sword_clips": 37,
+    "selection": [
+      "CF02-05",
+      "R2-SET-MA_SUP-074",
+      "R2-SET-FM_SEX-111",
+      "R2-SET-FM_EFF-161"
+    ],
+    "material_variants": 2,
+    "lighting_variants": 2,
+    "ggx_two_lights_families": 3,
+    "fourth_family_fast_preview_only": true
+  },
+  "materials": {
+    "atlases": 16,
+    "derived_pngs": 176,
+    "size": [
+      1024,
+      1024
+    ],
+    "source_face_albedo_untreated": true,
+    "method": "UV atlas region masks, authored procedural cloud embroidery, material palette and relief maps; no full hand repaint",
+    "emission": false,
+    "source_geometry_uv_ani_unchanged": true,
+    "source_weight_normalization": "same R2 runtime normalization, raw source unchanged"
+  },
+  "evidence": {
+    "source_samples": 321,
+    "rendered_before_after_frames": 642,
+    "clips": 16,
+    "edge_or_empty": 0,
+    "renderer": "CF02 CPU material proxy motion; Chat05 GGX stills for three families; not full PBR/Godot runtime",
+    "html_test": "Chromium set_content, FM_EFF cast nonempty, 0 page errors, 4 family and 4 action options",
+    "video": {
+      "resolution": [
+        1280,
+        720
+      ],
+      "fps": 60,
+      "frames": 524,
+      "duration": 8.733333,
+      "decode": "PASS"
+    }
+  },
+  "files": {
+    "delta": {
+      "drive_id": "1MCR7b_5HPRwj1RYPftLxECndlPJyAr6B",
+      "bytes": 30020672,
+      "sha256": "e8be239dfae11e731de7757c9d8b15a2f018a70a15104d5bf97aac96454fcaff"
+    },
+    "html": {
+      "drive_id": "1AqVxiMiXYGdryIfzmlOkFNcs20xpY9Lf",
+      "sha256": "53c4726415f2451fe176e268308d898c763ab42095c9f01f992e2efe6e0cbe2b"
+    },
+    "video": {
+      "drive_id": "1JVXU-aI7lINCSqn07B8IKw4jKQ1ycKHn",
+      "sha256": "b4903d0686e9998cdb039ce7cfec7e9e6867a29290adb68c68fd35dfb9f392ee"
+    }
+  },
+  "checklist": "CT01_CT15.csv in delta; CT13 and CT14 deferred to VFX, CT15 NOT_RUN",
+  "limits": [
+    "At game scale art improvement modest; no master promotion",
+    "No separate jade material audition or fully hand-repainted textile",
+    "GGX slow; fourth family not tested with GGX, normal/roughness not evaluated during full motion",
+    "Weapon representative pose only; no full clearance approval",
+    "No Godot runtime benchmark or final native material integration"
+  ],
+  "costume_master_promoted": false,
+  "pak_download_bytes": 0,
+  "rights": "PRIVATE_ONLY_NOT_VERIFIED"
+}
