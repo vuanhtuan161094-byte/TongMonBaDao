@@ -1,0 +1,76 @@
+{
+  "status": "R8_SHARPNESS_CANDIDATE_NOT_APPROVED",
+  "parent": "6e8c118975531255b15a4b8d1e61c61ca7b7dac8",
+  "pr72_reference": "4d329373e2fcf7b04321e3a27ac08d1f60e36333",
+  "source": {
+    "r2": "1IxFL1uy6vl-ovkpZZYwxmiL0J-ky2u5w",
+    "r2_sha256": "0bf13af546f778083f4a11e3ea1e28b48b4c329a8c2aa4edf05be8c29f138952",
+    "r7": "1XRFLoPzV672U5uATxv9zHHw1FJMfwbXF",
+    "r7_sha256": "259439c53e1e5ecec86cb3e0d50ac7b810a4f7b16982fe32e4376207de7da33b",
+    "outfits": [
+      "CF02-05",
+      "R2-SET-MA_SUP-074",
+      "R2-SET-FM_SEX-111",
+      "R2-SET-FM_EFF-161"
+    ],
+    "source_mesh_uv_weight_animation_unchanged": true,
+    "weapon": "existing R81/WP03 representative pose and texture unchanged at source"
+  },
+  "filter_audition": {
+    "configurations": 10,
+    "methods": [
+      "nearest",
+      "bilinear",
+      "trilinear",
+      "approximate 4-tap anisotropic",
+      "2x and 3x local supersampling",
+      "LOD bias",
+      "bounded native texture contrast and interior sharpening"
+    ],
+    "selected": "hybrid 1x bilinear+bounded source detail inside silhouette, 2x nearest+Lanczos AA at boundary",
+    "new_art": false,
+    "vfx": false
+  },
+  "evidence": {
+    "clips": 16,
+    "native_samples": 321,
+    "rendered_before_after_frames": 642,
+    "empty_frames": 0,
+    "boundary_touch_frames": 1,
+    "boundary_alpha_max": 13,
+    "video": {
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "frames": 524,
+      "duration": 8.733333,
+      "decode": "PASS"
+    },
+    "renderer": "existing CF02 software renderer extended with texture sampler",
+    "html": "standalone rendered review; browser playback not separately verified"
+  },
+  "files": {
+    "delta": {
+      "drive_id": "17WPh0JgAjbCoNJN1YwmocU7d6NejJFO4",
+      "sha256": "1788cc95a8e84c6053d08001fd9e89c26e8ce10f0b05edea0eda8d4f82f2462c",
+      "bytes": 10798
+    },
+    "video": {
+      "drive_id": "19d1hqv-eq9U206uOlqZlmXu7HN8XhWRy",
+      "sha256": "c2dff17bf225484ac3eedc9145c92df8cdca40e909d6cc9008051c91ea7ca388"
+    },
+    "html": {
+      "drive_id": "19DQ_Frh--qTyifY_4VcIqh3kXDJxrk9P",
+      "sha256": "a5db4aebbd8b36d001cdaa0c925339de14f58f3c83f3a75d95cc8b086e02b8b4"
+    }
+  },
+  "limitations": [
+    "Original texture information limits detail recovery; improvements are modest at game scale",
+    "Anisotropic approximation and local supersampled tiles, not GPU or full-frame 4K render",
+    "No Godot runtime benchmark or temporal aliasing metric",
+    "One low-alpha boundary touch, no formal clipping acceptance",
+    "No owner approval or batch rollout"
+  ],
+  "costume_master_promoted": false,
+  "rights": "PRIVATE_ONLY_NOT_VERIFIED"
+}
