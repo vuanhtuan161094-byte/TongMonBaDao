@@ -1,0 +1,57 @@
+{
+  "status": "OFFLINE_SOURCE_MATRIX_RENDERED_PENDING_OWNER",
+  "parent": "4fc836ec393fad8ca25875b3e884dacd7a12654a",
+  "observed_pr72_head": "07042e41a078644f879fd5f2743fd252d4eb46ed",
+  "candidate": {
+    "drive_id": "1rs8lvvdEGjE0hcY6e_RCSNl5_iH8eCsX",
+    "bytes": 11125820,
+    "sha256": "0f30bda46f8f2ce62313f32d3142f9c412a4bb68ab89c7db9d4a5262acc09d14",
+    "verified_drive_readback": true
+  },
+  "source": {
+    "cf03": "11k7bmseZ_ENlKuIX-CNPLcPa_hgMa2eb",
+    "r9": "1ADCRNbVgT6ENMIn3gcp6Pva5Cy8PM3xn",
+    "r84": "1_ocT4IbifcSjgkRXqGN_F387TwJmvtH2"
+  },
+  "selection": [
+    [
+      "MA_STD",
+      "JX2-00112",
+      "jade"
+    ],
+    [
+      "MA_SUP",
+      "JX2-00561",
+      "jade"
+    ],
+    [
+      "FM_SEX",
+      "JX2-00197",
+      "soft"
+    ],
+    [
+      "FM_EFF",
+      "JX2-00457",
+      "soft"
+    ]
+  ],
+  "evidence": {
+    "renderer": "existing CF02 source matrix CPU",
+    "native_frames": 219,
+    "video_frames": 432,
+    "width": 1280,
+    "height": 720,
+    "fps": 60,
+    "video_sha256": "967080a28d2d909f719915ff24d859e8df979465d3170ebe6bb1305d6ca398c6",
+    "comparison_sha256": "516807e8189579bfc71e1aa3092550f0800fa1f00a817c545d07efb72348113b"
+  },
+  "limitations": [
+    "Source heads swapped from native catalog; no geometry rewrite or new rig",
+    "Two texture/material variants per family; no body texture changes",
+    "Weighted bone coverage checked for seven source clips; three rendered at yaw 180",
+    "Unarmed clip preview; R84 weapon compatibility not retested",
+    "No new Blender file or Godot runtime acceptance",
+    "No rights asserted",
+    "Owner approval pending; current master unchanged"
+  ]
+}
