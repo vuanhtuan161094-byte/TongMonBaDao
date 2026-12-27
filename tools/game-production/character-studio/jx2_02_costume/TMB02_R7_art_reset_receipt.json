@@ -1,0 +1,71 @@
+{
+  "status": "R7_NATIVE_DONOR_ART_RESET_CANDIDATE",
+  "parent": "b614582d4223340f1745cb8a6268fb54ce8a062d",
+  "pr72_reference": "4d329373e2fcf7b04321e3a27ac08d1f60e36333",
+  "source": {
+    "base": "CF02-05",
+    "donor": "CF02-43",
+    "r5": "1hmm5zL1xUTauNrDfgKzYpkvH_kObMzYh",
+    "r6": "1BZMZlfxeTapuT7sA5CmpmKYgFm-JHCg4",
+    "audition": "15 body/leg combinations from five native donor sets; only final CF02-43 upper-body hybrid rendered through all clips"
+  },
+  "geometry": {
+    "donor_original_faces": 694,
+    "donor_retained_faces": 444,
+    "discarded_lower_body_faces": 250,
+    "base_legs_faces": 549,
+    "new_bezel_gem_pieces": 4,
+    "new_ornament_faces": 432,
+    "body_legs_ornaments_faces_total": 1425,
+    "weights": "native donor weights unchanged for retained faces; new ornament weights averaged from native anchor triangle; normalized",
+    "head_weapon_motion_identical": true
+  },
+  "material": {
+    "albedo_normal_roughness_metallic_ao": true,
+    "body_legs_2048": true,
+    "style": "jade enamel / ivory cloth / gold trim; authored UV cloud motif and R5 leg material recolor",
+    "vfx": false
+  },
+  "evidence": {
+    "samples": {
+      "guard": 16,
+      "run": 10,
+      "attack": 28,
+      "cast": 26
+    },
+    "before_after_frames": 160,
+    "edge_or_empty": 0,
+    "video": {
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "frames": 514,
+      "duration": 8.566667
+    },
+    "renderer": "existing CF02 CPU raster material proxy for motion; Chat05 GGX PBR matched still",
+    "html": "offline atlas preview, interaction not independently verified"
+  },
+  "files": {
+    "delta": {
+      "drive_id": "1XRFLoPzV672U5uATxv9zHHw1FJMfwbXF",
+      "sha256": "259439c53e1e5ecec86cb3e0d50ac7b810a4f7b16982fe32e4376207de7da33b",
+      "bytes": 20696471
+    },
+    "video": {
+      "drive_id": "1_PlFThnNSl0NakrUs4oSLdzaKamvs9lH",
+      "sha256": "0c49cc6838e56de92685a2ab513acc43c9e4cb38bcff8e4a873ab1e49327aea2"
+    },
+    "html": {
+      "drive_id": "1AHgkDrBnx41DhAVJm5b7aRHBnDn4sYcS",
+      "sha256": "5e45165b41f5f8baee2aca16fa3c76b4ee888e827d0cc7f94af1e7cdd40fe688"
+    }
+  },
+  "limitations": [
+    "JX2 donor, not JX3 native source",
+    "Blender unavailable, no full PBR motion",
+    "Removed overlapping donor lower body after visual review; no formal clipping or collision certification",
+    "No Godot benchmark; owner review required"
+  ],
+  "costume_master_promoted": false,
+  "rights": "PRIVATE_ONLY_NOT_VERIFIED"
+}
