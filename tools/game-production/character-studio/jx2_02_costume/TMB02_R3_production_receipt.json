@@ -1,0 +1,73 @@
+{
+  "status": "R3_PARTIAL_MATERIAL_AND_SPIRIT_PREVIEW_CANDIDATE",
+  "parent": "26e8b93effb1fa65837a821cc510b28f24ef2218",
+  "pr72_reference": "07042e41a078644f879fd5f2743fd252d4eb46ed",
+  "base_r2": {
+    "drive_id": "1IxFL1uy6vl-ovkpZZYwxmiL0J-ky2u5w",
+    "sha256": "0bf13af546f778083f4a11e3ea1e28b48b4c329a8c2aa4edf05be8c29f138952",
+    "unchanged": true
+  },
+  "recovery": {
+    "configurations_inherited": 966,
+    "outfits": 180,
+    "expanded_family_action_clip_records": 542,
+    "read_errors": 0,
+    "new_native": 0,
+    "native_matrix_pass": 58,
+    "parent_follow": 40,
+    "hold": 82
+  },
+  "material": {
+    "representatives": [
+      "CF02-43",
+      "R2-SET-MA_SUP-052",
+      "R2-SET-FM_SEX-110",
+      "R2-SET-FM_EFF-147"
+    ],
+    "maps": 36,
+    "source_mesh_uv_animation_unchanged": true,
+    "texture_method": "512px resample, sharpening, contrast, color and metal proxy; no newly painted motifs",
+    "render": "existing CF02 CPU renderer with source skinned normals and R81 sword poses",
+    "source_frames": 321,
+    "clips": 16,
+    "edge_frames": 0,
+    "empty_frames": 0
+  },
+  "vfx": {
+    "levels": 5,
+    "implementation": "projected UV ornament mask + time-varying screen-space preview and independent aura/rings/particles",
+    "shader": "candidate Godot spatial shader included; not compiled or integrated",
+    "chat05": "shared contract in delta, not independently accepted by Chat05"
+  },
+  "files": {
+    "delta": {
+      "drive_id": "1sSHxrC-xpU6JmoxdGAne8gqWj3gftRLb",
+      "sha256": "2e42378d9ac0da65eb55a5c786d54d7b7a16f88ae230cd2de648faed49b506b2"
+    },
+    "html": {
+      "drive_id": "1JiqStRWZhH9zFRtqDdbGpnvSFeiuBbFk",
+      "sha256": "416e18ae4591883db913b55ebe68bcc56ae953fbd45b43a619b9cb1ce069ac36",
+      "chromium_set_content": "4 family/4 action/5 level options; FM_EFF cast Than canvas nonempty, no pageerror; file:// administrator blocked"
+    },
+    "video": {
+      "drive_id": "1Suarjw7ak45cYhfkIHIdswVV6yjizxxV",
+      "sha256": "86a2e3fe69652ad50d6f69f61a1dc261457c8dca24c55196009ff60784bffd01",
+      "resolution": [
+        1280,
+        720
+      ],
+      "fps": 60,
+      "frames": 720
+    }
+  },
+  "checklist": "CT01-CT15.csv in delta; CT04 partial, CT13-14 prototype, CT15 NOT_RUN",
+  "limitations": [
+    "No new native set recovered; no additional complete sets proven",
+    "Material art is conservative candidate, not deep hand-authored textile remaster",
+    "Visual overlays only, Godot performance and shader compile NOT_RUN",
+    "Owner approval pending"
+  ],
+  "costume_master_promoted": false,
+  "pak_download_bytes": 0,
+  "rights": "PRIVATE_ONLY_NOT_VERIFIED"
+}
