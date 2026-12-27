@@ -1,0 +1,69 @@
+{
+  "status": "R9_SHARPNESS_COMPARISON_OWNER_REVIEW",
+  "parent": "e20a27bcc471444ed95f7c663ece3ee15a80acbf",
+  "pr72_reference": "4d329373e2fcf7b04321e3a27ac08d1f60e36333",
+  "source": {
+    "r2": "1IxFL1uy6vl-ovkpZZYwxmiL0J-ky2u5w",
+    "r8": "17WPh0JgAjbCoNJN1YwmocU7d6NejJFO4",
+    "outfits": [
+      "CF02-05",
+      "R2-SET-MA_SUP-074",
+      "R2-SET-FM_SEX-111",
+      "R2-SET-FM_EFF-161"
+    ],
+    "native_mesh_animation_unchanged": true
+  },
+  "experiment": {
+    "model": "locally trained residual luminance CNN; not Real-ESRGAN",
+    "train_textures": 226,
+    "patches": 1254,
+    "steps": 120,
+    "heldout": 17,
+    "synthetic_degradation_proxy_psnr": {
+      "bicubic": 29.080038713465765,
+      "cnn": 29.44625829223208,
+      "improved": 15
+    },
+    "game_scale_interior_gradient": {
+      "native": 30.105756759643555,
+      "r8": 30.620369911193848,
+      "bicubic": 31.220463752746582,
+      "cnn": 31.18317699432373
+    },
+    "mean_abs_rgb_difference_r8_vs_cnn": 1.7539373503978235,
+    "gradient_not_perceptual_metric": true
+  },
+  "evidence": {
+    "renderer": "existing CF02 CPU sampler",
+    "motion": {
+      "sampled_poses": 64,
+      "clips": 16,
+      "edge_or_empty": 0,
+      "full_motion_attempt": "TIMEOUT before completion",
+      "video": {
+        "width": 1280,
+        "height": 720,
+        "fps": 60,
+        "frames": 480,
+        "duration": 8,
+        "sample_hold_seconds": 0.5
+      }
+    },
+    "godot": "NOT_RUN_ENGINE_UNAVAILABLE",
+    "temporal_alias": "NOT_CERTIFIED"
+  },
+  "files": {
+    "delta": {
+      "drive_id": "1VZfvShk5qeusF5V4cI1_NAus1gPZyjmV",
+      "sha256": "59c6240082e40e189887a7c0e1816e6ec458ceaefffcacddc51b49e074828829"
+    },
+    "video": {
+      "drive_id": "14rcsP9zxTrQBO_Zhb43g54y291tmGqde",
+      "sha256": "79047d093459555e36707452f0e48285a9cd54f25dff183d33c1db3c6dc7bef3"
+    }
+  },
+  "recommendation": "Keep R8 Crisp Hybrid as default candidate; optional selective CNN texture test; do not upscale full inventory; verify in Godot and obtain owner approval before Golden master promotion.",
+  "costume_master_promoted": false,
+  "vfx": false,
+  "rights": "PRIVATE_ONLY_NOT_VERIFIED"
+}
