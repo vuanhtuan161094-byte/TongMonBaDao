@@ -1,0 +1,83 @@
+{
+  "batch": "TMB02 R10.1 OPEN-SOURCE AAA TEXTURE RECOVERY",
+  "status": "candidate_pending_owner_review_partial_model_coverage",
+  "base": "a3bbb6ce9a250327a2e7a7e88c80a53356abc8b9",
+  "pr72_head_observed": "b30417bda81515fcf0e06f0bc6a9b0a335eeb40a",
+  "branch": "jx2/02-costume-equipment",
+  "checkpoints": {
+    "R2": "1IxFL1uy6vl-ovkpZZYwxmiL0J-ky2u5w",
+    "R8": "17WPh0JgAjbCoNJN1YwmocU7d6NejJFO4",
+    "R9": "1VZfvShk5qeusF5V4cI1_NAus1gPZyjmV"
+  },
+  "renderer": "Blender 5.3.1 Cycles CPU; restored portable from verified Drive split archive; native baked albedo compensation, no glow",
+  "models": {
+    "HDcube": {
+      "completed": 5,
+      "total": 5,
+      "sha256": "f841188a346581b0e851f6306b69d50da0f5ac668498bb46a32c7c1c03589e58"
+    },
+    "RealESRGAN": {
+      "completed": 5,
+      "total": 5,
+      "sha256": "4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1"
+    },
+    "SwinIR": {
+      "completed": 4,
+      "total": 5,
+      "sha256": "b9afb61e65e04eb7f8aba5095d070bbe9af28df76acd0c9405aeb33b814bcfc6"
+    },
+    "PBRifyV4": {
+      "completed": 2,
+      "total": 5,
+      "sha256": "82db39e31e01da6816a9814c0553a8dcdb7bd2d655353e67075c9295068cb789"
+    }
+  },
+  "acquisition": {
+    "workflow": ".github/workflows/tmb02-r101-public-model-acquisition.yml",
+    "runs": [
+      52183574467,
+      52184035883
+    ],
+    "artifacts": [
+      18005755833,
+      18005323267
+    ],
+    "security": "public dependencies only; no private art transferred to acquisition runner; SHA256 matches runner manifests; weights_only=True; publisher authentication not independently established"
+  },
+  "candidate": {
+    "head0": "HDcube 4x",
+    "head1": "HDcube 4x",
+    "body0": "HDcube 4x",
+    "legs0": "HDcube 4x",
+    "weapon": "native representative WP03/R81",
+    "maps": "PBRify NormalV3 and RoughnessV2 on body/legs; experimental capped source-color metallic mask, not selected",
+    "native_pose_count": 80,
+    "encoded_frames": 514,
+    "resolution": "1280x720",
+    "fps": 60,
+    "alpha_render_difference_pixels_max": 0,
+    "boundary_or_empty": 0,
+    "scale_pixels": "89x159 approximate opaque guard bbox at game camera"
+  },
+  "drive": {
+    "delta": {
+      "id": "1jr0UBH8J0BWKytxvCFJvs_ti2OBNdL9s",
+      "sha256": "da7380ffa7ab134560574e4f294bebe7eab342648720caf997b4707ccc2c1496",
+      "bytes": 37828362
+    },
+    "video": {
+      "id": "12PmnTj6JKAuau_D0THIUBouONBeExe4W",
+      "sha256": "03dd5157b291e12e389d51d0b618dc6d4891ed3e5d2897c62f6c1080b8693963",
+      "bytes": 2197836
+    }
+  },
+  "limitations": [
+    "CPU time limited SwinIR weapon and PBRify V4 head1/legs/weapon",
+    "Godot runtime and compatible HD donor not validated",
+    "Source mesh/UV/rig/weights unchanged; packed .blend is review baked guard pose, not replacement rig; retain R2 native master",
+    "Licenses: HDcube model redistribution prohibited without permission, outputs not claimed by model author; weights excluded; upstream license confirmation incomplete for SwinIR and map weights; original JX2 assets private research only",
+    "No independent ground truth or formal tile seam measurement"
+  ],
+  "master_promotion": false,
+  "main_merge": false
+}
