@@ -1,0 +1,90 @@
+{
+  "status": "R2_RECOVERY_CANDIDATE_NOT_APPROVED",
+  "parent": "71f041677a40b4f0d358e60880cae1185780133e",
+  "pr72_reference": "07042e41a078644f879fd5f2743fd252d4eb46ed",
+  "source_inventory": {
+    "configurations": 966,
+    "sha_verified": 966,
+    "native_slot_order": 962,
+    "not_run": 4,
+    "unique_source_assets": 2559
+  },
+  "outfits": {
+    "total": 180,
+    "MA_STD": {
+      "native": 16,
+      "parent_follow": 7,
+      "hold": 24
+    },
+    "MA_SUP": {
+      "native": 26,
+      "parent_follow": 4,
+      "hold": 15
+    },
+    "FM_SEX": {
+      "native": 7,
+      "parent_follow": 19,
+      "hold": 18
+    },
+    "FM_EFF": {
+      "native": 9,
+      "parent_follow": 10,
+      "hold": 25
+    },
+    "native_four_clip_matrix": 58,
+    "parent_follow_candidate": 40,
+    "hold": 82
+  },
+  "visual": {
+    "representatives": 8,
+    "native_with_WP03_R81_sword": 4,
+    "parent_follow_unarmed": 4,
+    "clips": 32,
+    "native_frames": 644,
+    "empty_frames": 0,
+    "edge_touch_frames": 1,
+    "edge_touch": "MA_SUP-052 cast",
+    "video_frames": 1076,
+    "fps": 60,
+    "resolution": [
+      1280,
+      720
+    ],
+    "software_renderer": true,
+    "godot_runtime": "NOT_RUN",
+    "all_180_visual": "NOT_RUN"
+  },
+  "source_package": {
+    "drive_id": "1IxFL1uy6vl-ovkpZZYwxmiL0J-ky2u5w",
+    "sha256": "0bf13af546f778083f4a11e3ea1e28b48b4c329a8c2aa4edf05be8c29f138952",
+    "bytes": 31620560,
+    "native_assets": 774,
+    "candidate_sets": 98
+  },
+  "html": {
+    "drive_id": "17rxLAc5H-JchzNmoGlarfhq_fonRePBN",
+    "sha256": "2ed386b40eb39c5ce439f56fd0f8790bc97c6ad77de8251ef1da91a7b351c093"
+  },
+  "video": {
+    "drive_id": "1OWfxyM7yF3Fwt7QneopS7SzMGiSmV2fT",
+    "sha256": "76ebee74d39f6dc27dbe9f63e881083a3849a1c7597d362b2fa7291f31ba5b13"
+  },
+  "matrix": {
+    "drive_id": "1Q3fYYZaVAeEQ0z9xN-kVk91QcMgUQJg2",
+    "sha256": "cdf8746c78e7bd9016a9b439dbf8fb8de22f136449afaa134a2965cc3bed685a"
+  },
+  "outfit_matrix": {
+    "drive_id": "1Z8gvgYaQpE-6imzxUaAK7ZLHBfn5MU68",
+    "sha256": "4ea5b3f1220c6dbfbdb665f0888147c10852e6b76775646785d2aa53f90c2fab"
+  },
+  "limits": [
+    "parent-follow is not exact recovered cloth animation",
+    "82 HOLD; no promotion",
+    "native matrix does not prove full visual compatibility",
+    "representative sword only; no full weapon clearance or grip acceptance",
+    "source 3D native, no mass bake, no Godot benchmark"
+  ],
+  "costume_master_promoted": false,
+  "pak_download_bytes": 0,
+  "rights": "PRIVATE_ONLY_NOT_VERIFIED"
+}
