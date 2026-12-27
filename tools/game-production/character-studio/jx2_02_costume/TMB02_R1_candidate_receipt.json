@@ -1,0 +1,69 @@
+{
+  "status": "R1_CANDIDATE_NOT_APPROVED",
+  "parent": "ee8cd0e2048c2d480c6cd0f145de67321fca3c51",
+  "pr72_reference": "3f282e9db81baaf7ca6fdd0d4e403cc0f89c4a4b",
+  "source_master": {
+    "drive_id": "12x0PELpvDIpTSUzvXiYvHi6zcBQHHkT4",
+    "sha256": "6f4b1be47d8ec42f47fd8fbbccef221ffb27a1da01331a1a6124ff37054f2e93",
+    "unchanged": true
+  },
+  "character_baseline": {
+    "drive_id": "11k7bmseZ_ENlKuIX-CNPLcPa_hgMa2eb",
+    "sha256": "ba253f05891a50579f5671b60749659f5aa8b0ab04b1b3cc467cb64813d68d20"
+  },
+  "inventory": {
+    "configurations": 2046,
+    "texture_complete": 966,
+    "inner_manifest_sha256": "0038dacd0225bdb4791980ffe3b0ed06fd10250d74025c03b51d29bd58285756",
+    "zip_sha256": "2d018d5df58686dd54df66d299021910282cb9000fdb897a8541477365de7c1b",
+    "source_sets_screened": 47,
+    "guard_matrix_pass": 14,
+    "guard_run_attack_cast_matrix_pass": 9
+  },
+  "candidate": {
+    "family": "MA_STD",
+    "ids": [
+      "CF02-05",
+      "CF02-25",
+      "CF02-43",
+      "CF02-46"
+    ],
+    "slots": [
+      "head",
+      "body",
+      "legs"
+    ],
+    "method": "Existing CF01/CF02 CPU renderer; exact native raw bone names, normalized costume weights proportionally, original meshes and ANI untouched; editable material maps; no Godot or weapon fit.",
+    "source": {
+      "drive_id": "1qlImiQerrQdlrTvBRwNzxs8tPHsvXBo6",
+      "sha256": "a9e1a48ef84714d5a97db536f6cd9163bba5b68dea41578ddf98fe5f24260788"
+    },
+    "video": {
+      "drive_id": "1d1Sws1Pqn5IBZq1SDgMY5yR0NKkF-6jG",
+      "sha256": "9cd6a273000345d475746a530af2aba0097684c9a9b896cc5a95bfa40e2c8b6a",
+      "resolution": [
+        1280,
+        720
+      ],
+      "fps": 60,
+      "frames": 542
+    },
+    "html": {
+      "drive_id": "1iHsa3vuekeP0oC-uQllLbOC64cWRefYp",
+      "sha256": "fb4470d40bae8a0e0d972dc3d3688338c2ad4d09aa209cc75c564bad73953c5a"
+    },
+    "image": {
+      "drive_id": "1jJEi0qIzR86kOF1wcTAFfoegmO6zAjvT",
+      "sha256": "6dc7444107981b2020ad180cb33402df08fa1f6d314e467c43d7fab20ab69cac"
+    }
+  },
+  "remaining": [
+    "owner visual approval",
+    "weapon fit and Godot runtime",
+    "remaining cloth bone/MTL dependencies",
+    "retrieve other family source payloads from existing packs, not PAK"
+  ],
+  "costume_master_promoted": false,
+  "source_pak_download_bytes": 0,
+  "rights": "PRIVATE_ONLY_NOT_VERIFIED"
+}
