@@ -1,0 +1,69 @@
+{
+  "status": "BLENDER_NATIVE_SWAP_PROVEN_GODOT_RUNTIME_NOT_RUN",
+  "baseline": "baee4d8cc80ad6f62e9ee2e8482c222230f137ce",
+  "head_before_receipt": "944ded8924be452cc1ebce550bf3db8fefe9b8b6",
+  "pr72_reference": "b30417bda81515fcf0e06f0bc6a9b0a335eeb40a",
+  "native_R2_drive_id": "1IxFL1uy6vl-ovkpZZYwxmiL0J-ky2u5w",
+  "candidate_drive": {
+    "id": "1yI3CpGvmZafNeZmqH147KTfxj5eecxYD",
+    "bytes": 12659962,
+    "sha256": "6fd1bf876929124fea83f2c61630c6fbd8a02dc19fe48f57aefb2eb07cfc5df5"
+  },
+  "family": "FM_SEX",
+  "head": "R2-FM_SEX-0523",
+  "outfits": [
+    {
+      "id": "110",
+      "upper": "0586",
+      "lower": "0662"
+    },
+    {
+      "id": "100",
+      "upper": "0582",
+      "lower": "0658"
+    },
+    {
+      "id": "111",
+      "upper": "0607",
+      "lower": "0685"
+    },
+    {
+      "id": "114",
+      "upper": "0620",
+      "lower": "0698"
+    },
+    {
+      "id": "118",
+      "upper": "0628",
+      "lower": "0706"
+    }
+  ],
+  "module_count": 11,
+  "clips": {
+    "guard": 8,
+    "run": 10,
+    "attack": 28,
+    "cast": 26
+  },
+  "weighted_bone_coverage": "PASS",
+  "palette_reference_max_error_native_units": 0,
+  "raw_weight_max_sum_deviation": 0.1,
+  "weight_policy": "Original bytes retained; nonzero weights normalized only for playback",
+  "inverse_bind_policy": "Independent per module; shared source pose stream",
+  "blender": {
+    "version": "5.3.1",
+    "renders": 5,
+    "head_object_count": 1,
+    "source": "Editable blend with exact native frame samples as shape keys; not a live armature; frame index timeline"
+  },
+  "godot": {
+    "status": "NOT_RUN_ENGINE_UNAVAILABLE",
+    "source": "Standalone pilot with exact native matrix CPU skinning, shared clip clock, independent module palettes; source only, not integrated into production"
+  },
+  "weapon": "Empty slot only, no socket or weapon test",
+  "material": "Source diffuse pixels and slot order unchanged; unlit alpha-cutoff preview shader, not original JX shader",
+  "seam": "Visual inspection at guard pose only",
+  "rights": "PRIVATE_ONLY_NOT_VERIFIED",
+  "master_promoted": false,
+  "merge_main": false
+}
