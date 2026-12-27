@@ -1,0 +1,69 @@
+{
+  "status": "BLENDER_NATIVE_CANDIDATE_PENDING_OWNER_ART_APPROVAL",
+  "parent": "434766f897fa6e0510a483d5b64baaf02f11facf",
+  "observed_pr72_head": "07042e41a078644f879fd5f2743fd252d4eb46ed",
+  "candidate": {
+    "drive_id": "1ihyQQJAy_LmLyc5YhX0qyby9wVkVAg28",
+    "bytes": 36948771,
+    "sha256": "bee7a03712453b9ba137b4f68c3797dcb692bc7c0493fa5dd3b743ec4b74faff",
+    "drive_readback_verified": true,
+    "shared": false
+  },
+  "blender": {
+    "version": "5.3.1",
+    "build": "6dba84d904e6",
+    "archive_sha256": "32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe",
+    "editable_blends": 4,
+    "reloaded_packed_textures": true,
+    "cycles_stills": 8,
+    "clip_count": 28,
+    "native_max_vertex_error": {
+      "MA_STD": 0.00011444091796875,
+      "MA_SUP": 0.0001373291015625,
+      "FM_SEX": 0.0001220703125,
+      "FM_EFF": 0.000152587890625
+    },
+    "tolerance": 0.001
+  },
+  "selection": [
+    [
+      "MA_STD",
+      "JX2-00112",
+      "pearl"
+    ],
+    [
+      "MA_SUP",
+      "JX2-00561",
+      "pearl"
+    ],
+    [
+      "FM_SEX",
+      "JX2-00197",
+      "silk"
+    ],
+    [
+      "FM_EFF",
+      "JX2-00457",
+      "silk"
+    ]
+  ],
+  "evidence": {
+    "motion_renderer": "CF02 source-matrix CPU, native R84 single-hand sword ANI and WP03 sword 01 socket R81",
+    "native_frames": 217,
+    "video_frames": 404,
+    "width": 1280,
+    "height": 720,
+    "fps": 60,
+    "edge_clipped": 0,
+    "comparison_sha256": "fcfe3b5bdb827b226d6924825f15548072dffe16ba10cddff1b3e4e97396a773",
+    "blender_face_sha256": "27928ab315e01c7faf2d13ffb281bb0f4672d4c34840b02f8df1acaad27d174d",
+    "video_sha256": "f68ad5ae87874b8ff4071cc0f1aeb2b438f7263a98031a42af598bc7122cc5d4"
+  },
+  "limitations": [
+    "Modest visual improvement; legacy 128px source atlas, MA_STD outfit occlusion and FM_EFF coarse hair alpha remain",
+    "Original native geometry and weights preserved; skin masks edited on local copies of CF03 costume only",
+    "Sword clips tested by native source matrix renderer, not embedded in BLENDs; BLENDs retain seven CF03 clips per family",
+    "No full cross-chat outfit test or Godot Web PASS",
+    "Owner approval pending; CF03 master unchanged; no rights asserted"
+  ]
+}
