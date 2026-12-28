@@ -1,0 +1,28 @@
+name: TMB02 R11A official JX2 Xinzhuan source probe
+on:
+  push:
+    branches: ['jx2/02-costume-equipment']
+    paths: ['.github/workflows/tmb02-r11a-source-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Inspect official distribution only
+        shell: bash
+        run: |
+          mkdir -p evidence
+          curl -fL --connect-timeout 8 --max-time 20 https://jx2xz.xoyo.com/download.html -o evidence/download.html 2>evidence/page.log || true
+          curl -fL --connect-timeout 8 --max-time 45 --max-filesize 65000000 https://jx2xz.update.dl.kingsoft.com/jx2update_1.00-1.02_New.zip -o /tmp/jx2xz_patch.zip 2>evidence/patch.log || true
+          if unzip -t /tmp/jx2xz_patch.zip >evidence/zip_test.txt 2>&1; then
+            sha256sum /tmp/jx2xz_patch.zip >evidence/sha256.txt
+            unzip -l /tmp/jx2xz_patch.zip >evidence/zip_listing.txt
+          fi
+          # No installer execution, no client installation, no asset upload.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tmb02-r11a-official-source-probe
+          path: evidence/
+          retention-days: 1
