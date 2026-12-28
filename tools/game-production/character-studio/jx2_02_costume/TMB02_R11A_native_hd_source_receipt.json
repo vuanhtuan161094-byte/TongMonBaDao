@@ -1,0 +1,54 @@
+{
+  "status": "R11A_SOURCE_RECOVERY_BLOCKED_NO_COMPATIBLE_HD_DONOR",
+  "requested_base": "944ded8924be452cc1ebce550bf3db8fefe9b8b6",
+  "preexisting_branch_head": "c4232e6a4b75c2511f13055908ceca2a9784a01e",
+  "parent": "8f4af80822ab0f094fb09ab224fa3a2832563444",
+  "pr72_live_head": "b30417bda81515fcf0e06f0bc6a9b0a335eeb40a",
+  "target": {
+    "id": "CF02-05",
+    "name": "子夜",
+    "native_head_atlas": 128,
+    "native_body_legs_atlas": 256
+  },
+  "local_audit": {
+    "tga_scanned": 3305,
+    "dimension_counts": {
+      "128x128": 1695,
+      "256x256": 937,
+      "512x512": 58,
+      "other": 615
+    },
+    "at_least_one_dimension_512_or_more": 86,
+    "existing_four_action_matrix_pass_sets": 58,
+    "sets_with_costume_atlas_over_256": 0,
+    "alternate_candidate": "猴年 hair atlas 256x512, motion candidate only, not compatible Tử Dạ replacement",
+    "compatible_hd_donor_verified": 0,
+    "sha256_audit": "86102f068df2b0501b1016e8f2aace875e081946a017c3bb8ad95ff3a3d831fb"
+  },
+  "official_source": {
+    "edition": "剑网2新传",
+    "download_page": "https://jx2xz.xoyo.com/download.html",
+    "portable_url": "https://jx2-xoyo.xoyocdn.com/setup/Jx2NewGame_v334.zip",
+    "version": "3.34",
+    "date": "2025-06-17",
+    "advertised_size": "2.7 GB",
+    "probe_run": 52192315428,
+    "probe_artifact": 18008323149,
+    "legacy_patch": "DNS resolution failure",
+    "range_probe_run": 52192488159,
+    "range_probe_artifact": 18007854080,
+    "range_result": "HTTP 403; zero archive bytes read",
+    "license": "No verified redistribution or commercial asset reuse permission"
+  },
+  "evidence": {
+    "official_probe_sha256": "d4c168d62aa1d9e0738b6584a61405c6313be6270ec789643db0adf9b0a475a8",
+    "range_probe_sha256": "99ae1ce972dae0c75403977ac16a8c4d1f6b51c1388182898cc0ec729b8782fe"
+  },
+  "limits": [
+    "No external native HD asset recovered",
+    "No new Blender comparison because no verified compatible donor",
+    "No UV/topology/skeleton/animation equivalence claim",
+    "No PAK redownload, no master promotion, no main merge"
+  ],
+  "next_gate": "Obtain authorized portable client or legitimately accessible official asset package, inspect ZIP manifest and PAK checksums first; alternatively test masked multi-view texture refinement on one region."
+}
