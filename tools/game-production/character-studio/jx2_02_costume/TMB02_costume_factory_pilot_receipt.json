@@ -1,0 +1,47 @@
+{
+  "status": "COSTUME_FACTORY_PILOT_WEB_PASS",
+  "parent": "c4232e6a4b75c2511f13055908ceca2a9784a01e",
+  "baseline_studio": "1rzBR4ad5wtLtJdpPcHlkmv8cTMmqCFoS",
+  "native_candidate": "1yI3CpGvmZafNeZmqH147KTfxj5eecxYD",
+  "output": {
+    "drive_id": "1Njoq8U7D532vBE4KHszc7KPP2EkHdNQR",
+    "bytes": 8249240,
+    "sha256": "3ca2d66e645d8738f7c184804f86ecab011913f77f44226ef0e9995931ee1079"
+  },
+  "factory": {
+    "id": "FACTORY-FM_SEX-110-LAMNGOC",
+    "base": "R2-SET-FM_SEX-110",
+    "head": "HEAD",
+    "upper_vertices": 503,
+    "lower_vertices": 303,
+    "atlas": "factory_lam_ngoc_110.png",
+    "resolution": [
+      256,
+      256
+    ],
+    "changed_pixels": 11775,
+    "alpha_preserved": true,
+    "method": "Selective native cloth atlas color masks and new geometric embroidery motif; independent texture and outfit slots. No mesh, weight, UV or palette modifications; no claim of topology redesign.",
+    "outfit_count": 6
+  },
+  "validation": {
+    "chromium": "PASS",
+    "deterministic_swap_tests": 24,
+    "head_vertices_unchanged": 24,
+    "clock_unchanged": 24,
+    "frame_unchanged": 24,
+    "clips": [
+      "guard",
+      "run",
+      "attack",
+      "cast"
+    ],
+    "javascript_errors": 0,
+    "continuous_live_swap": "NOT_TESTED",
+    "renderer": "Existing Canvas CPU 3D rasterizer",
+    "godot": "NOT_RUN"
+  },
+  "imagegen": false,
+  "main_merge": false,
+  "master_promoted": false
+}
