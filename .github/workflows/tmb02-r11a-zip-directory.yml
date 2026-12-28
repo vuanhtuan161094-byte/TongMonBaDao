@@ -1,0 +1,62 @@
+name: TMB02 R11A official ZIP central directory
+on:
+  push:
+    branches: ['jx2/02-costume-equipment']
+    paths: ['.github/workflows/tmb02-r11a-zip-directory.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read only ZIP directory with HTTP Range
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY' >evidence/result.json
+          import io, urllib.request, re, zipfile, json
+          url='https://jx2-xoyo.xoyocdn.com/setup/Jx2NewGame_v334.zip'
+          budget=16*1024*1024
+          used=0
+          class Remote(io.RawIOBase):
+              def __init__(self):
+                  self.pos=0
+                  _, self.size=self.range(0,1,True)
+              def range(self,a,n,initial=False):
+                  global used
+                  if n<0 or n>budget-used: raise ValueError('Range budget exceeded')
+                  req=urllib.request.Request(url,headers={'Range':f'bytes={a}-{a+n-1}','Accept-Encoding':'identity','User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=12) as r:
+                      if r.status!=206: raise ValueError(f'HTTP {r.status}: range not supported; full download refused')
+                      m=re.fullmatch(r'bytes (\d+)-(\d+)/(\d+)',r.headers.get('Content-Range',''))
+                      if not m or int(m[1])!=a or int(m[2])!=a+n-1: raise ValueError('Unexpected range')
+                      b=r.read(n+1)
+                      used+=len(b)
+                      if len(b)!=n: raise ValueError('Short or oversized response')
+                      return b,int(m[3])
+              def readable(self): return True
+              def seekable(self): return True
+              def tell(self): return self.pos
+              def seek(self,offset,whence=0):
+                  self.pos=offset if whence==0 else self.pos+offset if whence==1 else self.size+offset
+                  return self.pos
+              def read(self,n=-1):
+                  n=self.size-self.pos if n<0 else min(n,self.size-self.pos)
+                  if n<=0: return b''
+                  b,_=self.range(self.pos,n)
+                  self.pos+=len(b)
+                  return b
+          try:
+              f=Remote()
+              with zipfile.ZipFile(f) as z:
+                  all_files=[dict(path=i.filename,bytes=i.file_size,compressed=i.compress_size,crc32=f'{i.CRC:08x}',method=i.compress_type) for i in z.infolist()]
+              print(json.dumps(dict(status='DIRECTORY_ONLY',url=url,archive_size=f.size,bytes_read=used,count=len(all_files),members=all_files),ensure_ascii=True))
+          except Exception as e:
+              print(json.dumps(dict(status='BLOCKED',url=url,error=str(e),bytes_read=used)))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tmb02-r11a-zip-directory
+          path: evidence/
+          retention-days: 1
