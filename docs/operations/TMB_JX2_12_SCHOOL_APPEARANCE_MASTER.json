@@ -2729,5 +2729,37 @@
       "wave": 39
     },
     "note": "Counts are exact ordered body channel layout candidates plus weighted name coverage, not verified skin/attachment/runtime. Raw tool channels retained. Farming phase semantics, rest/sleep loops, alchemy, forging, construction, carrying, generic heal and breakthrough remain open. NPC bindings are object-specific; no NPC-to-player substitution."
+  },
+  "combat_animation_library": {
+    "status": "SOURCE_COMBAT_INDEX_READY_RUNTIME_OPEN",
+    "base_head": "56aee02aa8bd7749a8d0ca1dcb26bc7c9850726a",
+    "inherited_head": "2bc754eb86ccf32b29546884c03baceddd4c0881",
+    "receipt": "TMB_JX2_FULL_COMBAT_ANIMATION_RECEIPT.md",
+    "private_drive_id": "1pWZa3xAvWIdizKg3z1oq5ADMuCKtVR9b",
+    "sha256": "ba4ea81a7e57bbd9a5c2b6d70de871ba2d92905d636c4edb4f372924074a9a45",
+    "summary_drive_id": "1Lam9V_UoR9ZKi0TfK_DOwFwqJx1gb2RP",
+    "summary_sha256": "2cd2c877fb5ae286a4c125174423b4a34da202cc23a214551df14edf48fef706",
+    "counts": {
+      "source_ani_before": 1520,
+      "additional_single_clip_raw_pass": 84,
+      "additional_unique_family_weighted_candidates": 71,
+      "additional_raw_only": 13,
+      "total_distinct_raw_verified": 1604,
+      "target_labels": 95,
+      "target_unseen_catalog_rows": 412,
+      "held_raw_layout_rows": 328,
+      "held_distinct_hashes": 322,
+      "stance_family_rows": 60,
+      "attack_coverage_rows": 55,
+      "critical_coverage_rows": 54,
+      "original_skill_reference_rows": 1046,
+      "original_skill_reference_labels": 316,
+      "r84_atlas_sha_pass": 148,
+      "r84_groups": 28,
+      "r84_source_ani_distinct": 108,
+      "runtime_approved": 0,
+      "approved_combo_sequences": 0
+    },
+    "note": "Numbered attack variants and phase labels do not prove executable combo chains. Candidate family layout and weighted channel coverage do not prove fitted equipment or approved school casts. All prior HOLDs preserved. Fan/orb unresolved."
   }
 }
