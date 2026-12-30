@@ -2695,5 +2695,39 @@
       "runtime_ready": 0
     },
     "note": "Ordinary idle, walk, meditation, herb gathering, emotes and other native labels are no longer blanket missing. Outfit-specific compatibility is based on exact family and complete weighted bone-name coverage; actual equipped fit, full pose acceptance, job/cast semantics, clock and Godot remain OPEN. No new actions authorized."
+  },
+  "living_sect_animation": {
+    "status": "PARTIAL_NATIVE_SOURCE_RECOVERY_NOT_RUNTIME",
+    "base_head": "ddbb356ea8c0855b57496afc867f92be5afaf083",
+    "receipt": "TMB_JX2_LIVING_SECT_ANIMATION_RECEIPT.md",
+    "private_drive_id": "1f7K0J3tShCeia9MzR9qougjKwVXVD9WU",
+    "sha256": "abf74dad87678df0412739d579e4c135a1a846f9691673143881b19a3c891c0a",
+    "summary_drive_id": "1RHoNJ3IjpIevn8HwYp5c3gBDf_FQS2n2",
+    "summary_sha256": "0ef093016f546815c1722a60337799bf33ac35c2ed4ae70de1431972b5c0e375",
+    "counts": {
+      "reviewed_labels": 47,
+      "verified_single_clip_ani": 152,
+      "new_distinct_ani_vs_prior": 120,
+      "unique_family_layout_candidate_rows": 135,
+      "held_rows": 7,
+      "npc_objects_indexed": 1962,
+      "target_npc_objects": 17,
+      "target_npc_distinct_ani": 15,
+      "work_prop_objects_raw_verified": 7,
+      "runtime_approved": 0
+    },
+    "coverage": {
+      "mining": 37,
+      "forestry": 37,
+      "field_cultivation_candidate": 37,
+      "seed_collection_candidate": 13,
+      "silk_processing": 37,
+      "leather_processing": 37,
+      "sit_down": 39,
+      "lie_down": 39,
+      "salute": 39,
+      "wave": 39
+    },
+    "note": "Counts are exact ordered body channel layout candidates plus weighted name coverage, not verified skin/attachment/runtime. Raw tool channels retained. Farming phase semantics, rest/sleep loops, alchemy, forging, construction, carrying, generic heal and breakthrough remain open. NPC bindings are object-specific; no NPC-to-player substitution."
   }
 }
