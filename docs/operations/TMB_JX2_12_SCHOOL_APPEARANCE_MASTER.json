@@ -1,0 +1,2307 @@
+{
+  "schema": "tmb.jx2.12_school_appearance_master.v1",
+  "status": "OWNER_REVIEW_ONLY_NOT_RUNTIME",
+  "base_head": "3e89286f709e09d96422183eece8f3e7e8a8990a",
+  "sources": {
+    "character": {
+      "archive": "JX2_CF03_Private_Master.zip",
+      "sha256": "ba253f05891a50579f5671b60749659f5aa8b0ab04b1b3cc467cb64813d68d20",
+      "ref": "CF03_NATIVE_MANIFEST.json",
+      "branch": "d334cb44b764ce0d6eaf33f7cab1f51b4440e566"
+    },
+    "costume": {
+      "archive": "TMB02_R2_candidate_native_source.zip",
+      "sha256": "0bf13af546f778083f4a11e3ea1e28b48b4c329a8c2aa4edf05be8c29f138952",
+      "ref": "compatibility_matrix.json / native_index.json",
+      "branch": "3e011a04c9d407dce95efa23c3f3cc3acf2fc602"
+    },
+    "outfit_matrix": {
+      "archive": "TMB02_R2_outfit_compatibility.csv",
+      "sha256": "4ea5b3f1220c6dbfbdb665f0888147c10852e6b76775646785d2aa53f90c2fab"
+    },
+    "slot_matrix": {
+      "archive": "TMB02_R2_compatibility_matrix.csv",
+      "sha256": "cdf8746c78e7bd9016a9b439dbf8fb8de22f136449afaa134a2965cc3bed685a"
+    },
+    "weapons": {
+      "archive": "WP03_Editable_Master.zip",
+      "sha256": "02dccd429856652e38debcac6f493ca6e769eb89bb33282d5b6b5499f125f09e",
+      "ref": "wp03_assets.json",
+      "branch": "b73f1f8bff6bbc6174d7a6ccbd846e1fc08b5b0f"
+    },
+    "practical": {
+      "archive": "JX2_PRACTICAL_COMBAT_INDEX_R84.zip",
+      "sha256": "4bbd94b9faa30b6fa048a4c9952e52935cc94e007f68211e7b0373db79208aae",
+      "ref": "selection.json / manifest.json"
+    },
+    "hd": {
+      "archive": "JX2_NATIVE_HD_R2_PRIVATE.zip",
+      "sha256": "44b40980c83824553cb0d3a4a1c26dba18967d6a4fee1feaae2fb8e062c1bcd7",
+      "ref": "JX2_HD_NATIVE_R2/manifest.json"
+    }
+  },
+  "counts": {
+    "school": 12,
+    "distinct_outfit_candidates": 24,
+    "male": 12,
+    "female": 12,
+    "canonical_ready": 0,
+    "candidate": 10,
+    "blocked": 14,
+    "wp03_primary_prop_candidates": 12,
+    "verified_unique_source_assets": 167,
+    "existing_clip_pages_checked": 96,
+    "existing_source_samples": 1951,
+    "new_render_frames": 0
+  },
+  "candidates": [
+    {
+      "school_id": "sword",
+      "school_name": "Kiếm Tu",
+      "sex": "male",
+      "candidate_id": "JX2-sword-male",
+      "legacy_aschar_id": 48,
+      "native_body_family": "MA_STD",
+      "native_outfit_id": "CF02-05",
+      "native_outfit_source_name": "子夜",
+      "head_asset_id": "R2-MA_STD-0040",
+      "upper_asset_id": "R2-MA_STD-0121",
+      "lower_asset_id": "R2-MA_STD-0200",
+      "costume_source_receipt": "sources.costume; outfits[id=CF02-05]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "sword",
+      "legacy_presentation_weapon_family": "jian",
+      "default_weapon_asset_id": "WP03:01",
+      "weapon_source_receipt": "sources.weapons; weapons[id=1]; Kiếm 01",
+      "reference_body_weapon_profile": {
+        "source": "sources.practical",
+        "selection_key": "MA_STD_01",
+        "profile": "R81",
+        "status": "base body/weapon candidate only; not selected outfit clearance"
+      },
+      "animation_profile_id": "R2:CF02-05:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-05_guard.png",
+          "source_frame_count": 19
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-05_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-05_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-05_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "单手类战斗站立",
+          "exact_locator": "sources.costume outfits[id=CF02-05].motion.guard.choices; label ends with 单手类战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "单手类奔跑",
+          "exact_locator": "sources.costume outfits[id=CF02-05].motion.run.choices; label ends with 单手类奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "单手类剑攻击00",
+          "exact_locator": "sources.costume outfits[id=CF02-05].motion.attack.choices; label ends with 单手类剑攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Kiếm một tay; cast riêng theo kỹ năng; đối chiếu kiếm đã trang bị."
+      ],
+      "canonical_readiness": "candidate",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Kiếm một tay; cast riêng theo kỹ năng; đối chiếu kiếm đã trang bị.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Trắng–đen, áo dài viền kim; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "sword",
+      "school_name": "Kiếm Tu",
+      "sex": "female",
+      "candidate_id": "JX2-sword-female",
+      "legacy_aschar_id": 49,
+      "native_body_family": "FM_SEX",
+      "native_outfit_id": "R2-SET-FM_SEX-111",
+      "native_outfit_source_name": "子夜",
+      "head_asset_id": "R2-FM_SEX-0529",
+      "upper_asset_id": "R2-FM_SEX-0607",
+      "lower_asset_id": "R2-FM_SEX-0685",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-FM_SEX-111]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "sword",
+      "legacy_presentation_weapon_family": "jian",
+      "default_weapon_asset_id": "WP03:01",
+      "weapon_source_receipt": "sources.weapons; weapons[id=1]; Kiếm 01",
+      "reference_body_weapon_profile": {
+        "source": "sources.practical",
+        "selection_key": "FM_SEX_01",
+        "profile": "R81",
+        "status": "base body/weapon candidate only; not selected outfit clearance"
+      },
+      "animation_profile_id": "R2:R2-SET-FM_SEX-111:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-111_guard.png",
+          "source_frame_count": 8
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-111_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-111_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-111_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "单手类战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-111].motion.guard.choices; label ends with 单手类战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "单手类奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-111].motion.run.choices; label ends with 单手类奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "单手类剑攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-111].motion.attack.choices; label ends with 单手类剑攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Kiếm một tay; cast riêng theo kỹ năng; đối chiếu kiếm đã trang bị."
+      ],
+      "canonical_readiness": "candidate",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Kiếm một tay; cast riêng theo kỹ năng; đối chiếu kiếm đã trang bị.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Trắng–đen, áo dài viền kim; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "blade",
+      "school_name": "Đao Tu",
+      "sex": "male",
+      "candidate_id": "JX2-blade-male",
+      "legacy_aschar_id": 50,
+      "native_body_family": "MA_STD",
+      "native_outfit_id": "CF02-25",
+      "native_outfit_source_name": "七夕",
+      "head_asset_id": "R2-MA_STD-0016",
+      "upper_asset_id": "R2-MA_STD-0096",
+      "lower_asset_id": "R2-MA_STD-0173",
+      "costume_source_receipt": "sources.costume; outfits[id=CF02-25]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "blade",
+      "legacy_presentation_weapon_family": "dao",
+      "default_weapon_asset_id": "WP03:03",
+      "weapon_source_receipt": "sources.weapons; weapons[id=3]; Đao 01",
+      "reference_body_weapon_profile": {
+        "source": "sources.practical",
+        "selection_key": "MA_STD_03",
+        "profile": "R82",
+        "status": "base body/weapon candidate only; not selected outfit clearance"
+      },
+      "animation_profile_id": "R2:CF02-25:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-25_guard.png",
+          "source_frame_count": 19
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-25_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-25_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-25_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "单手类战斗站立",
+          "exact_locator": "sources.costume outfits[id=CF02-25].motion.guard.choices; label ends with 单手类战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "单手类奔跑",
+          "exact_locator": "sources.costume outfits[id=CF02-25].motion.run.choices; label ends with 单手类奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "单手类剑攻击00",
+          "exact_locator": "sources.costume outfits[id=CF02-25].motion.attack.choices; label ends with 单手类剑攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Nguồn dùng họ ANI một tay; cần xác minh lực chém, grip và timing Đao Tu."
+      ],
+      "canonical_readiness": "candidate",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Nguồn dùng họ ANI một tay; cần xác minh lực chém, grip và timing Đao Tu.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Đỏ–cam, dải vải và giáp sắc cạnh; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "blade",
+      "school_name": "Đao Tu",
+      "sex": "female",
+      "candidate_id": "JX2-blade-female",
+      "legacy_aschar_id": 51,
+      "native_body_family": "FM_SEX",
+      "native_outfit_id": "R2-SET-FM_SEX-100",
+      "native_outfit_source_name": "七夕",
+      "head_asset_id": "R2-FM_SEX-0504",
+      "upper_asset_id": "R2-FM_SEX-0582",
+      "lower_asset_id": "R2-FM_SEX-0658",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-FM_SEX-100]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "blade",
+      "legacy_presentation_weapon_family": "dao",
+      "default_weapon_asset_id": "WP03:03",
+      "weapon_source_receipt": "sources.weapons; weapons[id=3]; Đao 01",
+      "reference_body_weapon_profile": {
+        "source": "sources.practical",
+        "selection_key": "FM_SEX_03",
+        "profile": "R82",
+        "status": "base body/weapon candidate only; not selected outfit clearance"
+      },
+      "animation_profile_id": "R2:R2-SET-FM_SEX-100:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-100_guard.png",
+          "source_frame_count": 8
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-100_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-100_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-100_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "单手类战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-100].motion.guard.choices; label ends with 单手类战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "单手类奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-100].motion.run.choices; label ends with 单手类奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "单手类剑攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-100].motion.attack.choices; label ends with 单手类剑攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Nguồn dùng họ ANI một tay; cần xác minh lực chém, grip và timing Đao Tu."
+      ],
+      "canonical_readiness": "candidate",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Nguồn dùng họ ANI một tay; cần xác minh lực chém, grip và timing Đao Tu.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Đỏ–cam, dải vải và giáp sắc cạnh; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "dual_blade",
+      "school_name": "Song Đao",
+      "sex": "male",
+      "candidate_id": "JX2-dual_blade-male",
+      "legacy_aschar_id": 52,
+      "native_body_family": "MA_SUP",
+      "native_outfit_id": "R2-SET-MA_SUP-083",
+      "native_outfit_source_name": "辽军",
+      "head_asset_id": "R2-MA_SUP-0314",
+      "upper_asset_id": "R2-MA_SUP-0396",
+      "lower_asset_id": "R2-MA_SUP-0477",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-MA_SUP-083]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "dual_blade",
+      "legacy_presentation_weapon_family": "dual_dao",
+      "default_weapon_asset_id": "WP03:07",
+      "weapon_source_receipt": "sources.weapons; weapons[id=7] L and R; Song đao L/R",
+      "reference_body_weapon_profile": {
+        "source": "sources.practical",
+        "selection_key": "MA_SUP_07",
+        "profile": "R82",
+        "status": "base body/weapon candidate only; not selected outfit clearance"
+      },
+      "animation_profile_id": "R2:R2-SET-MA_SUP-083:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-083_guard.png",
+          "source_frame_count": 19
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-083_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-083_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-083_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "双刀战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-MA_SUP-083].motion.guard.choices; label ends with 双刀战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "双刀奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-MA_SUP-083].motion.run.choices; label ends with 双刀奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "双刀攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-MA_SUP-083].motion.attack.choices; label ends with 双刀攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Hai tay, hai socket, không dùng chung attack một kiếm."
+      ],
+      "canonical_readiness": "candidate",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Hai tay, hai socket, không dùng chung attack một kiếm.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Giáp chiến, mũ cao, tông đen–kim; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "dual_blade",
+      "school_name": "Song Đao",
+      "sex": "female",
+      "candidate_id": "JX2-dual_blade-female",
+      "legacy_aschar_id": 53,
+      "native_body_family": "FM_EFF",
+      "native_outfit_id": "R2-SET-FM_EFF-169",
+      "native_outfit_source_name": "宋军",
+      "head_asset_id": "R2-FM_EFF-0797",
+      "upper_asset_id": "R2-FM_EFF-0876",
+      "lower_asset_id": "R2-FM_EFF-0954",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-FM_EFF-169]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "dual_blade",
+      "legacy_presentation_weapon_family": "dual_dao",
+      "default_weapon_asset_id": "WP03:07",
+      "weapon_source_receipt": "sources.weapons; weapons[id=7] L and R; Song đao L/R",
+      "reference_body_weapon_profile": {
+        "source": "sources.practical",
+        "selection_key": "FM_EFF_07",
+        "profile": "R82",
+        "status": "base body/weapon candidate only; not selected outfit clearance"
+      },
+      "animation_profile_id": "R2:R2-SET-FM_EFF-169:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-169_guard.png",
+          "source_frame_count": 20
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-169_run.png",
+          "source_frame_count": 11
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-169_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-169_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "双刀战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-169].motion.guard.choices; label ends with 双刀战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "双刀奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-169].motion.run.choices; label ends with 双刀奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "双刀攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-169].motion.attack.choices; label ends with 双刀攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Hai tay, hai socket, không dùng chung attack một kiếm."
+      ],
+      "canonical_readiness": "candidate",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Hai tay, hai socket, không dùng chung attack một kiếm.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Giáp chiến, mũ cao, tông đen–kim; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "spear",
+      "school_name": "Thương Tu",
+      "sex": "male",
+      "candidate_id": "JX2-spear-male",
+      "legacy_aschar_id": 54,
+      "native_body_family": "MA_SUP",
+      "native_outfit_id": "R2-SET-MA_SUP-074",
+      "native_outfit_source_name": "青羽",
+      "head_asset_id": "R2-MA_SUP-0305",
+      "upper_asset_id": "R2-MA_SUP-0387",
+      "lower_asset_id": "R2-MA_SUP-0468",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-MA_SUP-074]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "spear",
+      "legacy_presentation_weapon_family": "spear",
+      "default_weapon_asset_id": "WP03:05",
+      "weapon_source_receipt": "sources.weapons; weapons[id=5]; Thương",
+      "reference_body_weapon_profile": {
+        "source": "sources.practical",
+        "selection_key": "MA_SUP_05",
+        "profile": "R82",
+        "status": "base body/weapon candidate only; not selected outfit clearance"
+      },
+      "animation_profile_id": "R2:R2-SET-MA_SUP-074:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-074_guard.png",
+          "source_frame_count": 19
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-074_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-074_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-074_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "枪战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-MA_SUP-074].motion.guard.choices; label ends with 枪战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "枪奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-MA_SUP-074].motion.run.choices; label ends with 枪奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "枪攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-MA_SUP-074].motion.attack.choices; label ends with 枪攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Hai tay, tầm thương, tiếp xúc tay phụ và clearance."
+      ],
+      "canonical_readiness": "candidate",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Hai tay, tầm thương, tiếp xúc tay phụ và clearance.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Giáp xanh lam–bạc, dáng chiến binh; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "spear",
+      "school_name": "Thương Tu",
+      "sex": "female",
+      "candidate_id": "JX2-spear-female",
+      "legacy_aschar_id": 55,
+      "native_body_family": "FM_EFF",
+      "native_outfit_id": "R2-SET-FM_EFF-161",
+      "native_outfit_source_name": "青羽",
+      "head_asset_id": "R2-FM_EFF-0789",
+      "upper_asset_id": "R2-FM_EFF-0868",
+      "lower_asset_id": "R2-FM_EFF-0946",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-FM_EFF-161]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "spear",
+      "legacy_presentation_weapon_family": "spear",
+      "default_weapon_asset_id": "WP03:05",
+      "weapon_source_receipt": "sources.weapons; weapons[id=5]; Thương",
+      "reference_body_weapon_profile": {
+        "source": "sources.practical",
+        "selection_key": "FM_EFF_05",
+        "profile": "R82",
+        "status": "base body/weapon candidate only; not selected outfit clearance"
+      },
+      "animation_profile_id": "R2:R2-SET-FM_EFF-161:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-161_guard.png",
+          "source_frame_count": 20
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-161_run.png",
+          "source_frame_count": 11
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-161_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-161_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "枪战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-161].motion.guard.choices; label ends with 枪战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "枪奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-161].motion.run.choices; label ends with 枪奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "枪攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-161].motion.attack.choices; label ends with 枪攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Hai tay, tầm thương, tiếp xúc tay phụ và clearance."
+      ],
+      "canonical_readiness": "candidate",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Hai tay, tầm thương, tiếp xúc tay phụ và clearance.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Giáp xanh lam–bạc, dáng chiến binh; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "bow",
+      "school_name": "Cung Tu",
+      "sex": "male",
+      "candidate_id": "JX2-bow-male",
+      "legacy_aschar_id": 56,
+      "native_body_family": "MA_SUP",
+      "native_outfit_id": "R2-SET-MA_SUP-064",
+      "native_outfit_source_name": "新低杨门",
+      "head_asset_id": "R2-MA_SUP-0272",
+      "upper_asset_id": "R2-MA_SUP-0354",
+      "lower_asset_id": "R2-MA_SUP-0433",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-MA_SUP-064]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "bow",
+      "legacy_presentation_weapon_family": "bow",
+      "default_weapon_asset_id": "WP03:06",
+      "weapon_source_receipt": "sources.weapons; weapons[id=6]; Cung 01",
+      "reference_body_weapon_profile": {
+        "source": "sources.practical",
+        "selection_key": "MA_SUP_06",
+        "profile": "R81",
+        "status": "base body/weapon candidate only; not selected outfit clearance"
+      },
+      "animation_profile_id": "R2:R2-SET-MA_SUP-064:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-064_guard.png",
+          "source_frame_count": 19
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-064_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-064_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-064_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "弓战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-MA_SUP-064].motion.guard.choices; label ends with 弓战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "弓奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-MA_SUP-064].motion.run.choices; label ends with 弓奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "弓攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-MA_SUP-064].motion.attack.choices; label ends with 弓攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Cung tay trái; dây, mũi tên và pha kéo/bắn chưa được xác minh trên bộ đồ này."
+      ],
+      "canonical_readiness": "candidate",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Cung tay trái; dây, mũi tên và pha kéo/bắn chưa được xác minh trên bộ đồ này.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Giáp nhẹ xám–đen, viền cam hoặc bạc; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "bow",
+      "school_name": "Cung Tu",
+      "sex": "female",
+      "candidate_id": "JX2-bow-female",
+      "legacy_aschar_id": 57,
+      "native_body_family": "FM_EFF",
+      "native_outfit_id": "R2-SET-FM_EFF-152",
+      "native_outfit_source_name": "新低杨门",
+      "head_asset_id": "R2-FM_EFF-0761",
+      "upper_asset_id": "R2-FM_EFF-0839",
+      "lower_asset_id": "R2-FM_EFF-0915",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-FM_EFF-152]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "bow",
+      "legacy_presentation_weapon_family": "bow",
+      "default_weapon_asset_id": "WP03:06",
+      "weapon_source_receipt": "sources.weapons; weapons[id=6]; Cung 01",
+      "reference_body_weapon_profile": {
+        "source": "sources.practical",
+        "selection_key": "FM_EFF_06",
+        "profile": "R81",
+        "status": "base body/weapon candidate only; not selected outfit clearance"
+      },
+      "animation_profile_id": "R2:R2-SET-FM_EFF-152:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-152_guard.png",
+          "source_frame_count": 20
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-152_run.png",
+          "source_frame_count": 11
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-152_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-152_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "弓战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-152].motion.guard.choices; label ends with 弓战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "弓奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-152].motion.run.choices; label ends with 弓奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "弓攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-152].motion.attack.choices; label ends with 弓攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Cung tay trái; dây, mũi tên và pha kéo/bắn chưa được xác minh trên bộ đồ này."
+      ],
+      "canonical_readiness": "candidate",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Cung tay trái; dây, mũi tên và pha kéo/bắn chưa được xác minh trên bộ đồ này.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Giáp nhẹ xám–đen, viền cam hoặc bạc; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "fist",
+      "school_name": "Quyền Tu",
+      "sex": "male",
+      "candidate_id": "JX2-fist-male",
+      "legacy_aschar_id": 58,
+      "native_body_family": "MA_STD",
+      "native_outfit_id": "CF02-30",
+      "native_outfit_source_name": "武松",
+      "head_asset_id": "R2-MA_STD-0011",
+      "upper_asset_id": "R2-MA_STD-0091",
+      "lower_asset_id": "R2-MA_STD-0168",
+      "costume_source_receipt": "sources.costume; outfits[id=CF02-30]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "fist",
+      "legacy_presentation_weapon_family": "fist",
+      "default_weapon_asset_id": null,
+      "weapon_source_receipt": "No verified equivalent prop in inspected WP03; retain legacy requirement, do not invent.",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:CF02-30:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-30_guard.png",
+          "source_frame_count": 19
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-30_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-30_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-30_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "空手战斗站立",
+          "exact_locator": "sources.costume outfits[id=CF02-30].motion.guard.choices; label ends with 空手战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "空手奔跑",
+          "exact_locator": "sources.costume outfits[id=CF02-30].motion.run.choices; label ends with 空手奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "空手攻击00",
+          "exact_locator": "sources.costume outfits[id=CF02-30].motion.attack.choices; label ends with 空手攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Quyền tay không; chưa xác minh băng tay native; trảo WP03 08 không thay cho quyền."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Quyền tay không; chưa xác minh băng tay native; trảo WP03 08 không thay cho quyền.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Nâu–cam, tay chân thoáng, võ phục; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "fist",
+      "school_name": "Quyền Tu",
+      "sex": "female",
+      "candidate_id": "JX2-fist-female",
+      "legacy_aschar_id": 59,
+      "native_body_family": "FM_EFF",
+      "native_outfit_id": "R2-SET-FM_EFF-163",
+      "native_outfit_source_name": "雁丘",
+      "head_asset_id": "R2-FM_EFF-0791",
+      "upper_asset_id": "R2-FM_EFF-0870",
+      "lower_asset_id": "R2-FM_EFF-0948",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-FM_EFF-163]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "fist",
+      "legacy_presentation_weapon_family": "fist",
+      "default_weapon_asset_id": null,
+      "weapon_source_receipt": "No verified equivalent prop in inspected WP03; retain legacy requirement, do not invent.",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:R2-SET-FM_EFF-163:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-163_guard.png",
+          "source_frame_count": 20
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-163_run.png",
+          "source_frame_count": 11
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-163_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-163_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "空手战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-163].motion.guard.choices; label ends with 空手战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "空手奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-163].motion.run.choices; label ends with 空手奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "空手攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-163].motion.attack.choices; label ends with 空手攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Quyền tay không; chưa xác minh băng tay native; trảo WP03 08 không thay cho quyền."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Quyền tay không; chưa xác minh băng tay native; trảo WP03 08 không thay cho quyền.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Nâu–cam, tay chân thoáng, võ phục; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "palm",
+      "school_name": "Chưởng Tu",
+      "sex": "male",
+      "candidate_id": "JX2-palm-male",
+      "legacy_aschar_id": 60,
+      "native_body_family": "MA_STD",
+      "native_outfit_id": "CF02-42",
+      "native_outfit_source_name": "新低少林",
+      "head_asset_id": "R2-MA_STD-0028",
+      "upper_asset_id": "R2-MA_STD-0108",
+      "lower_asset_id": "R2-MA_STD-0185",
+      "costume_source_receipt": "sources.costume; outfits[id=CF02-42]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "palm",
+      "legacy_presentation_weapon_family": "palm",
+      "default_weapon_asset_id": null,
+      "weapon_source_receipt": "No verified equivalent prop in inspected WP03; retain legacy requirement, do not invent.",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:CF02-42:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-42_guard.png",
+          "source_frame_count": 19
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-42_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-42_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-42_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "空手战斗站立",
+          "exact_locator": "sources.costume outfits[id=CF02-42].motion.guard.choices; label ends with 空手战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "空手奔跑",
+          "exact_locator": "sources.costume outfits[id=CF02-42].motion.run.choices; label ends with 空手奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "空手攻击00",
+          "exact_locator": "sources.costume outfits[id=CF02-42].motion.attack.choices; label ends with 空手攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Chưởng tay không; cần chuyển động lòng bàn tay, hộ uyển native chưa xác minh."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Chưởng tay không; cần chuyển động lòng bàn tay, hộ uyển native chưa xác minh.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Xanh ngọc–kem, dáng võ phục mềm; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "palm",
+      "school_name": "Chưởng Tu",
+      "sex": "female",
+      "candidate_id": "JX2-palm-female",
+      "legacy_aschar_id": 61,
+      "native_body_family": "FM_EFF",
+      "native_outfit_id": "R2-SET-FM_EFF-147",
+      "native_outfit_source_name": "新高翠烟",
+      "head_asset_id": "R2-FM_EFF-0748",
+      "upper_asset_id": "R2-FM_EFF-0826",
+      "lower_asset_id": "R2-FM_EFF-0902",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-FM_EFF-147]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "palm",
+      "legacy_presentation_weapon_family": "palm",
+      "default_weapon_asset_id": null,
+      "weapon_source_receipt": "No verified equivalent prop in inspected WP03; retain legacy requirement, do not invent.",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:R2-SET-FM_EFF-147:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-147_guard.png",
+          "source_frame_count": 20
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-147_run.png",
+          "source_frame_count": 11
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-147_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-147_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "空手战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-147].motion.guard.choices; label ends with 空手战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "空手奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-147].motion.run.choices; label ends with 空手奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "空手攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-147].motion.attack.choices; label ends with 空手攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Chưởng tay không; cần chuyển động lòng bàn tay, hộ uyển native chưa xác minh."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Chưởng tay không; cần chuyển động lòng bàn tay, hộ uyển native chưa xác minh.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Xanh ngọc–kem, dáng võ phục mềm; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "poison",
+      "school_name": "Độc Tu",
+      "sex": "male",
+      "candidate_id": "JX2-poison-male",
+      "legacy_aschar_id": 62,
+      "native_body_family": "MA_STD",
+      "native_outfit_id": "CF02-40",
+      "native_outfit_source_name": "新低五毒",
+      "head_asset_id": "R2-MA_STD-0033",
+      "upper_asset_id": "R2-MA_STD-0113",
+      "lower_asset_id": "R2-MA_STD-0190",
+      "costume_source_receipt": "sources.costume; outfits[id=CF02-40]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "poison",
+      "legacy_presentation_weapon_family": "poison",
+      "default_weapon_asset_id": null,
+      "weapon_source_receipt": "No verified equivalent prop in inspected WP03; retain legacy requirement, do not invent.",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:CF02-40:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-40_guard.png",
+          "source_frame_count": 19
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-40_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-40_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-40_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "空手战斗站立",
+          "exact_locator": "sources.costume outfits[id=CF02-40].motion.guard.choices; label ends with 空手战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "空手奔跑",
+          "exact_locator": "sources.costume outfits[id=CF02-40].motion.run.choices; label ends with 空手奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "空手攻击00",
+          "exact_locator": "sources.costume outfits[id=CF02-40].motion.attack.choices; label ends with 空手攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Nguồn tay không chỉ là ứng viên thân; phi châm/hồ lô và động tác phóng độc chưa xác minh."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Nguồn tay không chỉ là ứng viên thân; phi châm/hồ lô và động tác phóng độc chưa xác minh.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Xanh chàm–đỏ, họ trang phục Ngũ Độc nguồn; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "poison",
+      "school_name": "Độc Tu",
+      "sex": "female",
+      "candidate_id": "JX2-poison-female",
+      "legacy_aschar_id": 63,
+      "native_body_family": "FM_EFF",
+      "native_outfit_id": "R2-SET-FM_EFF-153",
+      "native_outfit_source_name": "新低五毒",
+      "head_asset_id": "R2-FM_EFF-0762",
+      "upper_asset_id": "R2-FM_EFF-0840",
+      "lower_asset_id": "R2-FM_EFF-0916",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-FM_EFF-153]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "poison",
+      "legacy_presentation_weapon_family": "poison",
+      "default_weapon_asset_id": null,
+      "weapon_source_receipt": "No verified equivalent prop in inspected WP03; retain legacy requirement, do not invent.",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:R2-SET-FM_EFF-153:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-153_guard.png",
+          "source_frame_count": 20
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-153_run.png",
+          "source_frame_count": 11
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-153_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-153_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "空手战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-153].motion.guard.choices; label ends with 空手战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "空手奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-153].motion.run.choices; label ends with 空手奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "空手攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-153].motion.attack.choices; label ends with 空手攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Nguồn tay không chỉ là ứng viên thân; phi châm/hồ lô và động tác phóng độc chưa xác minh."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Nguồn tay không chỉ là ứng viên thân; phi châm/hồ lô và động tác phóng độc chưa xác minh.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Xanh chàm–đỏ, họ trang phục Ngũ Độc nguồn; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "talisman",
+      "school_name": "Phù Tu",
+      "sex": "male",
+      "candidate_id": "JX2-talisman-male",
+      "legacy_aschar_id": 64,
+      "native_body_family": "MA_STD",
+      "native_outfit_id": "CF02-20",
+      "native_outfit_source_name": "金缕",
+      "head_asset_id": "R2-MA_STD-0041",
+      "upper_asset_id": "R2-MA_STD-0122",
+      "lower_asset_id": "R2-MA_STD-0201",
+      "costume_source_receipt": "sources.costume; outfits[id=CF02-20]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "talisman",
+      "legacy_presentation_weapon_family": "talisman",
+      "default_weapon_asset_id": "WP03:12",
+      "weapon_source_receipt": "sources.weapons; weapons[id=12]; Bút",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:CF02-20:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-20_guard.png",
+          "source_frame_count": 19
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-20_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-20_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-20_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "单手类战斗站立",
+          "exact_locator": "sources.costume outfits[id=CF02-20].motion.guard.choices; label ends with 单手类战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "单手类奔跑",
+          "exact_locator": "sources.costume outfits[id=CF02-20].motion.run.choices; label ends with 单手类奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "单手类笔攻击00",
+          "exact_locator": "sources.costume outfits[id=CF02-20].motion.attack.choices; label ends with 单手类笔攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "WP03 bút là ứng viên nguồn; giấy phù và cast/đổi tay chưa xác minh; không cấp vật phẩm."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "WP03 bút là ứng viên nguồn; giấy phù và cast/đổi tay chưa xác minh; không cấp vật phẩm.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Vàng kim, áo dài; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "talisman",
+      "school_name": "Phù Tu",
+      "sex": "female",
+      "candidate_id": "JX2-talisman-female",
+      "legacy_aschar_id": 65,
+      "native_body_family": "FM_SEX",
+      "native_outfit_id": "R2-SET-FM_SEX-112",
+      "native_outfit_source_name": "金缕",
+      "head_asset_id": "R2-FM_SEX-0530",
+      "upper_asset_id": "R2-FM_SEX-0608",
+      "lower_asset_id": "R2-FM_SEX-0686",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-FM_SEX-112]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "talisman",
+      "legacy_presentation_weapon_family": "talisman",
+      "default_weapon_asset_id": "WP03:12",
+      "weapon_source_receipt": "sources.weapons; weapons[id=12]; Bút",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:R2-SET-FM_SEX-112:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-112_guard.png",
+          "source_frame_count": 8
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-112_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-112_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-112_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "单手类战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-112].motion.guard.choices; label ends with 单手类战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "单手类奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-112].motion.run.choices; label ends with 单手类奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "单手类笔攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-112].motion.attack.choices; label ends with 单手类笔攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "WP03 bút là ứng viên nguồn; giấy phù và cast/đổi tay chưa xác minh; không cấp vật phẩm."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "WP03 bút là ứng viên nguồn; giấy phù và cast/đổi tay chưa xác minh; không cấp vật phẩm.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Vàng kim, áo dài; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "curse",
+      "school_name": "Chú Tu",
+      "sex": "male",
+      "candidate_id": "JX2-curse-male",
+      "legacy_aschar_id": 66,
+      "native_body_family": "MA_STD",
+      "native_outfit_id": "CF02-41",
+      "native_outfit_source_name": "新低唐门",
+      "head_asset_id": "R2-MA_STD-0031",
+      "upper_asset_id": "R2-MA_STD-0111",
+      "lower_asset_id": "R2-MA_STD-0188",
+      "costume_source_receipt": "sources.costume; outfits[id=CF02-41]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "curse",
+      "legacy_presentation_weapon_family": "curse",
+      "default_weapon_asset_id": null,
+      "weapon_source_receipt": "No verified equivalent prop in inspected WP03; retain legacy requirement, do not invent.",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:CF02-41:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-41_guard.png",
+          "source_frame_count": 19
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-41_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-41_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-41_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "空手战斗站立",
+          "exact_locator": "sources.costume outfits[id=CF02-41].motion.guard.choices; label ends with 空手战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "空手奔跑",
+          "exact_locator": "sources.costume outfits[id=CF02-41].motion.run.choices; label ends with 空手奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "空手攻击00",
+          "exact_locator": "sources.costume outfits[id=CF02-41].motion.attack.choices; label ends with 空手攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Chuỗi hạt native chưa xác minh; cần chú ấn/cast đúng động tác."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Chuỗi hạt native chưa xác minh; cần chú ấn/cast đúng động tác.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Tím–đen, vạt áo và dáng pháp tu; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "curse",
+      "school_name": "Chú Tu",
+      "sex": "female",
+      "candidate_id": "JX2-curse-female",
+      "legacy_aschar_id": 67,
+      "native_body_family": "FM_SEX",
+      "native_outfit_id": "R2-SET-FM_SEX-114",
+      "native_outfit_source_name": "长空",
+      "head_asset_id": "R2-FM_SEX-0542",
+      "upper_asset_id": "R2-FM_SEX-0620",
+      "lower_asset_id": "R2-FM_SEX-0698",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-FM_SEX-114]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "curse",
+      "legacy_presentation_weapon_family": "curse",
+      "default_weapon_asset_id": null,
+      "weapon_source_receipt": "No verified equivalent prop in inspected WP03; retain legacy requirement, do not invent.",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:R2-SET-FM_SEX-114:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-114_guard.png",
+          "source_frame_count": 8
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-114_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-114_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-114_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "空手战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-114].motion.guard.choices; label ends with 空手战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "空手奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-114].motion.run.choices; label ends with 空手奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "空手攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-114].motion.attack.choices; label ends with 空手攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Chuỗi hạt native chưa xác minh; cần chú ấn/cast đúng động tác."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Chuỗi hạt native chưa xác minh; cần chú ấn/cast đúng động tác.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Tím–đen, vạt áo và dáng pháp tu; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "formation",
+      "school_name": "Trận Tu",
+      "sex": "male",
+      "candidate_id": "JX2-formation-male",
+      "legacy_aschar_id": 68,
+      "native_body_family": "MA_STD",
+      "native_outfit_id": "CF02-43",
+      "native_outfit_source_name": "新低昆仑",
+      "head_asset_id": "R2-MA_STD-0004",
+      "upper_asset_id": "R2-MA_STD-0085",
+      "lower_asset_id": "R2-MA_STD-0191",
+      "costume_source_receipt": "sources.costume; outfits[id=CF02-43]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "formation",
+      "legacy_presentation_weapon_family": "formation",
+      "default_weapon_asset_id": null,
+      "weapon_source_receipt": "No verified equivalent prop in inspected WP03; retain legacy requirement, do not invent.",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:CF02-43:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-43_guard.png",
+          "source_frame_count": 19
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-43_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-43_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/CF02-43_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "空手战斗站立",
+          "exact_locator": "sources.costume outfits[id=CF02-43].motion.guard.choices; label ends with 空手战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "空手奔跑",
+          "exact_locator": "sources.costume outfits[id=CF02-43].motion.run.choices; label ends with 空手奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "空手攻击00",
+          "exact_locator": "sources.costume outfits[id=CF02-43].motion.attack.choices; label ends with 空手攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "La bàn/chỉ trận native chưa xác minh; cần đặt trận và chỉ hướng riêng."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "La bàn/chỉ trận native chưa xác minh; cần đặt trận và chỉ hướng riêng.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Xanh lam–trắng, áo dài và giáp nhẹ; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "formation",
+      "school_name": "Trận Tu",
+      "sex": "female",
+      "candidate_id": "JX2-formation-female",
+      "legacy_aschar_id": 69,
+      "native_body_family": "FM_SEX",
+      "native_outfit_id": "R2-SET-FM_SEX-118",
+      "native_outfit_source_name": "青羽",
+      "head_asset_id": "R2-FM_SEX-0550",
+      "upper_asset_id": "R2-FM_SEX-0628",
+      "lower_asset_id": "R2-FM_SEX-0706",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-FM_SEX-118]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "formation",
+      "legacy_presentation_weapon_family": "formation",
+      "default_weapon_asset_id": null,
+      "weapon_source_receipt": "No verified equivalent prop in inspected WP03; retain legacy requirement, do not invent.",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:R2-SET-FM_SEX-118:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-118_guard.png",
+          "source_frame_count": 8
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-118_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-118_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_SEX-118_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "空手战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-118].motion.guard.choices; label ends with 空手战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "空手奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-118].motion.run.choices; label ends with 空手奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "空手攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_SEX-118].motion.attack.choices; label ends with 空手攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "La bàn/chỉ trận native chưa xác minh; cần đặt trận và chỉ hướng riêng."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "La bàn/chỉ trận native chưa xác minh; cần đặt trận và chỉ hướng riêng.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Xanh lam–trắng, áo dài và giáp nhẹ; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "summon",
+      "school_name": "Triệu Hồi",
+      "sex": "male",
+      "candidate_id": "JX2-summon-male",
+      "legacy_aschar_id": 70,
+      "native_body_family": "MA_SUP",
+      "native_outfit_id": "R2-SET-MA_SUP-057",
+      "native_outfit_source_name": "七夕",
+      "head_asset_id": "R2-MA_SUP-0255",
+      "upper_asset_id": "R2-MA_SUP-0338",
+      "lower_asset_id": "R2-MA_SUP-0418",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-MA_SUP-057]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "summon",
+      "legacy_presentation_weapon_family": "summoning",
+      "default_weapon_asset_id": null,
+      "weapon_source_receipt": "No verified equivalent prop in inspected WP03; retain legacy requirement, do not invent.",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:R2-SET-MA_SUP-057:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-057_guard.png",
+          "source_frame_count": 19
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-057_run.png",
+          "source_frame_count": 10
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-057_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-MA_SUP-057_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "空手战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-MA_SUP-057].motion.guard.choices; label ends with 空手战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "空手奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-MA_SUP-057].motion.run.choices; label ends with 空手奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "空手攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-MA_SUP-057].motion.attack.choices; label ends with 空手攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Khế ước/ấn triệu hồi native chưa xác minh; cần summon cast và phối hợp linh thú."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Khế ước/ấn triệu hồi native chưa xác minh; cần summon cast và phối hợp linh thú.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Đỏ thẫm–tím hồng, vạt áo khác biệt; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    },
+    {
+      "school_id": "summon",
+      "school_name": "Triệu Hồi",
+      "sex": "female",
+      "candidate_id": "JX2-summon-female",
+      "legacy_aschar_id": 71,
+      "native_body_family": "FM_EFF",
+      "native_outfit_id": "R2-SET-FM_EFF-157",
+      "native_outfit_source_name": "长空",
+      "head_asset_id": "R2-FM_EFF-0781",
+      "upper_asset_id": "R2-FM_EFF-0860",
+      "lower_asset_id": "R2-FM_EFF-0938",
+      "costume_source_receipt": "sources.costume; outfits[id=R2-SET-FM_EFF-157]; FOUR_CLIP_MATRIX_PASS",
+      "default_weapon_family": "summon",
+      "legacy_presentation_weapon_family": "summoning",
+      "default_weapon_asset_id": null,
+      "weapon_source_receipt": "No verified equivalent prop in inspected WP03; retain legacy requirement, do not invent.",
+      "reference_body_weapon_profile": null,
+      "animation_profile_id": "R2:R2-SET-FM_EFF-157:four_clip_matrix",
+      "animation_scope": "school_specific",
+      "compatible_actions": [
+        {
+          "action": "guard",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-157_guard.png",
+          "source_frame_count": 20
+        },
+        {
+          "action": "run",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-157_run.png",
+          "source_frame_count": 11
+        },
+        {
+          "action": "attack",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-157_attack.png",
+          "source_frame_count": 28
+        },
+        {
+          "action": "cast",
+          "qualification": "existing unarmed R2 HD source sample only; not canonical school action",
+          "existing_atlas": "atlas/R2-SET-FM_EFF-157_cast.png",
+          "source_frame_count": 26
+        }
+      ],
+      "proposed_weapon_or_body_ani_choices": [
+        {
+          "action": "guard",
+          "label_suffix": "空手战斗站立",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-157].motion.guard.choices; label ends with 空手战斗站立",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "run",
+          "label_suffix": "空手奔跑",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-157].motion.run.choices; label ends with 空手奔跑",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        },
+        {
+          "action": "attack",
+          "label_suffix": "空手攻击00",
+          "exact_locator": "sources.costume outfits[id=R2-SET-FM_EFF-157].motion.attack.choices; label ends with 空手攻击00",
+          "status": "present in exact outfit matrix; equipped/school action semantics not certified"
+        }
+      ],
+      "shared_animation_policy": "Share only exact family and compatible native slots, never cross-family ANI by name. CF03 baseline walk/guard/run/attack/cast/hit/death is reference, not proof for selected outfit. School combat/cast and attachment are separate.",
+      "incompatible_or_missing_actions": [
+        "ordinary idle and walk for selected outfit/equipped combination (guard/run are not synonyms)",
+        "cultivate/breakthrough",
+        "work/mining/forging/forestry",
+        "rest/heal",
+        "hit/downed/death for exact selected outfit and prop",
+        "canonical facing calibration and four-direction exports",
+        "full equipment item-ID crosswalk, native Godot Web and owner approval",
+        "Khế ước/ấn triệu hồi native chưa xác minh; cần summon cast và phối hợp linh thú."
+      ],
+      "canonical_readiness": "blocked",
+      "appearance_candidate_status": "SELECTED_FOR_OWNER_REVIEW",
+      "unresolved_gaps": [
+        "No gameplay or Save assignment; no automatic default gear grant",
+        "Khế ước/ấn triệu hồi native chưa xác minh; cần summon cast và phối hợp linh thú.",
+        "Selected outfit + weapon combined fit, direction/action timing and actual runtime OPEN"
+      ],
+      "notes": "Đỏ thẫm–tím hồng, vạt áo khác biệt; original complete HEAD/BODY/LEGS set, no recolor, no new head or donor. Visual allocation is an owner-review design choice, not original JX2 faction equivalence."
+    }
+  ],
+  "school_summary": [
+    {
+      "school_id": "sword",
+      "male_candidate_id": "JX2-sword-male",
+      "female_candidate_id": "JX2-sword-female",
+      "visual_identity_rationale": "Trắng–đen, áo dài viền kim",
+      "body_family_rationale": "MA_STD / FM_SEX exact same-family native sets, four-clip matrix PASS; no retarget",
+      "weapon_family_rationale": "Kiếm 01",
+      "animation_rationale": "Kiếm một tay; cast riêng theo kỹ năng; đối chiếu kiếm đã trang bị.",
+      "integration_risk": "high",
+      "unresolved_runtime_gates": "Selected outfit + equipment clearance, canonical actions/facing, owner review and Godot Web remain OPEN"
+    },
+    {
+      "school_id": "blade",
+      "male_candidate_id": "JX2-blade-male",
+      "female_candidate_id": "JX2-blade-female",
+      "visual_identity_rationale": "Đỏ–cam, dải vải và giáp sắc cạnh",
+      "body_family_rationale": "MA_STD / FM_SEX exact same-family native sets, four-clip matrix PASS; no retarget",
+      "weapon_family_rationale": "Đao 01",
+      "animation_rationale": "Nguồn dùng họ ANI một tay; cần xác minh lực chém, grip và timing Đao Tu.",
+      "integration_risk": "high",
+      "unresolved_runtime_gates": "Selected outfit + equipment clearance, canonical actions/facing, owner review and Godot Web remain OPEN"
+    },
+    {
+      "school_id": "dual_blade",
+      "male_candidate_id": "JX2-dual_blade-male",
+      "female_candidate_id": "JX2-dual_blade-female",
+      "visual_identity_rationale": "Giáp chiến, mũ cao, tông đen–kim",
+      "body_family_rationale": "MA_SUP / FM_EFF exact same-family native sets, four-clip matrix PASS; no retarget",
+      "weapon_family_rationale": "Song đao L/R",
+      "animation_rationale": "Hai tay, hai socket, không dùng chung attack một kiếm.",
+      "integration_risk": "high",
+      "unresolved_runtime_gates": "Selected outfit + equipment clearance, canonical actions/facing, owner review and Godot Web remain OPEN"
+    },
+    {
+      "school_id": "spear",
+      "male_candidate_id": "JX2-spear-male",
+      "female_candidate_id": "JX2-spear-female",
+      "visual_identity_rationale": "Giáp xanh lam–bạc, dáng chiến binh",
+      "body_family_rationale": "MA_SUP / FM_EFF exact same-family native sets, four-clip matrix PASS; no retarget",
+      "weapon_family_rationale": "Thương",
+      "animation_rationale": "Hai tay, tầm thương, tiếp xúc tay phụ và clearance.",
+      "integration_risk": "high",
+      "unresolved_runtime_gates": "Selected outfit + equipment clearance, canonical actions/facing, owner review and Godot Web remain OPEN"
+    },
+    {
+      "school_id": "bow",
+      "male_candidate_id": "JX2-bow-male",
+      "female_candidate_id": "JX2-bow-female",
+      "visual_identity_rationale": "Giáp nhẹ xám–đen, viền cam hoặc bạc",
+      "body_family_rationale": "MA_SUP / FM_EFF exact same-family native sets, four-clip matrix PASS; no retarget",
+      "weapon_family_rationale": "Cung 01",
+      "animation_rationale": "Cung tay trái; dây, mũi tên và pha kéo/bắn chưa được xác minh trên bộ đồ này.",
+      "integration_risk": "high",
+      "unresolved_runtime_gates": "Selected outfit + equipment clearance, canonical actions/facing, owner review and Godot Web remain OPEN"
+    },
+    {
+      "school_id": "fist",
+      "male_candidate_id": "JX2-fist-male",
+      "female_candidate_id": "JX2-fist-female",
+      "visual_identity_rationale": "Nâu–cam, tay chân thoáng, võ phục",
+      "body_family_rationale": "MA_STD / FM_EFF exact same-family native sets, four-clip matrix PASS; no retarget",
+      "weapon_family_rationale": "No exact verified native prop; preserve AS-CHAR contract",
+      "animation_rationale": "Quyền tay không; chưa xác minh băng tay native; trảo WP03 08 không thay cho quyền.",
+      "integration_risk": "blocked prop/semantic coverage",
+      "unresolved_runtime_gates": "Selected outfit + equipment clearance, canonical actions/facing, owner review and Godot Web remain OPEN"
+    },
+    {
+      "school_id": "palm",
+      "male_candidate_id": "JX2-palm-male",
+      "female_candidate_id": "JX2-palm-female",
+      "visual_identity_rationale": "Xanh ngọc–kem, dáng võ phục mềm",
+      "body_family_rationale": "MA_STD / FM_EFF exact same-family native sets, four-clip matrix PASS; no retarget",
+      "weapon_family_rationale": "No exact verified native prop; preserve AS-CHAR contract",
+      "animation_rationale": "Chưởng tay không; cần chuyển động lòng bàn tay, hộ uyển native chưa xác minh.",
+      "integration_risk": "blocked prop/semantic coverage",
+      "unresolved_runtime_gates": "Selected outfit + equipment clearance, canonical actions/facing, owner review and Godot Web remain OPEN"
+    },
+    {
+      "school_id": "poison",
+      "male_candidate_id": "JX2-poison-male",
+      "female_candidate_id": "JX2-poison-female",
+      "visual_identity_rationale": "Xanh chàm–đỏ, họ trang phục Ngũ Độc nguồn",
+      "body_family_rationale": "MA_STD / FM_EFF exact same-family native sets, four-clip matrix PASS; no retarget",
+      "weapon_family_rationale": "No exact verified native prop; preserve AS-CHAR contract",
+      "animation_rationale": "Nguồn tay không chỉ là ứng viên thân; phi châm/hồ lô và động tác phóng độc chưa xác minh.",
+      "integration_risk": "blocked prop/semantic coverage",
+      "unresolved_runtime_gates": "Selected outfit + equipment clearance, canonical actions/facing, owner review and Godot Web remain OPEN"
+    },
+    {
+      "school_id": "talisman",
+      "male_candidate_id": "JX2-talisman-male",
+      "female_candidate_id": "JX2-talisman-female",
+      "visual_identity_rationale": "Vàng kim, áo dài",
+      "body_family_rationale": "MA_STD / FM_SEX exact same-family native sets, four-clip matrix PASS; no retarget",
+      "weapon_family_rationale": "Bút",
+      "animation_rationale": "WP03 bút là ứng viên nguồn; giấy phù và cast/đổi tay chưa xác minh; không cấp vật phẩm.",
+      "integration_risk": "blocked prop/semantic coverage",
+      "unresolved_runtime_gates": "Selected outfit + equipment clearance, canonical actions/facing, owner review and Godot Web remain OPEN"
+    },
+    {
+      "school_id": "curse",
+      "male_candidate_id": "JX2-curse-male",
+      "female_candidate_id": "JX2-curse-female",
+      "visual_identity_rationale": "Tím–đen, vạt áo và dáng pháp tu",
+      "body_family_rationale": "MA_STD / FM_SEX exact same-family native sets, four-clip matrix PASS; no retarget",
+      "weapon_family_rationale": "No exact verified native prop; preserve AS-CHAR contract",
+      "animation_rationale": "Chuỗi hạt native chưa xác minh; cần chú ấn/cast đúng động tác.",
+      "integration_risk": "blocked prop/semantic coverage",
+      "unresolved_runtime_gates": "Selected outfit + equipment clearance, canonical actions/facing, owner review and Godot Web remain OPEN"
+    },
+    {
+      "school_id": "formation",
+      "male_candidate_id": "JX2-formation-male",
+      "female_candidate_id": "JX2-formation-female",
+      "visual_identity_rationale": "Xanh lam–trắng, áo dài và giáp nhẹ",
+      "body_family_rationale": "MA_STD / FM_SEX exact same-family native sets, four-clip matrix PASS; no retarget",
+      "weapon_family_rationale": "No exact verified native prop; preserve AS-CHAR contract",
+      "animation_rationale": "La bàn/chỉ trận native chưa xác minh; cần đặt trận và chỉ hướng riêng.",
+      "integration_risk": "blocked prop/semantic coverage",
+      "unresolved_runtime_gates": "Selected outfit + equipment clearance, canonical actions/facing, owner review and Godot Web remain OPEN"
+    },
+    {
+      "school_id": "summon",
+      "male_candidate_id": "JX2-summon-male",
+      "female_candidate_id": "JX2-summon-female",
+      "visual_identity_rationale": "Đỏ thẫm–tím hồng, vạt áo khác biệt",
+      "body_family_rationale": "MA_SUP / FM_EFF exact same-family native sets, four-clip matrix PASS; no retarget",
+      "weapon_family_rationale": "No exact verified native prop; preserve AS-CHAR contract",
+      "animation_rationale": "Khế ước/ấn triệu hồi native chưa xác minh; cần summon cast và phối hợp linh thú.",
+      "integration_risk": "blocked prop/semantic coverage",
+      "unresolved_runtime_gates": "Selected outfit + equipment clearance, canonical actions/facing, owner review and Godot Web remain OPEN"
+    }
+  ]
+}
