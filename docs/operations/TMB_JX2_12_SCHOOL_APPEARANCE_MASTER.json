@@ -53,8 +53,8 @@
     "slot_refs": 174,
     "unique_slot_dependency_bytes": 425,
     "distinct_matrix_ani_sha": 205,
-    "local_ani_bytes_verified": 83,
-    "matrix_ani_not_locally_reverified": 122,
+    "local_ani_bytes_verified": 205,
+    "matrix_ani_not_locally_reverified": 0,
     "stance_outfit_all3": 382,
     "base_equipped_groups": 28,
     "base_equipped_clips": 148,
@@ -2665,13 +2665,35 @@
   ],
   "corrected_prior_slot_refs": [],
   "unresolved": [
-    "122/205 matrix ANI hashes not locally reverified this pass",
     "exact actual item-to-WP03 identity/clearance",
     "ordinary idle/walk/job/cultivate/rest/heal/downed for selected outfit and equipped weapon",
     "school-specific cast receipt and direction calibration",
     "fan/orb exact sources and stance not verified in scoped archive",
     "authorized private Godot 4.8 and Web acceptance",
-    "40 parent-follow and 82 HOLD excluded; no release rights inference"
+    "40 parent-follow and 82 HOLD excluded; no release rights inference",
+    "See shared_animation_library: verified idle/walk and meditation/herb candidate sources, not gameplay semantic or equipment closure."
   ],
-  "activation": false
+  "activation": false,
+  "shared_animation_library": {
+    "status": "SOURCE_SHA_LAYOUT_AND_WEIGHTED_NAME_COVERAGE_NOT_RUNTIME",
+    "base_head": "180e66a73645597a7abe01e435478bf7f404e4fa",
+    "receipt": "TMB_JX2_SHARED_ANIMATION_LIBRARY_RECEIPT.md",
+    "private_drive_id": "1XE0cyb0UlrS1diM2MfeYiPxGHSWnNSQ8",
+    "sha256": "c5d88f4d650d49fd9b2981ab4b41b2774cecdfd32e646270ac8542fa4a876b33",
+    "summary_drive_id": "1mxmI-u5oQSqdcx2OZUmr7o-I-fAtIf8t",
+    "summary_sha256": "c9cf4cdab4d9398dc10817fee42b04c0a3b18bb2ee025caab096e25f9326945f",
+    "counts": {
+      "r7_family_label_rows": 2100,
+      "distinct_source_labels": 525,
+      "source_reverified_family_label_rows": 1416,
+      "source_reverified_distinct_labels": 422,
+      "source_reverified_distinct_ani": 1400,
+      "prior_matrix_ani_verified": 205,
+      "prior_matrix_ani_total": 205,
+      "outfit_label_matches": 15766,
+      "stance_family_rows": 60,
+      "runtime_ready": 0
+    },
+    "note": "Ordinary idle, walk, meditation, herb gathering, emotes and other native labels are no longer blanket missing. Outfit-specific compatibility is based on exact family and complete weighted bone-name coverage; actual equipped fit, full pose acceptance, job/cast semantics, clock and Godot remain OPEN. No new actions authorized."
+  }
 }
