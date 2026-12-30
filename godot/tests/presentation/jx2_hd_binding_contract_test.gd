@@ -39,6 +39,26 @@ func _run() -> void:
 			var frame_ok: bool = binding.set_source_frame(frame)
 			ok = ok and frame_ok
 		# Wrong identity must restore original, never retain old HD.
+		if row.has("direction_id"):
+			var wrong_direction := row.duplicate(true)
+			wrong_direction["direction_id"] = "invalid-direction"
+			var direction_rejected: bool = not binding.activate(key, wrong_direction, original, 0)
+			ok = ok and direction_rejected and original.visible
+			var last_frame := int(row["frames"]) - 1
+			var direction_restored: bool = binding.activate(key, row, original, last_frame)
+			ok = ok and direction_restored
+			for other_key in entries:
+				var other: Dictionary = entries[other_key]["row"]
+				if other_key == key or other.get("direction_id", "") == row["direction_id"]:
+					continue
+				var matches := true
+				for field in ["family", "weapon_id", "action", "source_sha256", "source_clip", "frames", "interval_raw", "profile", "id", "parts"]:
+					matches = matches and other.get(field) == row.get(field)
+				if not matches:
+					continue
+				var switched: bool = binding.switch_same_clock(other_key, other)
+				ok = ok and switched and not original.visible and binding.active_receipt()["source_frame"] == last_frame
+				break
 		var wrong := row.duplicate(true)
 		wrong["weapon_id"] = -100
 		var rejected: bool = not binding.activate(key, wrong, original, 0)

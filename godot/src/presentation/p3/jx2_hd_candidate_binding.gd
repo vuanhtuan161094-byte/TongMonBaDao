@@ -11,6 +11,8 @@ var _catalog: Dictionary = {}
 var _directory := ""
 var _active_key := ""
 var _active_rgba_bytes := 0
+var _active_frame := -1
+var _active_row: Dictionary = {}
 var last_load_usec := 0
 
 func _ready() -> void:
@@ -38,7 +40,7 @@ func open_catalog(path: String) -> bool:
 ## Explicitly bind the approved source key, identity and existing visual.
 ## expected must come from caller's exact compatible asset mapping, not a
 ## fuzzy family match. Baked outfit and held weapon combinations are atomic.
-## No auto-mapping or extra weapon child; one authored yaw only.
+## No auto-mapping or extra weapon child. Directional candidates require exact yaw identity.
 func activate(key: String, expected: Dictionary, baseline: CanvasItem, frame_index: int) -> bool:
 	rollback()
 	_ensure_consumer()
@@ -54,6 +56,10 @@ func activate(key: String, expected: Dictionary, baseline: CanvasItem, frame_ind
 	for field in ["id", "parts", "source_clip"]:
 		if row.has(field) and (not expected.has(field) or expected[field] != row[field]):
 			return false
+	for field in ["direction_id", "camera_yaw_rad", "profile"]:
+		if row.has("direction_id") or expected.has("direction_id"):
+			if not row.has(field) or not expected.has(field) or row[field] != expected[field]:
+				return false
 	var digest := str(row.get("sha256", ""))
 	if digest.length() != 64:
 		return false
@@ -91,6 +97,8 @@ func activate(key: String, expected: Dictionary, baseline: CanvasItem, frame_ind
 	_baseline_was_visible = baseline.visible
 	_baseline.hide()
 	_active_key = key
+	_active_frame = frame_index
+	_active_row = row.duplicate(true)
 	_active_rgba_bytes = bytes
 	last_load_usec = Time.get_ticks_usec() - t0
 	return true
@@ -101,10 +109,33 @@ func set_source_frame(frame_index: int) -> bool:
 	if not is_instance_valid(_baseline) or not _consumer.call("set_source_frame", frame_index):
 		rollback()
 		return false
+	_active_frame = frame_index
 	return true
 
+## Explicitly selected same-clock direction or source slot assembly only.
+## The caller owns canonical IDs, action mapping, and time semantics.
+func switch_same_clock(key: String, expected: Dictionary) -> bool:
+	if _active_key.is_empty() or not is_instance_valid(_baseline):
+		rollback()
+		return false
+	var entry: Variant = _catalog.get(key)
+	if not entry is Dictionary or not entry.get("row") is Dictionary:
+		rollback()
+		return false
+	var row: Dictionary = entry["row"]
+	for field in ["family", "weapon_id", "action", "source_sha256", "source_clip", "frames", "interval_raw", "profile"]:
+		if not _active_row.has(field) or not row.has(field) or _active_row[field] != row[field]:
+			rollback()
+			return false
+	if not row.has("direction_id") or not _active_row.has("direction_id"):
+		rollback()
+		return false
+	var baseline: CanvasItem = _baseline
+	var frame_index := _active_frame
+	return activate(key, expected, baseline, frame_index)
+
 func active_receipt() -> Dictionary:
-	return {"key": _active_key, "active_rgba_bytes": _active_rgba_bytes,
+	return {"key": _active_key, "source_frame": _active_frame, "active_rgba_bytes": _active_rgba_bytes,
 		"page_decode_upload_cpu_usec": last_load_usec, "active_pages": 0 if _active_key.is_empty() else 1}
 
 func rollback() -> void:
@@ -114,6 +145,8 @@ func rollback() -> void:
 		_baseline.visible = _baseline_was_visible
 	_baseline = null
 	_active_key = ""
+	_active_frame = -1
+	_active_row.clear()
 	_active_rgba_bytes = 0
 	last_load_usec = 0
 
