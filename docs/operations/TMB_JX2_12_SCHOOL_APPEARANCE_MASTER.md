@@ -1,43 +1,52 @@
-# JX2 — đề xuất ngoại hình mặc định 12 phái
+# JX2 — ngoại hình tự do, animation theo vũ khí
 
-**OWNER REVIEW ONLY / KHÔNG KÍCH HOẠT RUNTIME** · PR72 input `3e89286f709e09d96422183eece8f3e7e8a8990a` · 2026-12-30 ICT.
+**Owner scope 2026-12-30 ICT · ARCHITECTURE / SOURCE INDEX READY · RUNTIME OPEN.** Inherits `435b8096386794503c15f9fbe11af8afd78d2a8c`. Supersedes only exclusive school appearance and mandatory cosmetic prop assumptions in the previous owner-review proposal. The previous 24 visual selections are preserved as optional presets, not fixed classes, mandatory loadouts or approval. Historical decisions remain in git.
 
-Chọn 24 bộ native khác nhau từ đúng 58 bộ FOUR_CLIP_MATRIX_PASS. Tất cả HEAD/BODY/LEGS thuộc cùng family và cùng outfit; không chọn 40 parent-follow, 82 HOLD, không dùng donor JX3 hoặc tạo model mới. Phân màu và silhouette dưới đây là quyết định mỹ thuật đề xuất dựa trên ảnh guard có sẵn, không phải bản sắc môn phái nguyên bản JX2. Giữ AS48–71 và gameplay hiện tại.
+## 1. Shared appearance library
+Four native family boundaries: MA_STD (16), MA_SUP (26), FM_SEX (7), FM_EFF (9). 58 complete FOUR_CLIP_MATRIX_PASS outfits (42 male, 16 female). Every family may be used by any learned school within exact body/slot compatibility. 174 HEAD/BODY/LEGS refs and 425 distinct source dependency bytes hash-checked. 24 suggested presets retain the same exact source outfit and are reusable across schools; 0 previous slot-reference corrections based on native matrix. No random mixing of incompatible HEAD/BODY/LEGS, no re-rig, no donor, no new art. 40 parent-follow / 82 HOLD excluded from approved source pool.
 
-| Phái | Nam — family / set | Nữ — family / set | Nhận diện | Vũ khí native dự kiến | Gate |
-|---|---|---|---|---|---|
-| Kiếm Tu | MA_STD / CF02-05 | FM_SEX / R2-SET-FM_SEX-111 | Trắng–đen, áo dài viền kim | Kiếm 01 (WP03 1) | Candidate |
-| Đao Tu | MA_STD / CF02-25 | FM_SEX / R2-SET-FM_SEX-100 | Đỏ–cam, dải vải và giáp sắc cạnh | Đao 01 (WP03 3) | Candidate |
-| Song Đao | MA_SUP / R2-SET-MA_SUP-083 | FM_EFF / R2-SET-FM_EFF-169 | Giáp chiến, mũ cao, tông đen–kim | Song đao L/R (WP03 7) | Candidate |
-| Thương Tu | MA_SUP / R2-SET-MA_SUP-074 | FM_EFF / R2-SET-FM_EFF-161 | Giáp xanh lam–bạc, dáng chiến binh | Thương (WP03 5) | Candidate |
-| Cung Tu | MA_SUP / R2-SET-MA_SUP-064 | FM_EFF / R2-SET-FM_EFF-152 | Giáp nhẹ xám–đen, viền cam hoặc bạc | Cung 01 (WP03 6) | Candidate |
-| Quyền Tu | MA_STD / CF02-30 | FM_EFF / R2-SET-FM_EFF-163 | Nâu–cam, tay chân thoáng, võ phục | Chưa xác minh | Blocked đầy đủ pháp khí/animation |
-| Chưởng Tu | MA_STD / CF02-42 | FM_EFF / R2-SET-FM_EFF-147 | Xanh ngọc–kem, dáng võ phục mềm | Chưa xác minh | Blocked đầy đủ pháp khí/animation |
-| Độc Tu | MA_STD / CF02-40 | FM_EFF / R2-SET-FM_EFF-153 | Xanh chàm–đỏ, họ trang phục Ngũ Độc nguồn | Chưa xác minh | Blocked đầy đủ pháp khí/animation |
-| Phù Tu | MA_STD / CF02-20 | FM_SEX / R2-SET-FM_SEX-112 | Vàng kim, áo dài | Bút (WP03 12) | Blocked đầy đủ pháp khí/animation |
-| Chú Tu | MA_STD / CF02-41 | FM_SEX / R2-SET-FM_SEX-114 | Tím–đen, vạt áo và dáng pháp tu | Chưa xác minh | Blocked đầy đủ pháp khí/animation |
-| Trận Tu | MA_STD / CF02-43 | FM_SEX / R2-SET-FM_SEX-118 | Xanh lam–trắng, áo dài và giáp nhẹ | Chưa xác minh | Blocked đầy đủ pháp khí/animation |
-| Triệu Hồi | MA_SUP / R2-SET-MA_SUP-057 | FM_EFF / R2-SET-FM_EFF-157 | Đỏ thẫm–tím hồng, vạt áo khác biệt | Chưa xác minh | Blocked đầy đủ pháp khí/animation |
+| School | Optional presets | Restriction |
+|---|---|---|
+| sword | JX2-sword-male / JX2-sword-female | None on appearance |
+| blade | JX2-blade-male / JX2-blade-female | None on appearance |
+| dual_blade | JX2-dual_blade-male / JX2-dual_blade-female | None on appearance |
+| spear | JX2-spear-male / JX2-spear-female | None on appearance |
+| bow | JX2-bow-male / JX2-bow-female | None on appearance |
+| fist | JX2-fist-male / JX2-fist-female | None on appearance |
+| palm | JX2-palm-male / JX2-palm-female | None on appearance |
+| poison | JX2-poison-male / JX2-poison-female | None on appearance |
+| talisman | JX2-talisman-male / JX2-talisman-female | None on appearance |
+| curse | JX2-curse-male / JX2-curse-female | None on appearance |
+| formation | JX2-formation-male / JX2-formation-female | None on appearance |
+| summon | JX2-summon-male / JX2-summon-female | None on appearance |
 
-## Hợp đồng animation
+## 2. Equipment versus motion stance
+Existing earned gear has 240 design templates in 8 families: sword 30, blade 30, spear 30, fist 30, staff 30, fan 30, orb 30, bow 30. These are not 240 native meshes or owned items. WP03 has 12 source configurations (14 geometry records); Practical R84 has 28 body/weapon groups, 148 existing clip references, not all outfits. Pair blades, claw and brush are source stances, not authority to invent item types. None of these is a default gear grant.
 
-CF03 có 4 family × 7 action nguồn (guard/walk/run/attack/cast/hit/death), không chứng minh toàn bộ 24 bộ mặc định tương thích với mọi action. 24 bộ có 96 atlas unarmed đã tồn tại, 1.951 mẫu nguồn; không render thêm. Exact matrix xác nhận cho từng bộ 3 lựa chọn guard/run/attack theo loại vũ khí hoặc tay không, nhưng đây chỉ là khả năng dữ liệu xương, không phải nghiệm thu kỹ năng, grip hay toàn bộ combo. Đao sử dụng họ ANI một tay nguồn; không khẳng định timing Đao Tu. WP03/R84 có bằng chứng tổ hợp thân gốc + kiếm/đao/song đao/thương/cung, không tự động chứng minh bộ đồ đã chọn. Phù Tu có bút WP03 12, thiếu giấy và hành vi; không suy ra bút phù hợp mọi family. Không lấy trảo thay quyền, không lấy côn/trượng thay pháp khí. Các prop thiếu để null.
+| Motion stance | Guard | Run | Attack | All 3 | Native evidence / limit |
+|---|---:|---:|---:|---:|---|
+| unarmed | 58 | 39 | 45 | 37 | no held prop; actual equipped fist gear still follows gameplay |
+| one_hand_sword | 37 | 37 | 37 | 37 | WP03 01/02 source refs; R84 01 base |
+| one_hand_blade_candidate | 37 | 37 | 37 | 37 | WP03 03/04; R84 03; sword-labelled one-hand ANI is candidate only |
+| paired_blade | 56 | 37 | 56 | 37 | WP03 07 L/R; R84 07 |
+| spear | 52 | 56 | 52 | 50 | WP03 05; R84 05 |
+| bow | 52 | 56 | 52 | 50 | WP03 06/11; R84 06; arrow/string and hand support open |
+| claw | 37 | 37 | 37 | 37 | WP03 08 L/R; R84 08 |
+| staff_cudgel | 37 | 37 | 37 | 37 | WP03 09; R84 09 |
+| staff_monk | 23 | 23 | 23 | 23 | WP03 10; no R84 base combination |
+| brush | 37 | 37 | 40 | 37 | WP03 12; no R84 base combination |
+| fan | 0 | 0 | 0 | 0 | no verified WP03 equivalent or exact action selector in scoped matrix |
+| orb | 0 | 0 | 0 | 0 | no verified WP03 equivalent or exact action selector in scoped matrix |
 
-- **Kiếm Tu:** Kiếm một tay; cast riêng theo kỹ năng; đối chiếu kiếm đã trang bị.
-- **Đao Tu:** Nguồn dùng họ ANI một tay; cần xác minh lực chém, grip và timing Đao Tu.
-- **Song Đao:** Hai tay, hai socket, không dùng chung attack một kiếm.
-- **Thương Tu:** Hai tay, tầm thương, tiếp xúc tay phụ và clearance.
-- **Cung Tu:** Cung tay trái; dây, mũi tên và pha kéo/bắn chưa được xác minh trên bộ đồ này.
-- **Quyền Tu:** Quyền tay không; chưa xác minh băng tay native; trảo WP03 08 không thay cho quyền.
-- **Chưởng Tu:** Chưởng tay không; cần chuyển động lòng bàn tay, hộ uyển native chưa xác minh.
-- **Độc Tu:** Nguồn tay không chỉ là ứng viên thân; phi châm/hồ lô và động tác phóng độc chưa xác minh.
-- **Phù Tu:** WP03 bút là ứng viên nguồn; giấy phù và cast/đổi tay chưa xác minh; không cấp vật phẩm.
-- **Chú Tu:** Chuỗi hạt native chưa xác minh; cần chú ấn/cast đúng động tác.
-- **Trận Tu:** La bàn/chỉ trận native chưa xác minh; cần đặt trận và chỉ hướng riêng.
-- **Triệu Hồi:** Khế ước/ấn triệu hồi native chưa xác minh; cần summon cast và phối hợp linh thú.
+Counts are exact source label intersections in the 58-outfit prior matrix, not newly tested combinations. The blade row deliberately shares the sword-labelled one-hand source candidates; no proven equivalent blade timing. Sum 382 stance/outfit rows with three labels (not distinct fitted weapon combos); 205 distinct matrix ANI hashes, 83 local raw ANI reverified, 122 referenced but not locally reverified. Fan/orb zero means not resolved by this scoped exact selector, not proof the original client lacks assets. Four-action unarmed outfit matrix and CF03 four base families are separate evidence. No fabricated animation, no alias guard→ordinary idle or run→walk.
 
-Dùng chung locomotion, sinh hoạt, hit/death chỉ khi đúng family, bộ slot và clip nguồn tương thích; không ép guard thành idle hoặc run thành walk. Mọi phái cần attack/cast riêng theo hành vi và vũ khí. Tu luyện, lao động, chữa thương, nghỉ, hướng canonical và trang bị động vẫn OPEN. Không thêm gameplay requirement; Chưởng/Độc/Chú không bắt buộc vũ khí theo design R8. Prop ngoại hình không phải item grant.
+## 3. Existing consumer integration plan (not activated)
+- Preserve canonical gameplay authority, learned branch, actual inventory and equipped item. Existing SectASCharCandidateBridgeV1 currently resolves visual school to AS48–71; retain that path as unchanged fallback. Do not make combat branch an appearance selector in the new native path.
+- Use existing DiscipleActorVisualCatalog.default_appearance_for_disciple / normalize_appearance_profile and stable disciple visual seed as identity boundary. Do not change Save schema or reseed on school change. Use an explicit valid existing appearance choice or a stable same-family preset; session-only review until persistence is authorized. No fabricated equipment grants.
+- Resolve native slot assembly from exact compatible outfit/part IDs and actual item visual crosswalk. Stance is derived from exact held item + hands/attachment contract, not school or label similarity. Missing mapping retains current renderer; never duplicate a weapon over baked geometry.
+- Resolve clip by body family + exact slots/outfit + actual weapon variant/profile + action + direction. Keep exact source SHA, frame and raw interval. Use existing JX2 HD binding and ModularDiscipleActor only after action/facing contracts and private staging are verified. Shared motion requires same-family compatible source; optional school skill pose only on authoritative combat receipt. Do not alter hit windows or use a generic cast when incompatible.
+- Cosmetic paper/brush, compass, contract/seal, beads, needles/gourd, wraps/bracers are optional art/VFX, not required held items. Real gameplay talisman, artifact, and formation items, costs and skill restrictions remain unchanged. D16 R8 explicit bow requirements for attack and none for palm/poison/curse remain. V63 gated schools and all HOLDs remain gated.
+- Validate one isolated actual Godot Web 1280×720 journey: same disciple changes school without changing face/clothes; two same-family outfits swap with fixed identity; equipped item switch selects correct stance without double prop, unsupported combos retain original renderer; no change to CI336 Save or gameplay receipts. Only then extend the verified route. No new renderer or blanket baked cross product.
 
-## Owner review
-
-24/24 lựa chọn ngoại hình thân, 12 có ứng viên primary prop WP03 (gồm 2 bút chưa đủ bộ Phù), 10 candidate có họ vũ khí chính trong Practical R84; 14 blocked ở full prop/semantic gate; 0 canonical ready. Không thay tài nguyên hay auto-promote. Xem [crosswalk JSON](TMB_JX2_12_SCHOOL_APPEARANCE_MASTER.json) để biết exact ID HEAD/UPPER/LOWER, nguồn và animation cho từng nhân vật; [receipt](TMB_JX2_12_SCHOOL_APPEARANCE_MASTER_RECEIPT.md) ghi giới hạn.
+## 4. Delivery
+[Updated crosswalk](TMB_JX2_12_SCHOOL_APPEARANCE_MASTER.json) lists all 58 outfits, 24 nonexclusive presets, per-outfit stance masks (guard=1/run=2/attack=4), native coverage and source pin. Private detailed source index preserves every exact ANI choice and slot dependency, base CF03 actions and 148 R84 clip references. Runtime ready 0, no new model or render, no automatic activation. Missing ordinary idle/walk, cultivate, jobs, rest/heal/downed, exact cast, fan/orb, canonical direction and Godot route remain explicit. No main merge or Codex Cloud.
