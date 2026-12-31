@@ -12,6 +12,77 @@ func _init() -> void:
 
 # Registered 2.5D layer preview only: never initialize simulation, Save,
 # or canonical map. Reuse this existing native capture runner.
+# Actual canonical facility UI, reached through a G1 source alpha pick.
+# The map remains a separate review layer; no spatial or capacity activation.
+func _capture_g1_canonical_ui(out: String,state: SimulationState) -> void:
+    screen.set("runtime_ready",false)
+    screen.set_process_input(false)
+    var host:=Control.new()
+    host.size=Vector2(1280,720)
+    host.clip_contents=true
+    root.add_child(host)
+    var layer: Node2D=load("res://src/presentation/p3/tsm05_native_source.gd").new()
+    host.add_child(layer)
+    if not bool(layer.call("configure",host,"res://art/map01/tsm05_native",true,true)):
+        _fail("G1 UI probe source invalid.")
+        return
+    var identities: Dictionary=layer.call("canonical_feature_identity_candidates",state)
+    if identities.get("mine",{}).get("building_ids",[])!=["mine_001"]:
+        _fail("G1 mine identity not unique.")
+        return
+    if not bool(layer.call("focus_feature","mine",0.25)):
+        _fail("G1 mine not visible.")
+        return
+    var at:=Vector2.ZERO
+    var found:=false
+    for y in range(60,660,12):
+        for x in range(60,1220,12):
+            var point:=Vector2(x,y)
+            var hit: Dictionary=layer.call("source_feature_at_world",layer.to_local(point))
+            if hit.get("key","")=="mine":
+                at=point
+                found=true
+                break
+        if found:
+            break
+    if not found:
+        _fail("G1 mine alpha pick absent.")
+        return
+    var click:=InputEventMouseButton.new()
+    click.button_index=MOUSE_BUTTON_LEFT
+    click.position=at
+    click.pressed=true
+    Input.parse_input_event(click)
+    await process_frame
+    click=click.duplicate() as InputEventMouseButton
+    click.pressed=false
+    Input.parse_input_event(click)
+    await process_frame
+    var picked: Dictionary=layer.call("river_review_input_receipt")
+    if picked.get("picked",{}).get("key","")!="mine":
+        _fail("G1 source input did not pick mine.")
+        return
+    if not await _capture(out.path_join("G1_mine_source_pick.png")):
+        return
+    host.queue_free()
+    await process_frame
+    screen.set_process_input(true)
+    # Existing live operation host, no new production or Save transaction.
+    screen.call("_open_player_building",SectMapPresentation.DEST_MINE,StringName(identities["mine"]["building_ids"][0]))
+    for _i in range(15):
+        await process_frame
+    var building: BuildingState=screen.call("_selected_operation_building")
+    if building==null or str(building.id)!="mine_001" or not bool(screen.call("_building_operation_is_open")):
+        _fail("G1 candidate did not reach canonical mine UI.")
+        return
+    if not await _capture(out.path_join("CI336_actual_mine_operation.png")):
+        return
+    var receipt:=FileAccess.open(out.path_join("g1_canonical_ui_receipt.json"),FileAccess.WRITE)
+    receipt.store_string(JSON.stringify({"source_pick":"mine","actual_building_id":str(building.id),"actual_operation_panel":true,"canonical_gameplay_map":"imperial","g1_review_only":true,"spatial_binding_approved":false,"production_transaction":false,"tick":state.tick},"  "))
+    receipt.close()
+    print("G1_PICK_TO_CANONICAL_MINE_UI_PASS")
+    call_deferred("_dispose_forge_capture",0)
+
 func _capture_jx3d_exact_beauty(out: String, source: String) -> void:
     var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string(source.path_join("exact_manifest.json")))
     if not raw is Dictionary or raw.get("schema")!="tmb.jx3d.exact.beauty.v1" or raw.get("gameplay_active",true):
@@ -158,6 +229,12 @@ func _run() -> void:
     var state: SimulationState = screen.get("state")
     if state == null or not bool(screen.get("runtime_ready")):
         _fail("Live gameplay runtime did not initialize in GUI.")
+        return
+    if OS.get_environment("TMB_G1_CANONICAL_UI_CAPTURE")=="1":
+        if field_source.is_empty() or FileAccess.get_sha256(field_source)!="7084602cf021b6b38ab14259bf10c07545844d7f7a03d89df8b406809d069e06":
+            _fail("G1 UI probe requires exact CI336.")
+            return
+        await _capture_g1_canonical_ui(out,state)
         return
     if not living_sect_source.is_empty():
         if not await _capture_living_sect_p1a(out,state,living_sect_source):
