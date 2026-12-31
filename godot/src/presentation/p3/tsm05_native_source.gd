@@ -253,7 +253,15 @@ func _load_exterior_routes() -> void:
     if not parsed is Dictionary:
         return
     var doc: Dictionary=parsed
-    if doc.get("schema")!="tmb.tsm05.public_approach_candidate.v1" or doc.get("source_sha256")!=_active_source_sha:
+    if doc.get("schema")!="tmb.tsm05.public_approach_candidate.v1":
+        return
+    var final_revalidation := _final_review and _active_source_sha==FINAL_SHA
+    if final_revalidation:
+        # Original paths are evidence, not G1 route authority. Only reuse the
+        # exact original path table against the exact locked G1 geometry.
+        if doc.get("source_sha256")!=SOURCE_SHA or FileAccess.get_sha256(APPROACH_PATH)!="4a104ecc0cd38501a4b60a6965a14154676601fccb6ee8846092a6fd800844f4" or FileAccess.get_sha256(_source_root.path_join("manifest.json"))!="5e1c77cf4c47c639c4d4c0c6930532acccb1a9a8aa243a77067115515997e83e":
+            return
+    elif doc.get("source_sha256")!=_active_source_sha:
         return
     var routes: Dictionary=doc.get("routes",{})
     if routes.size()!=13:
@@ -271,6 +279,8 @@ func _load_exterior_routes() -> void:
         for i in range(xy.size()-1):
             var a := _vec(xy[i])
             var b := _vec(xy[i+1])
+            if final_revalidation and not _g1_exterior_segment_valid(a,b):
+                return
             var count := maxi(1,ceili(a.distance_to(b)))
             for j in range(count+1):
                 var at := a.lerp(b,float(j)/float(count))
@@ -288,7 +298,66 @@ func _load_exterior_routes() -> void:
         staged[key]=projected
     if staged.size()==13:
         _exterior_routes=staged
-        _exterior_route_status="PROJECTED_EXTERIOR_ONLY_PHYSICAL_BINDING_HOLD"
+        _exterior_route_status="G1_REVALIDATED_EXTERIOR_ONLY_PHYSICAL_BINDING_HOLD" if final_revalidation else "PROJECTED_EXTERIOR_ONLY_PHYSICAL_BINDING_HOLD"
+
+# Exact continuous coverage of each axis-aligned road rectangle union.
+# Reject water intersections; G1 has no verified bridge traversal.
+func _g1_exterior_segment_valid(a: Vector2,b: Vector2) -> bool:
+    var delta := b-a
+    var spans: Array[Vector2]=[]
+    for road: Dictionary in space.roads:
+        var rect := _rect(road["rect"])
+        var lo := 0.0
+        var hi := 1.0
+        for axis in range(2):
+            if absf(delta[axis])<0.000001:
+                if a[axis]<rect.position[axis]-0.000001 or a[axis]>rect.end[axis]+0.000001:
+                    hi=-1.0
+                    break
+            else:
+                var t0 := (rect.position[axis]-a[axis])/delta[axis]
+                var t1 := (rect.end[axis]-a[axis])/delta[axis]
+                lo=maxf(lo,minf(t0,t1))
+                hi=minf(hi,maxf(t0,t1))
+        if hi>=lo:
+            spans.append(Vector2(lo,hi))
+    spans.sort_custom(func(x: Vector2,y: Vector2) -> bool: return x.x<y.x)
+    var covered := 0.0
+    for span: Vector2 in spans:
+        if span.x>covered+0.000001:
+            return false
+        covered=maxf(covered,span.y)
+    if covered<1.0-0.000001:
+        return false
+    for water: Dictionary in space.water:
+        var polygon := PackedVector2Array()
+        for xy: Array in water["polygon"]:
+            polygon.append(_vec(xy))
+        if Geometry2D.is_point_in_polygon(a,polygon) or Geometry2D.is_point_in_polygon(b,polygon):
+            return false
+        for i in range(polygon.size()):
+            if Geometry2D.segment_intersects_segment(a,b,polygon[i],polygon[(i+1)%polygon.size()])!=null:
+                return false
+    return true
+
+# Read-only identity candidates. A unique facility record is not proof of
+# spatial placement, and virtual destinations have no paid BuildingState.
+func canonical_feature_identity_candidates(state: SimulationState) -> Dictionary:
+    if not source_ready or not _final_review or state==null:
+        return {}
+    var type_by_feature := {"main_hall":BuildingSystem.TYPE_MAIN_HALL,"residence":BuildingSystem.TYPE_RESIDENCE,"mine":BuildingSystem.TYPE_MINE,"linh_forest":BuildingSystem.TYPE_LINH_FOREST,"alchemy_hall":BuildingSystem.TYPE_ALCHEMY_HALL,"forge":BuildingSystem.TYPE_R24_FORGE,"spirit_field":BuildingSystem.TYPE_SPIRIT_FIELD,"guidance":BuildingSystem.TYPE_GUIDANCE_PLATFORM,"ren_than_duong":BuildingSystem.TYPE_BODY_TRAINING}
+    var result: Dictionary={}
+    for feature: Dictionary in manifest["compounds"]:
+        var key := str(feature["key"])
+        var ids: Array[String]=[]
+        if type_by_feature.has(key):
+            for item: BuildingState in state.buildings.values():
+                if item.building_type==type_by_feature[key]:
+                    ids.append(str(item.id))
+        ids.sort()
+        var kind := "NO_BUILDING_STATE_TYPE" if not type_by_feature.has(key) else ("UNIQUE_TYPE_CANDIDATE" if ids.size()==1 else ("MULTIPLE_INSTANCE_HOLD" if ids.size()>1 else "NO_EXISTING_INSTANCE"))
+        result[key]={"building_ids":ids,"status":kind,"spatial_binding_approved":false}
+    return result
 
 func exterior_approach_candidate(key: String) -> PackedVector2Array:
     var path: PackedVector2Array=_exterior_routes.get(key,PackedVector2Array())

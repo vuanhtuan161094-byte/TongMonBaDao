@@ -3122,6 +3122,30 @@ func _capture_g1_river_views(out: String, host: Control, layer: Node2D, env: Nod
     if moved["center"]==zoomed["center"]:
         _fail("G1 River pan input failed.")
         return
+    var identity_save := OS.get_environment("TMB_G1_CANONICAL_IDENTITY_SAVE")
+    if final_beauty and not identity_save.is_empty():
+        if FileAccess.get_sha256(identity_save)!="7084602cf021b6b38ab14259bf10c07545844d7f7a03d89df8b406809d069e06":
+            _fail("G1 identity source digest mismatch.")
+            return
+        var canonical_state := SaveService.new().load_from_path(identity_save)
+        if canonical_state==null:
+            _fail("G1 identity source invalid.")
+            return
+        var identities: Dictionary=layer.call("canonical_feature_identity_candidates",canonical_state)
+        var routes: Dictionary={}
+        for key: String in identities:
+            var points: PackedVector2Array=layer.call("exterior_approach_candidate",key)
+            routes[key]=points.size()
+            if points.size()<2 or bool(identities[key]["spatial_binding_approved"]):
+                _fail("G1 candidate route or HOLD invalid: "+key)
+                return
+        if identities.size()!=13 or identities["residence"]["building_ids"].size()!=2 or identities["forge"]["building_ids"]!=["r24_forge_001"]:
+            _fail("G1 canonical identity mismatch.")
+            return
+        var identity_file:=FileAccess.open(out.path_join("g1_canonical_identity_receipt.json"),FileAccess.WRITE)
+        identity_file.store_string(JSON.stringify({"save_sha256":FileAccess.get_sha256(identity_save),"tick":canonical_state.tick,"building_count":canonical_state.buildings.size(),"identities":identities,"exterior_route_points":routes,"canonical_gameplay_active":false,"save_migration":false},"  "))
+        identity_file.close()
+        print("G1_CANONICAL_IDENTITY_CANDIDATE_PASS")
     var proof: Dictionary=layer.call("visual_receipt")
     if proof.get("missing_visible",-1)!=0 or proof.get("compounds",0)!=13 or proof.get("measured_fixture_count",0)!=231:
         _fail("G1 River source layers or measured fixtures incomplete.")
