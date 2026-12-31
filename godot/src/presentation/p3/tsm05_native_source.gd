@@ -359,6 +359,61 @@ func canonical_feature_identity_candidates(state: SimulationState) -> Dictionary
         result[key]={"building_ids":ids,"status":kind,"spatial_binding_approved":false}
     return result
 
+# Source-qualified contact paths are not canonical navmesh or paid slots.
+# Never use them to advance the actor, allocate work or mutate the Save.
+func g1_contact_path_candidates(key: String) -> Array[Dictionary]:
+    var result: Array[Dictionary]=[]
+    if not source_ready or not _final_review or _active_source_sha!=FINAL_SHA:
+        return result
+    var path:=_source_root.path_join("g1_spatial_candidates.json")
+    if FileAccess.get_sha256(path)!="cc549928974ce63d6dddb7fe1e84c2492ce538d9175d51dba6c127ca74276e55":
+        return result
+    var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+    if not raw is Dictionary or raw.get("schema")!="tmb.g1.contact.candidates.v1" or raw.get("source_sha256")!=FINAL_SHA or raw.get("geometry_sha256")!=GEOMETRY_SHA or raw.get("manifest_sha256")!=FileAccess.get_sha256(_source_root.path_join("manifest.json")):
+        return result
+    var row: Dictionary=raw.get("sites",{}).get(key,{})
+    if row.is_empty():
+        return result
+    for feature: Dictionary in manifest["compounds"]:
+        if feature["key"]!=key:
+            continue
+        if row.get("source_site_sha256")!=feature["source_sha256"]:
+            return []
+        for rec: Dictionary in row.get("paths",[]):
+            if rec.get("canonical_approved",true) or rec.get("original_status")!="AABB_CLEAR_CANDIDATE" or int(rec.get("blocked_samples",-1))!=0 or float(rec.get("max_step",1.0))>0.26:
+                return []
+            var xyz: Array=rec.get("route_xyz",[])
+            if xyz.size()<2 or not _vec(xyz[0]).is_equal_approx(_vec(feature["south_boundary"])):
+                return []
+            var projected:=PackedVector2Array()
+            for sample: Array in xyz:
+                if sample.size()!=3 or not _vec(sample).is_finite() or not is_finite(float(sample[2])):
+                    return []
+                projected.append(space.project_native(_vec(sample),float(sample[2])))
+            result.append({"source_object":str(rec["id"]),"path":projected,"xyz":xyz.duplicate(true),"status":"AABB_REVALIDATED_PHYSICAL_BINDING_HOLD","canonical_approved":false})
+        return result
+    return result
+
+# Match an actual timed forestry job to its one existing facility. The
+# transaction identifies a worker, not a particular tree, door or house.
+func g1_forestry_job_candidate(state: SimulationState,worker_id: StringName) -> Dictionary:
+    if state==null or not state.disciples.has(worker_id):
+        return {}
+    var actor: DiscipleState=state.disciples[worker_id]
+    var ids: Array=canonical_feature_identity_candidates(state).get("linh_forest",{}).get("building_ids",[])
+    if ids.size()!=1 or actor.worksite_building_id!=StringName(ids[0]):
+        return {}
+    var site: BuildingState=state.buildings.get(StringName(ids[0]))
+    if site==null:
+        return {}
+    for job: Dictionary in BuildingSystem.new().resource_timer_jobs(site):
+        if str(job.get("worker_id",""))==str(worker_id) and job.get("profession_id","")=="forestry":
+            var paths:=g1_contact_path_candidates("linh_forest")
+            if paths.is_empty():
+                return {}
+            return {"building_id":str(site.id),"worker_id":str(worker_id),"job_id":str(job["job_id"]),"path_candidates":paths,"selected_fixture":"","canonical_approved":false}
+    return {}
+
 func exterior_approach_candidate(key: String) -> PackedVector2Array:
     var path: PackedVector2Array=_exterior_routes.get(key,PackedVector2Array())
     return path.duplicate()

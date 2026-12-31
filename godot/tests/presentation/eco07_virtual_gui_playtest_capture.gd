@@ -83,6 +83,78 @@ func _capture_g1_canonical_ui(out: String,state: SimulationState) -> void:
     print("G1_PICK_TO_CANONICAL_MINE_UI_PASS")
     call_deferred("_dispose_forge_capture",0)
 
+# Actual earned timer on the canonical state, with source G1 query only.
+# An earned receipt is not evidence of actor movement on the G1 review atlas.
+func _capture_g1_spatial_work(out: String,state: SimulationState) -> void:
+    screen.set("runtime_ready",false)
+    screen.set_process_input(false)
+    var host:=Control.new()
+    host.size=Vector2(1280,720)
+    host.clip_contents=true
+    root.add_child(host)
+    var layer: Node2D=load("res://src/presentation/p3/tsm05_native_source.gd").new()
+    host.add_child(layer)
+    if not bool(layer.call("configure",host,"res://art/map01/tsm05_native",true,true)):
+        _fail("G1 contact probe source invalid.")
+        return
+    var counts: Dictionary={}
+    for key: String in ["linh_forest","residence","mine","warehouse"]:
+        var paths: Array=layer.call("g1_contact_path_candidates",key)
+        counts[key]=paths.size()
+        for rec: Dictionary in paths:
+            if rec.get("canonical_approved",true) or rec["path"].size()<2:
+                _fail("G1 contact candidate promoted or malformed.")
+                return
+    if counts!={"linh_forest":13,"residence":6,"mine":8,"warehouse":12}:
+        _fail("G1 candidate counts mismatch.")
+        return
+    var actor: DiscipleState=state.disciples.get(&"tran_mac")
+    var site: BuildingState=state.buildings.get(&"linh_forest_001")
+    if actor==null or site==null or actor.current_action!=&"WORK_FORESTRY" or actor.worksite_building_id!=site.id:
+        _fail("Exact CI336 forestry identity absent.")
+        return
+    if not (layer.call("g1_forestry_job_candidate",state,actor.id) as Dictionary).is_empty():
+        _fail("G1 candidate returned a job before canonical admission.")
+        return
+    var before:=int(actor.metrics.get("forestry_completions",0))
+    var before_units:=int(site.metrics.get("units_produced",0))
+    var before_tick:=state.tick
+    var scheduler:=SimulationScheduler.new(state)
+    var bound: Dictionary={}
+    var trace: Array[Dictionary]=[]
+    for _i in range(40):
+        scheduler.step()
+        var match_job: Dictionary=layer.call("g1_forestry_job_candidate",state,actor.id)
+        if not match_job.is_empty() and bound.is_empty():
+            bound=match_job
+        trace.append({"tick":state.tick,"action":str(actor.current_action),"job_id":str(match_job.get("job_id","")),"forestry_completions":int(actor.metrics.get("forestry_completions",0))})
+        if not bound.is_empty() and int(actor.metrics.get("forestry_completions",0))>before:
+            break
+    if bound.is_empty() or int(actor.metrics.get("forestry_completions",0))!=before+1 or int(site.metrics.get("units_produced",0))<=before_units:
+        _fail("Canonical forestry timer did not complete a single earned job.")
+        return
+    var job_id:=str(bound["job_id"])
+    var wage: Dictionary=state.sect.economy_a_receipts.get("wage:"+job_id,{})
+    if wage.is_empty() or not str(bound.get("selected_fixture","")).is_empty() or bound.get("canonical_approved",true):
+        _fail("G1 job evidence missing wage or improperly activated geometry.")
+        return
+    var proof_file:=FileAccess.open(out.path_join("g1_spatial_work_receipt.json"),FileAccess.WRITE)
+    proof_file.store_string(JSON.stringify({"tick_before":before_tick,"tick_after":state.tick,"actor_id":str(actor.id),"building_id":str(site.id),"job_id":job_id,"wage_receipt":wage,"forestry_completions_before":before,"forestry_completions_after":int(actor.metrics["forestry_completions"]),"units_before":before_units,"units_after":int(site.metrics["units_produced"]),"candidate_counts":counts,"trace":trace,"canonical_gameplay_map":"imperial","g1_actor_motion_approved":false,"g1_work_cycle_approved":false,"save_migration":false},"  "))
+    proof_file.close()
+    print("G1_CONTACT_QUERY_AND_REAL_FORESTRY_TRANSACTION_PASS ",job_id)
+    host.queue_free()
+    await process_frame
+    screen.set_process_input(true)
+    screen.call("_open_player_building",SectMapPresentation.DEST_LINH_FOREST,site.id)
+    for _i in range(15):
+        await process_frame
+    if not bool(screen.call("_building_operation_is_open")):
+        _fail("Canonical forestry UI did not open.")
+        return
+    if not await _capture(out.path_join("CI336_actual_forestry_operation.png")):
+        return
+    call_deferred("_dispose_forge_capture",0)
+
 func _capture_jx3d_exact_beauty(out: String, source: String) -> void:
     var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string(source.path_join("exact_manifest.json")))
     if not raw is Dictionary or raw.get("schema")!="tmb.jx3d.exact.beauty.v1" or raw.get("gameplay_active",true):
@@ -229,6 +301,12 @@ func _run() -> void:
     var state: SimulationState = screen.get("state")
     if state == null or not bool(screen.get("runtime_ready")):
         _fail("Live gameplay runtime did not initialize in GUI.")
+        return
+    if OS.get_environment("TMB_G1_SPATIAL_WORK_CAPTURE")=="1":
+        if field_source.is_empty() or FileAccess.get_sha256(field_source)!="7084602cf021b6b38ab14259bf10c07545844d7f7a03d89df8b406809d069e06":
+            _fail("G1 spatial work probe requires exact CI336.")
+            return
+        await _capture_g1_spatial_work(out,state)
         return
     if OS.get_environment("TMB_G1_CANONICAL_UI_CAPTURE")=="1":
         if field_source.is_empty() or FileAccess.get_sha256(field_source)!="7084602cf021b6b38ab14259bf10c07545844d7f7a03d89df8b406809d069e06":
