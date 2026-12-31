@@ -42,6 +42,154 @@ var native_lod_selected := false
 var native_display_scale := 1.0
 var native_contact_shadow := false
 
+# Owner-requested private, single-disciple visual pilot. The canonical actor
+# owns identity, route, action, hitbox and LOD. Never assign a gameplay item.
+const JX2_PILOT_BINDING = preload("res://src/presentation/p3/jx2_hd_candidate_binding.gd")
+const JX2_PILOT_CATALOG_SHA := "1533733306d281af079a9b8a342649baccaf58ea92a47f3555b78c2cd5ef8589"
+const JX2_PILOT_ITEM := "r24_item:r24-forge:r24_forge_001:3"
+var jx2_pilot_binding: Node2D
+var jx2_pilot_rows: Dictionary = {}
+var jx2_pilot_action: StringName = &""
+var jx2_pilot_job: Dictionary = {}
+var jx2_pilot_actor: DiscipleState
+var jx2_pilot_clock := 0.0
+var jx2_pilot_active_action := ""
+var jx2_pilot_old_root := true
+var jx2_pilot_root_hidden := false
+
+func install_jx2_pilot(disciple: DiscipleState, path: String) -> bool:
+    if disciple==null or disciple.id!=&"candidate_0016" or str(disciple.equipped_items.get("weapon",""))!=JX2_PILOT_ITEM or path.is_empty():
+        return false
+    if production_body_active() or FileAccess.get_sha256(path)!=JX2_PILOT_CATALOG_SHA:
+        return false
+    var doc: Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+    if not doc is Dictionary or not doc.get("entries") is Dictionary:
+        return false
+    jx2_pilot_actor=disciple
+    jx2_pilot_rows=doc["entries"]
+    jx2_pilot_binding=JX2_PILOT_BINDING.new()
+    jx2_pilot_binding.name="JX2PrivateDisciplePilot"
+    jx2_pilot_binding.position=DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+    # Exact atlas logical standing height ~98.5; match prior 55px body size.
+    jx2_pilot_binding.scale=Vector2.ONE*(55.0/98.5)
+    jx2_pilot_binding.z_index=1
+    add_child(jx2_pilot_binding)
+    if not jx2_pilot_binding.call("open_catalog",path):
+        clear_jx2_pilot()
+        return false
+    sync_action(disciple.current_action)
+    return true
+
+func clear_jx2_pilot() -> void:
+    _rollback_jx2_pilot()
+    if is_instance_valid(jx2_pilot_binding):
+        remove_child(jx2_pilot_binding)
+        jx2_pilot_binding.free()
+    jx2_pilot_binding=null
+    jx2_pilot_actor=null
+    jx2_pilot_rows.clear()
+    jx2_pilot_job.clear()
+    jx2_pilot_action=&""
+    jx2_pilot_active_action=""
+    jx2_pilot_clock=0.0
+
+func _rollback_jx2_pilot() -> void:
+    if is_instance_valid(jx2_pilot_binding):
+        jx2_pilot_binding.call("rollback")
+    if jx2_pilot_root_hidden and is_instance_valid(visual_root):
+        visual_root.visible=jx2_pilot_old_root and not native_far_lod
+    jx2_pilot_root_hidden=false
+    jx2_pilot_active_action=""
+    jx2_pilot_clock=0.0
+    set_process(false)
+
+func jx2_pilot_receipt() -> Dictionary:
+    return jx2_pilot_binding.call("active_receipt") if is_instance_valid(jx2_pilot_binding) else {}
+
+func jx2_pilot_job_supported(row: Dictionary) -> bool:
+    if not is_instance_valid(jx2_pilot_binding) or jx2_pilot_actor==null or str(jx2_pilot_actor.equipped_items.get("weapon",""))!=JX2_PILOT_ITEM:
+        return false
+    # Keep certified special contact/cargo and all unsupported AT13 jobs.
+    return row.is_empty() or (str(row.get("profession",""))=="forestry" and str(row.get("mode","")) in ["idle","move","work"] and not str(row.get("job_id", "")).is_empty() and not bool(row.get("cargo",false)))
+
+func set_jx2_pilot_job(row: Dictionary) -> void:
+    if not is_instance_valid(jx2_pilot_binding):
+        return
+    jx2_pilot_job=row.duplicate(true)
+    _play_shared_animation()
+
+func _jx2_source_action() -> String:
+    if jx2_pilot_actor==null or not jx2_pilot_job_supported(jx2_pilot_job):
+        return ""
+    if current_clip==DiscipleActorVisualCatalog.CLIP_WALK:
+        return "walk"
+    if jx2_pilot_job.get("profession","")=="forestry" and jx2_pilot_job.get("mode","")=="work" and jx2_pilot_action==&"WORK_FORESTRY":
+        return "forestry"
+    if current_clip==DiscipleActorVisualCatalog.CLIP_IDLE and jx2_pilot_action in [&"IDLE",&"HOLD",&"EVALUATE"]:
+        return "idle"
+    if jx2_pilot_action==&"CULTIVATE" and current_clip==DiscipleActorVisualCatalog.CLIP_CULTIVATE:
+        return "meditation"
+    # No claim that WP03 sword01 is the exact earned item art. The armed
+    # candidate is only a same-family preview of combat-ready presentation.
+    if jx2_pilot_action==&"COMBAT" and current_clip==DiscipleActorVisualCatalog.CLIP_COMBAT_READY:
+        return "sword_guard"
+    return ""
+
+func _play_jx2_pilot() -> bool:
+    if not is_instance_valid(jx2_pilot_binding):
+        return false
+    var action:=_jx2_source_action()
+    if action.is_empty() or native_far_lod:
+        _rollback_jx2_pilot()
+        return false
+    # Relative source views selected from the existing four-view contact sheet.
+    # These are pilot facing candidates, not canonical facing certification.
+    var yaw: String={"down":"yaw0","left":"yaw1","up":"yaw2","right":"yaw3"}.get(str(facing),"yaw0")
+    var key: String="R2-SET-FM_SEX-100/"+action+"/"+yaw
+    var receipt:=jx2_pilot_receipt()
+    if receipt.get("key", "")==key:
+        return true
+    var entry: Dictionary=jx2_pilot_rows.get(key,{})
+    var row: Dictionary=entry.get("row",{})
+    if row.is_empty():
+        _rollback_jx2_pilot()
+        return false
+    var baseline: CanvasItem=baked_sprite if baked_visual_active() else fallback_visual
+    var same_clock:=jx2_pilot_active_action==action and not str(receipt.get("key", "")).is_empty()
+    var ok: bool
+    if same_clock:
+        ok=jx2_pilot_binding.call("switch_same_clock",key,row)
+    else:
+        jx2_pilot_clock=0.0
+        ok=jx2_pilot_binding.call("activate",key,row,baseline,0)
+    if not ok:
+        _rollback_jx2_pilot()
+        return false
+    if not jx2_pilot_root_hidden:
+        jx2_pilot_old_root=visual_root.visible
+        jx2_pilot_root_hidden=true
+    visual_root.hide()
+    jx2_pilot_active_action=action
+    set_process(true)
+    print("JX2_LIVE_ACTOR_PILOT disciple=",disciple_id," action=",action," key=",key)
+    return true
+
+func _process(delta: float) -> void:
+    if not is_instance_valid(jx2_pilot_binding) or native_far_lod or not is_visible_in_tree():
+        return
+    var key:=str(jx2_pilot_receipt().get("key",""))
+    if key.is_empty():
+        return
+    var row: Dictionary=jx2_pilot_rows[key]["row"]
+    # Preview only: raw ANI interval interpreted as milliseconds. Does not
+    # drive scheduler, movement, attack events or work timers.
+    jx2_pilot_clock+=delta*1000.0
+    var frame:=posmod(floori(jx2_pilot_clock/float(row["interval_raw"])),int(row["frames"]))
+    if not bool(jx2_pilot_binding.call("set_source_frame",frame)):
+        _rollback_jx2_pilot()
+        _play_shared_animation()
+
+
 func _init() -> void:
     custom_minimum_size = ACTOR_SIZE
     size = ACTOR_SIZE
@@ -69,6 +217,7 @@ func reset_for_reuse() -> void:
         set_native_map_lod(false,1.0,Color.WHITE,false)
     set_native_display_scale(1.0)
     set_native_contact_shadow(false)
+    clear_jx2_pilot()
     clear_baked_visual()
     for key in visual_components.keys().duplicate():
         var component := visual_components[key] as Sprite2D
@@ -118,6 +267,7 @@ func set_native_map_lod(far: bool,screen_scale: float,marker_color: Color,select
         set_native_display_scale(1.0)
     if changed:
         if far:
+            _rollback_jx2_pilot()
             visual_root.hide()
             fallback_visual.hide()
             if baked_visual_active():
@@ -173,6 +323,7 @@ func apply_appearance_profile(raw_profile: Variant, disciple: DiscipleState = nu
 
 func sync_action(action: StringName) -> void:
     _ensure_built()
+    jx2_pilot_action=action
     current_clip = DiscipleActorVisualCatalog.action_clip(action)
     status_label.text = SectMapPresentation.action_label(action)
     # Crowded map labels obscure real actors; tooltip preserves action state.
@@ -442,6 +593,8 @@ func _emit_actor_pressed() -> void:
 
 func _play_shared_animation() -> void:
     if not _built or native_far_lod:
+        return
+    if _play_jx2_pilot():
         return
     _apply_mirror()
     if baked_visual_active():

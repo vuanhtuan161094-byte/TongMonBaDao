@@ -4013,6 +4013,13 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
         if actor.native_far_lod:
             actor.set_native_map_lod(false,1.0,Color.WHITE,false)
         actor.set_native_display_scale(1.0)
+    if actor.jx2_pilot_job_supported(row):
+        AT13_VISUAL.sync_actor(actor,{},false)
+        actor.set_jx2_pilot_job(row)
+        if not str(actor.jx2_pilot_receipt().get("key","" )).is_empty():
+            return
+    else:
+        actor.set_jx2_pilot_job(row)
     AT13_VISUAL.sync_actor(actor,row,true)
 
 func _sync_actor_positions() -> void:
@@ -4591,6 +4598,10 @@ func _materialize_modular_actor(key: String) -> void:
     var candidate_scene := SectASCharCandidateBridgeV1.scene_for_disciple(disciple)
     if candidate_scene != null:
         actor.set_baked_visual(candidate_scene,_native_map_active())
+    # Private opt-in, one exact earned disciple. No change to Save, routes,
+    # actor pooling, visibility or public default art.
+    if key=="candidate_0016" and _native_map_active():
+        actor.install_jx2_pilot(disciple,OS.get_environment("TMB_JX2_DISCIPLE_CATALOG"))
     actor.sync_action(disciple.current_action)
     var target: Vector2 = actor_virtual_positions[key]
     var spawn_position := target
