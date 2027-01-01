@@ -58,7 +58,7 @@ var jx2_pilot_old_root := true
 var jx2_pilot_root_hidden := false
 
 func install_jx2_pilot(disciple: DiscipleState, path: String) -> bool:
-    if disciple==null or disciple.id!=&"candidate_0016" or str(disciple.equipped_items.get("weapon",""))!=JX2_PILOT_ITEM or path.is_empty():
+    if is_instance_valid(jx2_rt) or is_instance_valid(jx2_pilot_binding) or disciple==null or disciple.id!=disciple_id or disciple.id!=&"candidate_0016" or str(disciple.equipped_items.get("weapon",""))!=JX2_PILOT_ITEM or path.is_empty():
         return false
     if production_body_active() or FileAccess.get_sha256(path)!=JX2_PILOT_CATALOG_SHA:
         return false
@@ -129,10 +129,7 @@ func _jx2_source_action() -> String:
         return "idle"
     if jx2_pilot_action==&"CULTIVATE" and current_clip==DiscipleActorVisualCatalog.CLIP_CULTIVATE:
         return "meditation"
-    # No claim that WP03 sword01 is the exact earned item art. The armed
-    # candidate is only a same-family preview of combat-ready presentation.
-    if jx2_pilot_action==&"COMBAT" and current_clip==DiscipleActorVisualCatalog.CLIP_COMBAT_READY:
-        return "sword_guard"
+    # WP03 has no verified mapping to the earned item. Keep the original combat body.
     return ""
 
 func _play_jx2_pilot() -> bool:
@@ -190,6 +187,93 @@ func _process(delta: float) -> void:
         _play_shared_animation()
 
 
+# Owner-approved R2 native skeletal pilot. One exact existing disciple only.
+# No gameplay item mapping or state writes; unsupported actions retain existing art.
+const JX2_REALTIME = preload("res://src/presentation/p3/jx2_realtime_native_binding.gd")
+var jx2_rt: Node2D
+var jx2_rt_actor: DiscipleState
+var jx2_rt_action: StringName = &""
+var jx2_rt_job: Dictionary = {}
+
+func install_jx2_realtime(disciple: DiscipleState, path: String) -> bool:
+    if not is_inside_tree() or is_instance_valid(jx2_pilot_binding) or is_instance_valid(jx2_rt):
+        return false
+    if path.is_empty() or disciple == null or disciple_id != disciple.id or disciple.id != &"candidate_0016":
+        return false
+    if str(disciple.equipped_items.get("weapon","")) != JX2_PILOT_ITEM or production_body_active():
+        return false
+    jx2_rt_actor=disciple
+    jx2_rt_action=disciple.current_action
+    jx2_rt=JX2_REALTIME.new()
+    jx2_rt.name="JX2RealtimePrivatePilot"
+    jx2_rt.position=DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+    jx2_rt.z_index=1
+    add_child(jx2_rt)
+    if not jx2_rt.open_private(path):
+        clear_jx2_realtime()
+        return false
+    jx2_rt.suspend()
+    _play_shared_animation()
+    return true
+
+func clear_jx2_realtime() -> void:
+    _suspend_jx2_realtime()
+    if is_instance_valid(jx2_rt):
+        remove_child(jx2_rt)
+        jx2_rt.free()
+    jx2_rt=null
+    jx2_rt_actor=null
+    jx2_rt_action=&""
+    jx2_rt_job.clear()
+
+func jx2_realtime_receipt() -> Dictionary:
+    if not is_instance_valid(jx2_rt):
+        return {}
+    return {"active":jx2_rt.is_visible_in_tree() and not native_far_lod,"action":jx2_rt.action,"frame":jx2_rt.frame,"identity":str(disciple_id),"item_id":str(jx2_rt_actor.equipped_items.get("weapon","")),"native_mesh_parts":jx2_rt.parts.size()}
+
+func set_jx2_realtime_job(row: Dictionary) -> void:
+    if is_instance_valid(jx2_rt):
+        jx2_rt_job=row.duplicate(true)
+        _play_shared_animation()
+
+func _suspend_jx2_realtime() -> void:
+    if not is_instance_valid(jx2_rt):
+        return
+    if jx2_rt.visible:
+        jx2_rt.suspend()
+        if not native_far_lod:
+            visual_root.show()
+            if baked_visual_active():
+                baked_sprite.show()
+            _refresh_placeholder_mode()
+
+func _play_jx2_realtime() -> bool:
+    if not is_instance_valid(jx2_rt) or jx2_rt_actor==null:
+        return false
+    var source_action := ""
+    if (not native_far_lod and not production_body_active() and jx2_rt_job.is_empty()
+            and disciple_id==jx2_rt_actor.id and jx2_rt_actor.region_id==&"sect"
+            and jx2_rt_actor.active_pve_encounter_id.is_empty()
+            and str(jx2_rt_actor.equipped_items.get("weapon",""))==JX2_PILOT_ITEM):
+        if current_clip==DiscipleActorVisualCatalog.CLIP_WALK and jx2_rt_action not in [&"COMBAT",&"FIGHT"]:
+            source_action="walk"
+        elif jx2_rt_action==&"CULTIVATE" and current_clip==DiscipleActorVisualCatalog.CLIP_CULTIVATE:
+            source_action="meditation"
+        elif current_clip==DiscipleActorVisualCatalog.CLIP_IDLE and jx2_rt_action in [&"IDLE",&"HOLD",&"EVALUATE"]:
+            source_action="idle"
+    if source_action.is_empty():
+        _suspend_jx2_realtime()
+        return false
+    if not jx2_rt.play_source(source_action,str(facing)):
+        _suspend_jx2_realtime()
+        return false
+    visual_root.hide()
+    fallback_visual.hide()
+    if baked_visual_active():
+        baked_sprite.hide()
+    return true
+
+
 func _init() -> void:
     custom_minimum_size = ACTOR_SIZE
     size = ACTOR_SIZE
@@ -202,6 +286,10 @@ func configure(disciple: DiscipleState) -> void:
     _ensure_built()
     if disciple == null:
         return
+    if jx2_rt_actor != null and jx2_rt_actor != disciple:
+        clear_jx2_realtime()
+    if jx2_pilot_actor != null and jx2_pilot_actor != disciple:
+        clear_jx2_pilot()
     disciple_id = disciple.id
     display_name = disciple.display_name
     rig_id = DiscipleActorVisualCatalog.rig_for_disciple(disciple)
@@ -217,6 +305,7 @@ func reset_for_reuse() -> void:
         set_native_map_lod(false,1.0,Color.WHITE,false)
     set_native_display_scale(1.0)
     set_native_contact_shadow(false)
+    clear_jx2_realtime()
     clear_jx2_pilot()
     clear_baked_visual()
     for key in visual_components.keys().duplicate():
@@ -267,6 +356,7 @@ func set_native_map_lod(far: bool,screen_scale: float,marker_color: Color,select
         set_native_display_scale(1.0)
     if changed:
         if far:
+            _suspend_jx2_realtime()
             _rollback_jx2_pilot()
             visual_root.hide()
             fallback_visual.hide()
@@ -324,6 +414,7 @@ func apply_appearance_profile(raw_profile: Variant, disciple: DiscipleState = nu
 func sync_action(action: StringName) -> void:
     _ensure_built()
     jx2_pilot_action=action
+    jx2_rt_action=action
     current_clip = DiscipleActorVisualCatalog.action_clip(action)
     status_label.text = SectMapPresentation.action_label(action)
     # Crowded map labels obscure real actors; tooltip preserves action state.
@@ -594,6 +685,9 @@ func _emit_actor_pressed() -> void:
 func _play_shared_animation() -> void:
     if not _built or native_far_lod:
         return
+    if _play_jx2_realtime():
+        _refresh_placeholder_mode()
+        return
     if _play_jx2_pilot():
         return
     _apply_mirror()
@@ -767,8 +861,13 @@ func _refresh_placeholder_mode() -> void:
     if click_button == null:
         return
     var has_production_body := production_body_active() or baked_visual_active()
+    var realtime_active := is_instance_valid(jx2_rt) and jx2_rt.visible and not native_far_lod
     if fallback_visual != null:
-        fallback_visual.visible = not has_production_body and not native_far_lod
+        fallback_visual.visible = not has_production_body and not native_far_lod and not realtime_active
+    if realtime_active:
+        visual_root.hide()
+        if baked_visual_active():
+            baked_sprite.hide()
     click_button.text = ""
     click_button.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
     click_button.add_theme_stylebox_override("hover", _outline_style(PLACEHOLDER_GOLD, 2, 18))

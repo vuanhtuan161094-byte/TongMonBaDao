@@ -1692,6 +1692,48 @@ func _refresh_world_actor_visibility(report_overview: bool = false) -> void:
                     actual_far+=1
         print("MAP01 NATIVE OVERVIEW ACTORS "+JSON.stringify({"zoom":map_layer.scale.x,"eligible":eligible_count,"candidates":candidates.size(),"visible":actual_visible,"far":actual_far,"roof_hidden":roof_hidden_count,"tick":state.tick}))
 
+var jx2_depth_pending := false
+
+# Opt-in R5: atomic bodies share one canvas plane. Do not flatten layered rigs,
+# occupational contact/cargo, or unrelated public art. Keep the map geometry,
+# hitboxes, authoritative world foot and all existing overlay z orders intact.
+func _jx2_sort_atomic_feet() -> void:
+    if not _native_map_active() or not jx2_depth_pending and not actor_nodes.has("candidate_0016"):
+        return
+    var pilot: ModularDiscipleActor = actor_nodes.get("candidate_0016") as ModularDiscipleActor
+    var enabled := is_instance_valid(pilot) and is_instance_valid(pilot.jx2_rt) and pilot.jx2_rt.is_visible_in_tree()
+    if not enabled and not jx2_depth_pending:
+        return
+    jx2_depth_pending=enabled
+    var slots: Array[int] = []
+    var bodies: Array[ModularDiscipleActor] = []
+    var children := map_layer.get_children()
+    for i in range(children.size()):
+        var body := children[i] as ModularDiscipleActor
+        if body == null:
+            continue
+        var atomic := enabled and body.is_visible_in_tree() and not body.native_far_lod and not body.production_body_active() and not is_instance_valid(body.jx2_pilot_binding) and body.get_node_or_null("AT13WorkerVisual")==null
+        if is_instance_valid(body.jx2_rt):
+            body.jx2_rt.z_index=0 if atomic else 1
+        if body.baked_visual_active():
+            body.baked_sprite.z_index=0 if atomic else 1
+        if atomic:
+            slots.append(i)
+            bodies.append(body)
+    bodies.sort_custom(func(a: ModularDiscipleActor,b: ModularDiscipleActor) -> bool:
+        var ay:=a.position.y+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT.y
+        var by:=b.position.y+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT.y
+        if ay!=by:
+            return ay<by
+        return str(a.disciple_id)<str(b.disciple_id))
+    for i in range(slots.size()):
+        children[slots[i]]=bodies[i]
+    # Reorder only the existing actor slots; keep all other children at their
+    # exact indices. No reparent, position change, new actors, or Save write.
+    for i in range(children.size()):
+        if map_layer.get_child(i)!=children[i]:
+            map_layer.move_child(children[i],i)
+
 func _selected_worker_is_inside_producer(disciple: DiscipleState) -> bool:
     # Indoor workers are represented by their real building roster/timer panel,
     # not a second character sprite outside the building. Simulation is untouched.
@@ -4013,6 +4055,14 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
         if actor.native_far_lod:
             actor.set_native_map_lod(false,1.0,Color.WHITE,false)
         actor.set_native_display_scale(1.0)
+    # R2 keeps all certified AT13 contact/cargo work unchanged.
+    actor.set_jx2_realtime_job(row)
+    if is_instance_valid(actor.jx2_rt) and actor.jx2_rt.visible:
+        AT13_VISUAL.sync_actor(actor,{},false)
+        # AT13 rollback can restore a previously hidden body; reassert the
+        # already active native presentation without touching canonical action.
+        actor.set_jx2_realtime_job(row)
+        return
     if actor.jx2_pilot_job_supported(row):
         AT13_VISUAL.sync_actor(actor,{},false)
         actor.set_jx2_pilot_job(row)
@@ -4600,8 +4650,6 @@ func _materialize_modular_actor(key: String) -> void:
         actor.set_baked_visual(candidate_scene,_native_map_active())
     # Private opt-in, one exact earned disciple. No change to Save, routes,
     # actor pooling, visibility or public default art.
-    if key=="candidate_0016" and _native_map_active():
-        actor.install_jx2_pilot(disciple,OS.get_environment("TMB_JX2_DISCIPLE_CATALOG"))
     actor.sync_action(disciple.current_action)
     var target: Vector2 = actor_virtual_positions[key]
     var spawn_position := target
@@ -4623,6 +4671,9 @@ func _materialize_modular_actor(key: String) -> void:
             - DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
     actor.position = spawn_position
     map_layer.add_child(actor)
+    if key=="candidate_0016" and _native_map_active():
+        if not actor.install_jx2_realtime(disciple,ModularDiscipleActor.JX2_REALTIME.palette_path()):
+            actor.install_jx2_pilot(disciple,OS.get_environment("TMB_JX2_DISCIPLE_CATALOG"))
     actor_nodes[key] = actor
     actor_status_labels[key] = actor.status_label
     modular_live_actor_ids[key] = true
@@ -10970,6 +11021,7 @@ func _process(_delta: float) -> void:
                 performance_hunt_refresh_usec_total += refresh_elapsed_usec
                 performance_hunt_refresh_usec_max = maxi(performance_hunt_refresh_usec_max,refresh_elapsed_usec)
         return
+    _jx2_sort_atomic_feet()
     var native_probe:=runtime_perf_probe_enabled and _native_map_active()
     var native_process_started:=Time.get_ticks_usec() if native_probe else 0
     npc_motion_elapsed += _delta
