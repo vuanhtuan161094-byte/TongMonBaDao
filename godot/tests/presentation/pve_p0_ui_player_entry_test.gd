@@ -805,6 +805,17 @@ func _run() -> void:
     var boss_session := HuntingPveRunV2.new()
     var boss_started := boss_session.begin(state,"thanh_truc_lam",boss_result_id,
         902106,boss_party,BOSS_ID,PREVIEW)
+    if not _check(not boss_started.get("ok",false)
+            and boss_started.get("reason","")=="boss_party_realm_required"
+            and boss_started.get("required_floor",0)==5,
+            "R24 must reject the underleveled team before the terminal UI fixture"):
+        return
+    # Controlled terminal UI fixture only. No earned Boss progression is asserted.
+    state.disciples[first_id].v2_realm_progress["cultivation"]["floor"] = 5
+    boss_party[0]["floor"] = 5
+    boss_session = HuntingPveRunV2.new()
+    boss_started = boss_session.begin(state,"thanh_truc_lam",boss_result_id,
+        902106,boss_party,BOSS_ID,PREVIEW)
     if not _check(bool(boss_started.get("ok",false)),
             "could not create isolated terminal Boss UI fixture: " + str(boss_started)):
         return
@@ -905,9 +916,9 @@ func _run() -> void:
     var boss_art_frame := ui.get("pve_party_picker_boss_art_frame") as Panel
     var boss_art := ui.get("pve_party_picker_boss_art") as TextureRect
     if not _check(boss_brief_title != null and boss_brief_title.text.contains("Thiết Giáp Sơn Viên")
-            and boss_brief_details != null and boss_brief_details.text.contains("Cảnh 1, tầng 1")
-            and boss_brief_details.text.contains("Đội hiện tại")
-            and boss_brief_details.text.contains("Đạt mốc Tu Vi/Luyện Thể:")
+            and boss_brief_details != null and boss_brief_details.text.contains("Cảnh 1, tầng 5")
+            and boss_brief_details.text.contains("Đội:")
+            and boss_brief_details.text.contains("Đạt mốc:")
             and boss_brief_gate != null and boss_brief_gate.text.contains("Boss đang khóa")
             and boss_art_frame != null and boss_art_frame.visible
             and boss_art != null and boss_art.texture.resource_path.ends_with("thiet_giap_son_vien_ui_candidate.png"),
@@ -932,17 +943,18 @@ func _run() -> void:
     var picker_member_ids: Array = (ui.get("pve_party_picker_checks") as Dictionary).keys()
     if not _check(not picker_member_ids.is_empty(),"Boss picker test needs a real eligible roster row"):
         return
-    var picker_member_id := StringName(str(picker_member_ids[0]))
+    var picker_member_id := first_id
     var readiness_row := (ui.get("pve_party_picker_checks") as Dictionary).get(picker_member_id) as CheckBox
     if not _check(readiness_row != null
-            and readiness_row.text.contains("Boss C1 tầng 1: Đạt")
+            and readiness_row.text.contains("Boss: Đạt")
+            and readiness_row.tooltip_text.contains("Boss C1 tầng 5: Đạt")
             and readiness_row.tooltip_text.contains("Tu Vi")
             and readiness_row.tooltip_text.contains("Luyện Thể"),
             "eligible roster row must show its canonical progression against the Boss floor"):
         return
     ui.call("_on_pve_party_member_toggled",true,picker_member_id)
-    if not _check(boss_brief_details.text.contains("Đội hiện tại: 1 / 6")
-            and boss_brief_details.text.contains("Đạt mốc Tu Vi/Luyện Thể: 1 / 6"),
+    if not _check(boss_brief_details.text.contains("Đội: 1 / 30")
+            and boss_brief_details.text.contains("Đạt mốc: 1"),
             "Boss briefing did not follow actual party selection and canonical Tu Vi/Luyện Thể readiness"):
         return
     ui.call("_on_pve_party_member_toggled",false,picker_member_id)

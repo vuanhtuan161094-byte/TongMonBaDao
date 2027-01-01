@@ -44,6 +44,11 @@ func _run() -> void:
     var token_before := state.sect.disciple_recruitment_tokens
     if not await _press("UseRecruitmentOrder"):
         return
+    if not _check(state.sect.disciple_recruitment_tokens == token_before,
+        "A single click must only arm the order, without spending a token."):
+        return
+    if not await _press("UseRecruitmentOrder"):
+        return
     if not _check(state.sect.disciple_recruitment_tokens == token_before - 1,
         "Dẫn Tiên did not consume one real recruitment order."):
         return
@@ -77,6 +82,11 @@ func _run() -> void:
     if not _check(actor.work_group_id == &"mining_crew",
         "New V2 recruit did not join the real mining crew."):
         return
+    # Group assignment saves asynchronously before rebuilding the worksite controls.
+    await (ui.get("runtime_session") as LiveGameRuntimeV2).wait_for_pending_save(self)
+    await process_frame
+    ui.call("_open_building", SectMapPresentation.DEST_MINE)
+    await process_frame
     if not await _press("MineWorksite_%s" % str(recruit_id)):
         return
     if not _check(actor.worksite_building_id == mine.id,
@@ -192,13 +202,16 @@ func _run() -> void:
     if not _check(needed > 0, "No paid Mine deposit occurred after the pending timer."):
         return
 
+    # The explicit save above is the offline boundary. Avoid a second save
+    # with the host wall clock when disposing this controlled test scene.
+    ui.set("runtime_ready",false)
     _dispose_scene()
     await process_frame
     var resumed := LiveGameRuntimeV2.new()
     var opened := resumed.start(SAVE_PATH, wall + needed * 60, 31012026)
     if not _check(bool(opened.get("ok", false))
         and int(opened.get("catch_up_steps", -1)) == needed,
-        "Offline runtime did not replay the exact pending minutes."):
+        "Offline replay expected %d minutes, got %d (%s)." % [needed, opened.get("catch_up_steps",-1), opened.get("reason","")]):
         return
     var final_state := resumed.state()
     var final_actor: DiscipleState = final_state.disciples[recruit_id]
