@@ -5,10 +5,12 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import sys
 
 from restore_pinned_artifact import ROOT, REPO, check, extract, sha
 
 PINS = {
+    17818700996: '0daab67d508ec030ddde73866f7b494253d328ab6fdae6b4600ca2289cb63928',
     17688393038: '343d8db439691dccc92567ef0595d44255cd18c7a54f0652aab84712cf7c22fc',
     17902106818: '70331cfa264a1685e6d3315355424eb44b3772fee6cfd3af3bd74ae1daaab60b',
     17901183523: 'f4fa906c156d345026bfe56197a1d8fbba74e4cdc3b1085640fe05812717c8c9',
@@ -71,6 +73,14 @@ def restore(dest, cache, offline=False, editable=False):
         native = unpack(artifact(cache, 17902106818, offline), g1)
         check(sha(g1/'manifest.json') == '5e1c77cf4c47c639c4d4c0c6930532acccb1a9a8aa243a77067115515997e83e',
               'G1 manifest mismatch')
+        unpack(artifact(cache, 17818700996, offline), work/'spatial')
+        geometry = work/'spatial/spatial_binding_source.json'
+        check(sha(geometry) == 'd43d757419e2f701f276467493243dcd72a301743ef5a4248acc457c10bb268a',
+              'G1 geometry mismatch')
+        subprocess.run([sys.executable, '-I', ROOT/'tools/art/original_world_factory/stage_tsm05_measured_bindings.py',
+                        '--native', g1, '--geometry', geometry], check=True)
+        check(sha(g1/"measured_fixture_index.json") == "bb9eac37f10a7cf91ddd8f12121f34241c0740f6de9adb034d5f004294323612",
+              "G1 fixture mismatch")
         if editable:
             combined = work/'source.zip'
             with combined.open('xb') as out:
