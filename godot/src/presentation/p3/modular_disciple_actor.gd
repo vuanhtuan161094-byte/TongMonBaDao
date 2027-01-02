@@ -189,18 +189,47 @@ func _process(delta: float) -> void:
 
 # Owner-approved R2 native skeletal pilot. One exact existing disciple only.
 # No gameplay item mapping or state writes; unsupported actions retain existing art.
+const AT13_VISUAL = preload("res://src/presentation/p3/at13_worker_visual.gd")
 const JX2_REALTIME = preload("res://src/presentation/p3/jx2_realtime_native_binding.gd")
 var jx2_rt: Node2D
 var jx2_rt_actor: DiscipleState
 var jx2_rt_action: StringName = &""
 var jx2_rt_job: Dictionary = {}
 
+var jx2_source_attempted := false
+var jx2_route_delta := Vector2.ZERO
+
+static func matches_jx2_outfit(disciple: DiscipleState) -> bool:
+    return disciple != null and disciple.id == &"candidate_0016" and str(disciple.equipped_items.get("weapon","")) == JX2_PILOT_ITEM
+
+# Equipment can change without rematerializing the actor. Never allocate a
+# viewport for a far marker or retry corrupt source every animation frame.
+func sync_jx2_outfit(disciple: DiscipleState) -> void:
+    if jx2_rt_actor != null and disciple != jx2_rt_actor:
+        clear_jx2_realtime()
+        jx2_source_attempted = false
+    if jx2_pilot_actor != null and disciple != jx2_pilot_actor:
+        clear_jx2_pilot()
+        jx2_source_attempted = false
+    if not matches_jx2_outfit(disciple) or disciple_id != disciple.id:
+        if jx2_rt != null:
+            clear_jx2_realtime()
+        if jx2_pilot_binding != null:
+            clear_jx2_pilot()
+        jx2_source_attempted = false
+        return
+    if native_far_lod or production_body_active() or jx2_source_attempted or jx2_rt != null or jx2_pilot_binding != null:
+        return
+    jx2_source_attempted = true
+    if not install_jx2_realtime(disciple,JX2_REALTIME.palette_path()):
+        install_jx2_pilot(disciple,OS.get_environment("TMB_JX2_DISCIPLE_CATALOG"))
+
 func install_jx2_realtime(disciple: DiscipleState, path: String) -> bool:
     if not is_inside_tree() or is_instance_valid(jx2_pilot_binding) or is_instance_valid(jx2_rt):
         return false
-    if path.is_empty() or disciple == null or disciple_id != disciple.id or disciple.id != &"candidate_0016":
+    if path.is_empty() or not matches_jx2_outfit(disciple) or disciple_id != disciple.id:
         return false
-    if str(disciple.equipped_items.get("weapon","")) != JX2_PILOT_ITEM or production_body_active():
+    if production_body_active():
         return false
     jx2_rt_actor=disciple
     jx2_rt_action=disciple.current_action
@@ -234,7 +263,13 @@ func jx2_realtime_receipt() -> Dictionary:
 func set_jx2_realtime_job(row: Dictionary) -> void:
     if is_instance_valid(jx2_rt):
         jx2_rt_job=row.duplicate(true)
-        _play_shared_animation()
+        # Use the unarmed walk only for uncovered travel. Work contacts,
+        # hauling and any existing authored AT13 locomotion keep precedence.
+        if row.get("mode","") == "move" and row.get("moving",false) and not row.get("cargo",false) and not row.get("cargo_only",false) and AT13_VISUAL.locomotion_row(row).is_empty():
+            jx2_rt_job.clear()
+            play_map_walk()
+        else:
+            _play_shared_animation()
 
 func _suspend_jx2_realtime() -> void:
     if not is_instance_valid(jx2_rt):
@@ -264,7 +299,7 @@ func _play_jx2_realtime() -> bool:
     if source_action.is_empty():
         _suspend_jx2_realtime()
         return false
-    if not jx2_rt.play_source(source_action,str(facing)):
+    if not jx2_rt.play_source(source_action,str(facing),jx2_route_delta):
         _suspend_jx2_realtime()
         return false
     visual_root.hide()
@@ -300,6 +335,8 @@ func configure(disciple: DiscipleState) -> void:
     _refresh_placeholder_mode()
 
 func reset_for_reuse() -> void:
+    jx2_source_attempted = false
+    jx2_route_delta = Vector2.ZERO
     _ensure_built()
     if native_far_lod:
         set_native_map_lod(false,1.0,Color.WHITE,false)
@@ -393,9 +430,9 @@ func _draw() -> void:
         if native_contact_shadow:
             # Soft contact only; the unchanged ground root stays authoritative.
             draw_set_transform(DiscipleActorVisualCatalog.ACTOR_FOOT_POINT+Vector2(0,1.0),0.0,Vector2(1.0,0.30))
-            draw_circle(Vector2.ZERO,13.0,Color(0.10,0.15,0.11,0.10),true,true)
-            draw_circle(Vector2.ZERO,9.0,Color(0.10,0.15,0.11,0.15),true,true)
-            draw_circle(Vector2.ZERO,5.0,Color(0.08,0.12,0.09,0.14),true,true)
+            draw_circle(Vector2.ZERO,13.0,Color(0.10,0.15,0.11,0.10),true,-1.0,true)
+            draw_circle(Vector2.ZERO,9.0,Color(0.10,0.15,0.11,0.15),true,-1.0,true)
+            draw_circle(Vector2.ZERO,5.0,Color(0.08,0.12,0.09,0.14),true,-1.0,true)
             draw_set_transform(Vector2.ZERO)
         return
     var root:=DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
@@ -424,8 +461,17 @@ func sync_action(action: StringName) -> void:
         click_button.tooltip_text = "%s · %s" % [display_name, status_label.text] if display_name != "" else status_label.text
     _play_shared_animation()
 
+func sync_native_route_direction(delta: Vector2) -> void:
+    if jx2_rt == null or not jx2_rt.visible or jx2_rt.action != "walk":
+        return
+    # Ignore sub-degree sample noise on straight paths.
+    if absf(angle_difference(jx2_rt.yaw,JX2_REALTIME.route_yaw(delta))) > 0.025:
+        jx2_route_delta = delta
+        jx2_rt.play_source("walk",str(facing),delta)
+
 func play_walk_for_delta(delta: Vector2) -> void:
     _ensure_built()
+    jx2_route_delta = delta
     facing = DiscipleActorVisualCatalog.direction_for_delta(delta, facing)
     current_clip = DiscipleActorVisualCatalog.CLIP_WALK
     _play_shared_animation()
@@ -444,6 +490,7 @@ func play_map_idle() -> void:
 
 func set_facing_from_delta(delta: Vector2) -> void:
     _ensure_built()
+    jx2_route_delta = delta
     facing = DiscipleActorVisualCatalog.direction_for_delta(delta, facing)
     _play_shared_animation()
 

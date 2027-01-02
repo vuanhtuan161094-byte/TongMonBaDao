@@ -4050,6 +4050,8 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
             return
         actor.set_native_map_lod(false,scale_now,Color.WHITE,false)
         actor.set_native_display_scale(_native_actor_display_factor(key,scale_now))
+        if key == "candidate_0016":
+            actor.sync_jx2_outfit(state.disciples.get(StringName(key)))
     else:
         actor.set_native_contact_shadow(false)
         if actor.native_far_lod:
@@ -4540,6 +4542,8 @@ func _animate_actor_position(actor: Control, target: Vector2) -> void:
                 if facing!=modular.facing:
                     modular.play_walk_for_delta(delta)
                     _at13_sync_visual(key,modular)
+                else:
+                    modular.sync_native_route_direction(delta)
             actor.position=next_position
             trace["samples"]=int(trace["samples"])+1
             imperial_actor_cursor[key]={"route_id":route_id,"distance":distance,"point":point,"phase":phase,"from_distance":route_from,"target_distance":route_to,"samples":trace["samples"]},
@@ -4671,9 +4675,6 @@ func _materialize_modular_actor(key: String) -> void:
             - DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
     actor.position = spawn_position
     map_layer.add_child(actor)
-    if key=="candidate_0016" and _native_map_active():
-        if not actor.install_jx2_realtime(disciple,ModularDiscipleActor.JX2_REALTIME.palette_path()):
-            actor.install_jx2_pilot(disciple,OS.get_environment("TMB_JX2_DISCIPLE_CATALOG"))
     actor_nodes[key] = actor
     actor_status_labels[key] = actor.status_label
     modular_live_actor_ids[key] = true
@@ -14232,6 +14233,7 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
         # Equipment renders its own controls; do not allocate an orphan Label.
         # The former unparented DiscipleTabContentText leaked its font/TextLine RIDs.
         _build_disciple_equipment_manager(details_scroll,disciple)
+        _add_jx2_outfit_view(content_panel,showcase,disciple)
     else:
         content = Label.new()
         content.name = "DiscipleTabContentText"
@@ -15969,6 +15971,79 @@ func _living_sect_r1_sword_forge_hint(template_id: String, template: Dictionary)
         return "Kho khả dụng chưa đủ nguyên liệu rèn cơ bản; xem công thức và nguồn cung tại Luyện Khí."
     return "Có bản vẽ, thợ và nguyên liệu theo kiểm tra hiện tại; mở Luyện Khí → Rèn cơ bản để lệnh thật kiểm tra điều kiện còn lại."
 
+
+# A garment study is deliberately separate from the selected disciple.
+# The map and the live portrait still require the exact earned identity.
+func _add_jx2_outfit_view(content: Panel, showcase: Panel, disciple: DiscipleState) -> void:
+    var path := ModularDiscipleActor.JX2_REALTIME.palette_path()
+    if path.is_empty() or not FileAccess.file_exists(path):
+        return
+    var toggle := Button.new()
+    toggle.name = "JX2OutfitToggle"
+    toggle.position = Vector2(content.size.x-184,10)
+    toggle.size = Vector2(168,32)
+    toggle.text = "Xem y phục 3D"
+    toggle.toggle_mode = true
+    _ir01_button_skin(toggle,false,14)
+    content.add_child(toggle)
+    toggle.toggled.connect(func(active: bool) -> void:
+        if not active:
+            var prior := showcase.get_node_or_null("JX2Outfit")
+            if prior != null:
+                showcase.remove_child(prior)
+                prior.queue_free()
+            toggle.text = "Xem y phục 3D"
+            return
+        var panel := Panel.new()
+        panel.name = "JX2Outfit"
+        panel.z_index = 20
+        panel.size = showcase.size
+        panel.clip_contents = true
+        panel.add_theme_stylebox_override("panel",_style(Color("152f2b"),GOLD,2,18))
+        showcase.add_child(panel)
+        var model := ModularDiscipleActor.JX2_REALTIME.new()
+        model.name = "Silk"
+        model.position = Vector2(150,291)
+        model.display_height = 226
+        panel.add_child(model)
+        if not model.open_private(path):
+            toggle.button_pressed = false
+            toggle.disabled = true
+            toggle.text = "Thiếu mẫu 3D"
+            return
+        toggle.text = "Trở về hồ sơ"
+        var title := _label(panel,"THẤT TỊCH",Vector2(10,12),Vector2(280,24),18)
+        title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        title.add_theme_color_override("font_color",GOLD)
+        var caption := _label(panel,"Mẫu y phục  ·  Chỉ xem",Vector2(10,36),Vector2(280,20),12)
+        caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        caption.add_theme_color_override("font_color",PAPER_LIGHT)
+        var actions := OptionButton.new()
+        actions.name = "Pose"
+        actions.position = Vector2(68,337)
+        actions.size = Vector2(164,36)
+        var clips := ["idle","walk","run","meditation"]
+        for label_text in ["Đứng","Đi bộ","Chạy","Thiền"]:
+            actions.add_item(label_text)
+        panel.add_child(actions)
+        var directions := ["down","right","up","left"]
+        var turn := func(step: int) -> void:
+            var index := posmod(int(actions.get_meta("direction",0))+step,4)
+            actions.set_meta("direction",index)
+            model.play_source(clips[actions.selected],directions[index])
+        actions.item_selected.connect(func(_idx: int) -> void: turn.call(0))
+        for step: int in [-1,1]:
+            var rotate := Button.new()
+            rotate.name = "Left" if step < 0 else "Right"
+            rotate.text = "‹" if step < 0 else "›"
+            rotate.tooltip_text = "Xoay trái" if step < 0 else "Xoay phải"
+            rotate.position = Vector2(18 if step < 0 else 242,337)
+            rotate.size = Vector2(40,36)
+            _ir01_button_skin(rotate,false,22)
+            rotate.pressed.connect(turn.bind(step))
+            panel.add_child(rotate))
+    if ModularDiscipleActor.matches_jx2_outfit(disciple):
+        toggle.button_pressed = true
 
 func _build_disciple_equipment_manager(parent: ScrollContainer, disciple: DiscipleState) -> void:
     var manager := VBoxContainer.new()

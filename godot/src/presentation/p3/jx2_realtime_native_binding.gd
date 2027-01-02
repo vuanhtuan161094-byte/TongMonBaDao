@@ -12,9 +12,13 @@ const PACKED_PALETTE := "res://private_jx2/native_palette_candidate.json.bin"
 const PALETTE_SHA := "52bb9004ca8dbce6d16ada5b1a2158aaac77b4fb2fb37ec7216181845e97de17"
 
 static func palette_path() -> String:
-    if OS.has_feature("web"):
-        return PACKED_PALETTE if OS.has_feature("tmb_private_jx2") and FileAccess.file_exists(PACKED_PALETTE) else ""
-    return OS.get_environment("TMB_JX2_REALTIME_PALETTE")
+    if not OS.has_feature("web"):
+        var path := OS.get_environment("TMB_JX2_REALTIME_PALETTE")
+        if not path.is_empty():
+            return path
+    if OS.has_feature("tmb_private_jx2"):
+        return PACKED_PALETTE if FileAccess.file_exists(PACKED_PALETTE) else ""
+    return ""
 
 var viewport: SubViewport
 var camera: Camera3D
@@ -65,7 +69,7 @@ func open_private(path: String) -> bool:
             return false
     data = parsed
     viewport = SubViewport.new()
-    viewport.size = Vector2i(512,512)
+    viewport.size = Vector2i(224,224) if display_height <= 55.0 else Vector2i(512,512)
     viewport.own_world_3d = true
     viewport.transparent_bg = true
     viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -176,14 +180,22 @@ func _camera() -> void:
     camera.position = target + Vector3(sin(yaw)*cos(angle),sin(angle),cos(yaw)*cos(angle))*600.0
     camera.look_at(target)
     # Calibrated at the exact source idle frame, fixed across other frames.
-    var factor := display_height / (166.00809684807908 * 512.0 / 260.0)
+    var factor := display_height / (166.00809684807908 * float(viewport.size.y) / 260.0)
     sprite.scale = Vector2.ONE*factor
     sprite.position = -camera.unproject_position(Vector3.ZERO)*factor
 
-func play_source(key: String,facing: String) -> bool:
+# Imperial is an orthographic view at 30 degrees. Undo the foreshortening
+# before taking the azimuth, leaving the feet and simulation path alone.
+static func route_yaw(delta: Vector2) -> float:
+    return PI - atan2(delta.x,delta.y / sin(deg_to_rad(30.0)))
+
+func play_source(key: String,facing: String,route_delta := Vector2.ZERO) -> bool:
     if not ready_ok or not data["clips"].has(key):
         return false
     var next_yaw: float = 3.5 + float({"down":0,"left":1,"up":2,"right":3}.get(facing,0))*PI/2.0
+    if not route_delta.is_zero_approx():
+        next_yaw = route_yaw(route_delta)
+    var redraw := not visible or not is_equal_approx(next_yaw,yaw)
     if not is_equal_approx(next_yaw,yaw):
         yaw = next_yaw
         _camera()
@@ -192,7 +204,8 @@ func play_source(key: String,facing: String) -> bool:
         elapsed = 0
         _pose(0)
     show()
-    _request_render()
+    if redraw:
+        _request_render()
     set_process(is_visible_in_tree())
     return true
 
