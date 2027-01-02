@@ -1,4 +1,4 @@
-# Chú Tu · CHU01 B3
+# Chú Tu · CHU01 B4
 
 [**Mở 29 thẻ và mô phỏng**](../../Chu_Tu_Total_Creative_Design_CHU01.html) · [Quy trình và form](../../../README.md#master-skill-production-handbook--owner-lock-2026-12-25)
 
@@ -6,9 +6,24 @@
 
 Mỗi lời chú ràng buộc người niệm và đích nhận. F03 cần đường trống tới điểm cách người neo 0,65 ô. P26 học giọng đối phương sau F05, một lời cùng loại từ nguồn khác vẫn qua. P30 chuyển phần dư sau cứu mạng, khi đòn 150 chạm người còn 100 HP ở Thần L75, quỹ 320 chi 51 và chỉ chuyển 269, giữ hạn gốc. P22 cần đồng đội khiêu khích thành công. Kịch bản tự chiến cùng phái thiếu nguồn này. Kiểm riêng bằng sự kiện được nhận và bị từ chối.
 
+### Rà soát sau Q9 · CHU01 B4
+
+Thần L75 · Sinh Tử Lưỡng Diện. Thiên thư mở trên đầu địch, đánh 60% tại chỗ. Sau 0,75 giây, trang sau đòi 40% nếu còn trong vòng hoặc có tên trong lời chứng. Kẻ gây hại ngoài vòng chỉ chịu một lần đủ lực khi khép sách. Chọn đồng đội có tỷ lệ máu thấp nhất lúc mở. Chỉ nhận kẻ đã làm họ mất máu trong 8 giây. Chạy khỏi bán kính 3 và cắt đường nhìn hoặc vượt 10 ô để thoát truy hồn. Người làm chứng ngã thì liên hệ mất. Một thân trong cả hai tập vẫn chỉ nhận tối đa một suất.
+
+Đối chiếu Vạn Kiếm Phản Thiên của Kiếm Tu, Vạn Độc Quy Nhất của Độc Tu và ba trang Vạn Phù Phần Thiên của Phù Tu. Giữ yêu cầu có căn cứ thật, kiểm lại người nhận và tách thời điểm. Chú Tu dùng lời chứng của người mất HP để truy người đã bỏ vùng. Không vay quỹ kiếm, dồn độc hoặc đặt vật mang. Thử rời vòng trong tầm rồi chạy quá 10 ô.
+
+**Đối chứng riêng F10** · Thần 100, hạt giống 17, tối đa 60 giây, sáu người dùng cùng bộ thử riêng, giữ E và các chiêu tạo điều kiện. Cộng HP sau khi làm tròn từng thân. Nút xem và né là cảnh dựng độc lập. Chưa suy ra cân bằng từ một hạt giống.
+
+|Cảnh|Có F10 · giây · HP ta / địch|Bỏ F10 · giây · HP ta / địch|
+|---|---|---|
+|Boss|59.8 · 3188 / 0|60 · 3039 / 4714|
+|Ba đợt|35.6 · 3062 / 0|58.65 · 1537 / 0|
+
+Trong 27 trận đội hình, nếu loại bước niệm và nhả, nhật ký chưa tách được sự kiện riêng của **P22**. Một số lệnh đổi trạng thái trực tiếp. Không thể suy từ việc nhả thành công rằng hiệu quả đã xảy ra. 18 câu duyệt trên từng thẻ dẫn tới cơ chế, đánh đổi, nhật ký và phần còn thiếu. Quyết định ở mục 12 của HTML thay nhận xét cũ.
+
 ### Đọc kết quả
 
-Mỗi thẻ có 12 mục và chỉ dẫn tra 18 câu duyệt. Trình duyệt Chromium đã mở từng thẻ ở ba cảnh giới, đổi đối chứng, chạy đội hình, thử tường và tìm kiếm ở chiều rộng 390 px. Trong HTML, chọn **Kiểm tra** để xem 16 kiểm tra cơ chế và 29 kiểm tra cấu trúc. Có thể chạy lại bằng `rerunChecks()` trong bảng điều khiển trình duyệt. Kết quả lưu trong `CHU01_RECEIPT`.
+Mỗi thẻ có 12 mục và chỉ dẫn tra 18 câu duyệt. Trình duyệt Chromium đã mở từng thẻ ở ba cảnh giới, đổi đối chứng, chạy đội hình, thử tường và tìm kiếm ở chiều rộng 390 px. Trong HTML, chọn **Kiểm tra** để xem 18 kiểm tra cơ chế và 29 kiểm tra cấu trúc. Có thể chạy lại bằng `rerunChecks()` trong bảng điều khiển trình duyệt. Kết quả lưu trong `CHU01_RECEIPT`.
 
 - 27 trận với sáu đệ tử, Boss đứng yên, bầy và nhiều đợt, ba cảnh giới, hạt giống 17, 73, 119. Hạt 119 tăng áp lực lên 2,1 lần. Chưa thấy sự kiện trong loạt này đối với **P22**. Đã thử riêng có và thiếu điều kiện. Tần suất thực còn mở.
 - 29 × 3 × 5 lượt thử ở L1/25/50/75/100, kể cả bậc chưa mở. Thần 100 có 29 lượt so sánh giữ nguyên E. Một mã xuất hiện trong nhật ký chưa chứng minh mọi quyền và biến thể đều hoạt động. Các thử nghiệm kiểm mô hình thiết kế, chưa đo DPS chuẩn hay chạy trên Godot.
@@ -37,7 +52,7 @@ S5 Đấu Phá: hồn kỹ là quyền năng công kích riêng, https://novelfu
 |F06|Hoán Vị · Hoán Danh Đổi Mệnh|REBUILD|Retarget trước mitigation|Tự nhận thay một warning đơn đích retargetable nếu an toàn, không đổi vị trí.|Chọn ally tình nguyện đủ quyền và an toàn hơn.|Đổi tên người nhận của phase chưa launch cùng root, phase đã commit bất biến.|
 |F07|Tổn Chú · Đoạn Hộ Linh|REBUILD|Chặn grant khiên mới|Đòn mở, cấm lần cấp khiên kế tiếp thuộc whitelist; không xóa khiên cũ.|Chọn exact source chuẩn bị tái lập hộ thể.|Cấm phần grant khiên chưa cấp của cùng multi-phase root trong cửa sổ.|
 |F08|Thính Chú · Thính Thiên Mệnh|REBUILD|Cancel exact pending phase|Nghe warning, ngắt phần chưa release nếu có thể; nếu không có warning hoặc immune dùng linh âm fallback.|Chọn phase nguy hiểm chưa release; không xóa phase đã settle.|Nhận diện actual delegated producer của phase phụ, ngắt đúng nguồn/phase được phép.|
-|F10|Vạn Hồn Phệ Linh|REFINE|Phán hồn theo quan hệ|Mỗi địch sống trong vùng nhận linh kích mới, không hút HP đồng đội.|Xét cả địch đã thật sự làm hại ally được gọi tên trong cửa sổ ngắn.|Hồn Thiên Thư phán thêm nguồn liên hệ ngoài vùng nếu chân danh/encounter/LOS hợp lệ; không summon.|
+|F10|Vạn Hồn Phệ Linh|REBUILD|Thiên thư hai mặt|Mỗi địch sống trong vùng nhận linh kích mới, không hút HP đồng đội.|Xét cả địch đã thật sự làm hại ally được gọi tên trong cửa sổ ngắn.|Thần L75 · Sinh Tử Lưỡng Diện. Thiên thư mở trên đầu địch, đánh 60% tại chỗ. Sau 0,75 giây, trang sau đòi 40% nếu còn trong vòng hoặc có tên trong lời chứng. Kẻ gây hại ngoài vòng chỉ chịu một lần đủ lực khi khép sách.|
 |F11|Trầm Ngôn · Nhất Tự Định Pháp|REBUILD|Suspend rồi resume exact action|Đình chỉ phase pending một thời hạn, không hủy hoặc hoàn CD.|Cho một action ally hợp lệ diễn ra trước khi tiếp tục phase địch.|Treo cả chuỗi phase chưa release giữ nguyên thứ tự; hết hạn revalidate, không phát lại phần đã trả.|
 |F13|Đồng Mệnh · Đồng Tâm Thệ|REBUILD|Giữ cam kết niệm của ally|Lời thệ bảo toàn lần niệm kế trước một interrupt có thể chống.|Nếu hard interruption vẫn xảy ra, resume phần chưa release sau hết CC nếu ticket còn quyền.|Chuyển lời thệ cho ally khác trước commit nếu holder tự bỏ, ally dùng skill đã học của họ.|
 |F15|Hoãn Kiếp (thay Phân Thương)|REBUILD|Trì hoãn post-mitigation packet|Hẹn lại một phần hữu hạn của HP packet đã giảm trừ, trả phần còn lại ngay, same victim.|Có heal thật giữa hai lần trả thì dùng HP đã hồi để chịu khoản đến hạn, không xóa khoản.|Chọn due sau action ally đã commit hoặc hạn cứng đến trước, không hoãn vô hạn.|
@@ -202,17 +217,16 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |01 Nhận diện|Phán hồn theo quan hệ; REFINE; S2/S4/S5.|
 |02 Học|Age/source/mastery prerequisite chung; learned và trang bị trong tối đa 4 F. Exact fee/XP/source OPEN.|
 |03 Thông số|Cast 7 ô, radius 3; relation reach 8/10 ô; .8s niệm, .7s hồi, CD 16s. Hệ số/cap cuối OPEN.|
-|04 Kích hoạt/vòng đời|Nhân: Mỗi địch sống trong vùng nhận linh kích mới, không hút HP đồng đội. Tiên: Xét cả địch đã thật sự làm hại ally được gọi tên trong cửa sổ ngắn. Thần: Hồn Thiên Thư phán thêm nguồn liên hệ ngoài vùng nếu chân danh/encounter/LOS hợp lệ; không summon.|
+|04 Kích hoạt/vòng đời|Nhân · Mỗi địch sống trong vùng nhận linh kích mới, không hút HP đồng đội.<br>Tiên · Xét cả địch đã thật sự làm hại ally được gọi tên trong cửa sổ ngắn.<br>Thần · Thần L75 · Sinh Tử Lưỡng Diện. Thiên thư mở trên đầu địch, đánh 60% tại chỗ. Sau 0,75 giây, trang sau đòi 40% nếu còn trong vòng hoặc có tên trong lời chứng. Kẻ gây hại ngoài vòng chỉ chịu một lần đủ lực khi khép sách.<br>Chọn đồng đội có tỷ lệ máu thấp nhất lúc mở. Chỉ nhận kẻ đã làm họ mất máu trong 8 giây. Chạy khỏi bán kính 3 và cắt đường nhìn hoặc vượt 10 ô để thoát truy hồn. Người làm chứng ngã thì liên hệ mất. Một thân trong cả hai tập vẫn chỉ nhận tối đa một suất.|
 |05 Ngẫu nhiên|Main deterministic; rare N/A, không bắt buộc.|
-|06 Mastery|L1 age base. L25 từng hồn, L50 nguồn gây hại, L75 relation provenance, L100 chọn ally bị hại. Age-qualified.|
+|06 Mastery|L1 age base. L25 từng hồn, L50 nguồn gây hại, L75 relation provenance, L100 chọn ally bị hại. Age-qualified. Thần L75 mở Sinh Tử Lưỡng Diện.|
 |07 Chuyên tinh|Không thêm nhánh độc quyền; vai trò qua kit. N/A specialization riêng chưa chứng minh giá trị.|
 |08 Tương tác/quyền|Grant mới per recipient, de-dup generation, owner/target live, không chia ngân sách.|
 |09 AI/counter|Boss một đích vẫn nhận phán. Pack có quan hệ mở rộng admission, không fake soul.|
-|10 Visual script|Hồn ảnh từng địch hiển lộ trước thiên thư vô tự. Skill First, no art production.|
-|11 Thử riêng|Boss, pack, relation outside AoE, duplicate path, dead/immune. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
-|12 Quyết định|REFINE candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
+|10 Visual script|Thần L75 · Sinh Tử Lưỡng Diện. Thiên thư mở trên đầu địch, đánh 60% tại chỗ. Sau 0,75 giây, trang sau đòi 40% nếu còn trong vòng hoặc có tên trong lời chứng. Kẻ gây hại ngoài vòng chỉ chịu một lần đủ lực khi khép sách.|
+|11 Thử riêng|Chọn đồng đội có tỷ lệ máu thấp nhất lúc mở. Chỉ nhận kẻ đã làm họ mất máu trong 8 giây. Chạy khỏi bán kính 3 và cắt đường nhìn hoặc vượt 10 ô để thoát truy hồn. Người làm chứng ngã thì liên hệ mất. Một thân trong cả hai tập vẫn chỉ nhận tối đa một suất.|
+|12 Quyết định|Tách tên khỏi thân để kẻ gây hại phải chọn giữa truy sát nhân chứng và bỏ chạy. Thử một địch vừa trong vòng vừa có tên để bắt lỗi nhận hai suất. Đã đổi cơ chế. Chờ duyệt sáng tạo.|
 
-<a id="f11"></a>
 ### F11 — Trầm Ngôn · Nhất Tự Định Pháp
 |Mục|Ứng viên|
 |---|---|

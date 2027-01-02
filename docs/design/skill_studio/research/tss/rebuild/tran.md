@@ -1,4 +1,4 @@
-# Trận Tu · TR01
+# Trận Tu · TR02
 
 [**Mở 29 thẻ và mô phỏng**](../../Tran_Tu_Total_Creative_Design_TR01.html) · [Quy trình và form](../../../README.md#master-skill-production-handbook--owner-lock-2026-12-25)
 
@@ -8,11 +8,26 @@
 
 F20 dựng bốn trụ riêng. Đập một trụ trước lúc đóng nắp chỉ còn nửa lực trong tam giác và không phong. Mất hai trụ thì tan. Ca phá mắt giữa quá trình thu kiểm P24 và P30. Tách phần giảm lực P22 khỏi chuyển quỹ P18. Cần tiếp tục đánh giá vị trí đứng của sáu người, chọn cạnh khi địch đổi hướng và mức đáng dùng của từng biến thể hiếm.
 
+### Rà soát sau Q9 · TR02
+
+Thần L75 · Tam Thiên Chiết Ảnh. Lúc chuông ngân, trận in bóng người trong miền lên đất. Né được một mặt trời đang gập vẫn có thể bị nó nghiền trúng bóng, chịu nửa lực. Mỗi bóng vỡ đúng một lần. Ba cạnh quét về tâm cách nhau 0,4 giây. Ưu tiên thân thật trên từng mặt. Bước xa dấu hơn 2 ô hoặc đánh vỡ một mắt để xóa quyền đánh bóng. Cạnh có hai đầu sống vẫn quét được thân. Bóng không hưởng lực Bế Trận.
+
+Đối chiếu các kỳ Cửu Trùng Cuồng Đao của Đao Tu, trục Nhất Thương Phá Vạn Quân của Thương Tu và hai mặt Thái Thanh Hồi Thiên Chưởng của Chưởng Tu. Mỗi cạnh có hai đầu có thể phá, một vùng quét và một lần xét cho từng người. Đòn đến từ thế đất. Cắt dấu bằng cách bỏ xa nơi đứng cũ hoặc phá miền. Khi sắp đặt được mắt trong 0,30 giây, có thể chờ thay vì mở E mới. Trong ca Boss, trước sửa chỉ nhả 4 trong 17 lần niệm, sau sửa nhả 10 trong 10 lần.
+
+**Đối chứng riêng F10** · Thần 100, hạt giống 17, tối đa 60 giây, sáu người dùng cùng bộ thử riêng, giữ E và các chiêu tạo điều kiện. Cộng HP sau khi làm tròn từng thân. Nút xem và né là cảnh dựng độc lập. Chưa suy ra cân bằng từ một hạt giống.
+
+|Cảnh|Có F10 · giây · HP ta / địch|Bỏ F10 · giây · HP ta / địch|
+|---|---|---|
+|Boss|36.6 · 2270 / 0|39.65 · 2060 / 0|
+|Ba đợt|25.7 · 3824 / 0|29.1 · 3552 / 0|
+
+Trong 27 trận đội hình, nếu loại bước niệm và nhả, nhật ký chưa tách được sự kiện riêng của **F06, F13, P24, P28**. Một số lệnh đổi trạng thái trực tiếp. Không thể suy từ việc nhả thành công rằng hiệu quả đã xảy ra. 18 câu duyệt trên từng thẻ dẫn tới cơ chế, đánh đổi, nhật ký và phần còn thiếu. Quyết định ở mục 12 của HTML thay nhận xét cũ.
+
 ### Đọc kết quả
 
-Mỗi thẻ có 12 mục và chỉ dẫn tra 18 câu duyệt. Trình duyệt Chromium đã mở từng thẻ ở ba cảnh giới, đổi đối chứng, chạy đội hình, thử tường và tìm kiếm ở chiều rộng 390 px. Trong HTML, chọn **Kiểm tra** để xem 17 kiểm tra cơ chế và 29 kiểm tra cấu trúc. Có thể chạy lại bằng `rerunChecks()` trong bảng điều khiển trình duyệt. Kết quả lưu trong `TR01_RECEIPT`.
+Mỗi thẻ có 12 mục và chỉ dẫn tra 18 câu duyệt. Trình duyệt Chromium đã mở từng thẻ ở ba cảnh giới, đổi đối chứng, chạy đội hình, thử tường và tìm kiếm ở chiều rộng 390 px. Trong HTML, chọn **Kiểm tra** để xem 19 kiểm tra cơ chế và 29 kiểm tra cấu trúc. Có thể chạy lại bằng `rerunChecks()` trong bảng điều khiển trình duyệt. Kết quả lưu trong `TR01_RECEIPT`.
 
-- 27 trận với sáu đệ tử, Boss đứng yên, bầy và nhiều đợt, ba cảnh giới, hạt giống 17, 73, 119. Hạt 119 tăng áp lực lên 2,1 lần. Chưa thấy sự kiện trong loạt này đối với **P14, P18, P24, P28**. Đã thử riêng có và thiếu điều kiện. Tần suất thực còn mở.
+- 27 trận với sáu đệ tử, Boss đứng yên, bầy và nhiều đợt, ba cảnh giới, hạt giống 17, 73, 119. Hạt 119 tăng áp lực lên 2,1 lần. Chưa thấy sự kiện trong loạt này đối với **P24, P28**. Đã thử riêng có và thiếu điều kiện. Tần suất thực còn mở.
 - 29 × 3 × 5 lượt thử ở L1/25/50/75/100, kể cả bậc chưa mở. Thần 100 có 29 lượt so sánh giữ nguyên E. Một mã xuất hiện trong nhật ký chưa chứng minh mọi quyền và biến thể đều hoạt động. Các thử nghiệm kiểm mô hình thiết kế, chưa đo DPS chuẩn hay chạy trên Godot.
 
 [Quy ước](README.md) · [Thẻ nền TSS10](../review/tran.md) · [Đối chiếu TSS09](../refine/tran.md) · [Tra K](../../SKILL_KNOWLEDGE_MASTER_INDEX_R19.md)
