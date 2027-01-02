@@ -37,9 +37,9 @@ Mỗi thẻ có 12 mục. 69 chuyên tinh mới thử đánh đổi trước tr�
 |[Chưởng Tu](review/chuong.md)|Gom và truyền lực theo khoảng trống sau đích|Thái Thanh Hồi Thiên Chưởng · Cửu Hàn Phong Nguyệt · Kình Thiên Nhất Chỉ|
 |[Độc Tu](review/doc.md)|Chọn lúc ủ, thu sớm hoặc chuyển độc|Vạn Cổ Phệ Giới · Vạn Độc Xuyên Tâm · Vạn Linh Giải Ách|
 |[Phù Tu](review/phu.md)|Quyết định cách phát bằng thứ tự nét và vật mang|Vạn Phù Phần Thiên · Cửu Thiên Vạn Lôi Phù · Thái Huyền Phong Giới Phù|
-|[Chú Tu](review/chu.md)|Theo dõi lần chi thật và chia thương có giới hạn|Vạn Hồn Phệ Linh · Cửu U Trấn Hồn Đại Chú · Thái Thượng Hộ Mệnh Chú|
-|[Trận Tu](review/tran.md)|Mắt còn sống quyết định đường biên và miền|Vạn Tượng Tru Tiên Trận · Tứ Trụ Táng Thiên Quan · Thái Sơ Vạn Linh Trận|
-|[Triệu Hoán](review/trieu-hoan.md)|Giao nhiệm vụ cho linh thể có lượt đánh riêng|Vạn Thú Linh Khế · Thần Kiếm Linh Hợp Nhất · Cửu Tiêu Thiên Xa|
+|[Chú Tu](rebuild/chu.md)|Lời chú giới hạn theo nguồn, đích và thời điểm thực hiện|Vạn Hồn Phệ Linh · Cửu U Trấn Hồn Đại Chú · Thái Thượng Hộ Mệnh Chú|
+|[Trận Tu](rebuild/tran.md)|Mắt còn sống quyết định đường biên và miền|Vạn Tượng Tru Tiên Trận · Tứ Trụ Táng Thiên Quan · Thái Sơ Vạn Linh Trận|
+|[Triệu Hoán](rebuild/trieu-hoan.md)|Giao nhiệm vụ cho linh thể có lượt đánh riêng|Vạn Thú Linh Khế · Thần Kiếm Linh Hợp Nhất · Cửu Tiêu Thiên Xa|
 
 **Phân biệt trạng thái.** Kiếm Tu có 12 thẻ đã chọn, F11 đang mở, P12 đã chọn hướng và 15 thẻ đề xuất khác. Đọc chênh lệch điều kiện F11 tại [bảng Kiếm](review/kiem.md). Mười một phái còn lại có 319 thẻ đề xuất, gồm 176 ý tưởng đã phát triển thành thẻ và 143 thẻ bổ sung. Không đổi quyết định cũ, nguồn học, gameplay, Save, VFX, CI hay Studio.
 

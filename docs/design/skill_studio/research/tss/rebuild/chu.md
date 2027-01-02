@@ -1,6 +1,19 @@
-# Chú Tu · CHU01 controlled production
+# Chú Tu · CHU01 B3
 
-**SK02–04 DESIGN CANDIDATE; SK05–06 PARTIAL DIRECT MODEL; SK07 OPEN / NOT READY.** Start live HEAD caf55c32335841b65abe08d2fd0c52100eeeaee7. Q9-LOCK checkpoint bf901ce6d86fdb65ec8839592fbfb3f0848b7bd2; Handbook 7e98df78ed5ced3a74653e0661a4c6edae4cbb64; Phù dossier 6498adba1a0896bf5cb081ea080e9d9c37993d65. Owner grants CHU01 creative/model scope only; all 261 existing creative LOCK, Save/CF02/HOLD/native/art/coefficients/main remain protected. TSS10 previous version exact blob d16e250045b7c6eb08190912eed3c0878237aa12 retained in history. No legacy ID mapping.
+[**Mở 29 thẻ và mô phỏng**](../../Chu_Tu_Total_Creative_Design_CHU01.html) · [Quy trình và form](../../../README.md#master-skill-production-handbook--owner-lock-2026-12-25)
+
+**Đề xuất sáng tạo SK02–04, mô hình SK05–06 có giới hạn, chờ duyệt SK07.** Mỗi phái có một kho gồm E, 15 chủ động và 13 nội tại. Chọn tối đa bốn F đã học. Các bộ phối hợp chỉ là ví dụ. Chưa duyệt thông số cuối, mỹ thuật, hợp đồng chiến đấu và Godot SK08–10. Không đổi Save, CF02, HOLD hay chuyển ID.
+
+Mỗi lời chú ràng buộc người niệm và đích nhận. F03 cần đường trống tới điểm cách người neo 0,65 ô. P26 học giọng đối phương sau F05, một lời cùng loại từ nguồn khác vẫn qua. P30 chuyển phần dư sau cứu mạng, khi đòn 150 chạm người còn 100 HP ở Thần L75, quỹ 320 chi 51 và chỉ chuyển 269, giữ hạn gốc. P22 cần đồng đội khiêu khích thành công. Kịch bản tự chiến cùng phái thiếu nguồn này. Kiểm riêng bằng sự kiện được nhận và bị từ chối.
+
+### Đọc kết quả
+
+Mỗi thẻ có 12 mục và chỉ dẫn tra 18 câu duyệt. Trình duyệt Chromium đã mở từng thẻ ở ba cảnh giới, đổi đối chứng, chạy đội hình, thử tường và tìm kiếm ở chiều rộng 390 px. Trong HTML, chọn **Kiểm tra** để xem 16 kiểm tra cơ chế và 29 kiểm tra cấu trúc. Có thể chạy lại bằng `rerunChecks()` trong bảng điều khiển trình duyệt. Kết quả lưu trong `CHU01_RECEIPT`.
+
+- 27 trận với sáu đệ tử, Boss đứng yên, bầy và nhiều đợt, ba cảnh giới, hạt giống 17, 73, 119. Hạt 119 tăng áp lực lên 2,1 lần. Chưa thấy sự kiện trong loạt này đối với **P22**. Đã thử riêng có và thiếu điều kiện. Tần suất thực còn mở.
+- 29 × 3 × 5 lượt thử ở L1/25/50/75/100, kể cả bậc chưa mở. Thần 100 có 29 lượt so sánh giữ nguyên E. Một mã xuất hiện trong nhật ký chưa chứng minh mọi quyền và biến thể đều hoạt động. Các thử nghiệm kiểm mô hình thiết kế, chưa đo DPS chuẩn hay chạy trên Godot.
+
+Mốc lịch sử bắt đầu B2 caf55c32335841b65abe08d2fd0c52100eeeaee7. Q9-LOCK checkpoint bf901ce6d86fdb65ec8839592fbfb3f0848b7bd2; Handbook 7e98df78ed5ced3a74653e0661a4c6edae4cbb64; Phù dossier 6498adba1a0896bf5cb081ea080e9d9c37993d65. Owner grants CHU01 creative/model scope only; all 261 existing creative LOCK, Save/CF02/HOLD/native/art/coefficients/main remain protected. TSS10 previous version exact blob d16e250045b7c6eb08190912eed3c0878237aa12 retained in history. No legacy ID mapping.
 
 ## Source recovery
 11 blobs retrieved: TSS10 d16e250045b7c6eb08190912eed3c0878237aa12, review 623a466881acb5b83c650e3f1e3ff8879dd5b312, refine 4e52091cc745887cb98a39bf46bcc87fe66e8e92, mastery 3d359c3a44d01128e51918d9cd489887162258ee; legacy README f9afbcca9e16af6babd189624d60ab4512649e68; Phệ Linh 957c20373ddc38f822aaaf690cbd28e24b30b13a, Trấn Hồn a5593589fb160f4aba9a5abf37563f6d53470c72, Hộ Mệnh 2d62b11d8a60aa78a1750af601b762681c8446fc, shared ad2199d021ada7f0457b75fd489c71cd71fd5172; C02 6189276eb5236a01e7a5a7cc9e6870773f64301d, C03 ab7c3d36c146ae4823161ab218cde193cac4edf3. TSS and legacy excerpts inspected; inherited 183 IDs/35 families reference-only. C01–03 paper research selected, C04 pending, source OFF/HOLD. Reject forced three branches, common debt gauge, damage share as default, free fatal rescue; preserve exact-source and finite-right insights. Historical review/refine/mastery remain reference not replacement authority.
@@ -43,9 +56,9 @@ S5 Đấu Phá: hồn kỹ là quyền năng công kích riêng, https://novelfu
 |P18|Hồi Đáp · Vấn Tâm Truy Nguyên|REBUILD|Strike actual healer|Sau actual enemy heal từ địch khác, phán nguồn healer sống bằng grant mới.|Cả tự hồi thực, một lần theo root, không đọc overheal 0.|Truy nguồn healer ngoài vùng quanh recipient nhưng trong relation reach/LOS.|
 |P22|Cố Kết · Thủ Ước Chân Danh|REBUILD|Keep accepted target relation|Sau actual accepted taunt của ally, next primary selection của source phải giữ người đó nếu hợp lệ.|Giữ quan hệ qua lần định đổi priority khác, không rewrite packet đã khóa.|Chuyển quan hệ cho volunteer mới trước admission nếu taunt gốc cho phép.|
 |P24|Sám Ngôn · Tự Giới Thanh Tâm|REBUILD|Sacrifice own opportunity to cleanse|Ally sắp mất action do chú whitelist, chủ bỏ một cơ hội E hợp lệ kế để giải chú.|Có thể bỏ một F opportunity để giải chú cao hơn có thể giải.|Giải hai phần cùng root trên hai ally khi chủ cam kết bỏ cả E và F, không tự heal.|
-|P26|Tán Ấn · Tán Ngôn Hoàn Quyền|REBUILD|Close own law to reopen unused right|Tự đóng luật của chủ khi exact pending consumer ally bị ràng buộc gián tiếp, phục hồi quyền chưa chi nếu producer còn hợp lệ.|Đóng luật đã xong mục đích để mở một lựa chọn target của ally liên quan, không tái cấp damage.|Tháo một nút ủy quyền cùng root trên recipient thứ hai, chỉ phần chưa sử dụng.|
+|P26|Tán Ấn · Tán Ngôn Hoàn Quyền|REBUILD|Chặn tái chú sau khi giải · S4. Giữ nguyên lý hóa giải, giới hạn theo người niệm.|Giải đúng lời cấm bằng F05. Một lần trong 4 giây, nếu kẻ đó lặp cùng loại chú lên người vừa được giải, lời chú tắt trước khi bén.|Ghi nhớ giọng niệm 6 giây. Lời khác loại hoặc đổi nguồn vẫn lọt qua.|Lúc giải, nếu cùng kẻ đang niệm lên người thứ hai trong 6 ô, chẻ chữ thành hai nửa. Mỗi người chỉ khước từ một lần, không phản đòn.|
 |P28|Lặng Thinh · Vô Thanh Niệm|REBUILD|Silent lawful action|Bị silence có thể khắc chế nhưng không stun, thực hiện một E hợp lệ bằng ý niệm.|Chọn F đã học/equipped có silent-capable flag thay E.|Silence đến sau commit, phase release silent-capable chưa chi tiếp tục nếu không hard interrupted.|
-|P30|Thế Nguyện · Di Nguyện Bất Diệt|REBUILD|Transfer unused vow entitlement|Ally chết khi còn grant hộ mệnh của chủ có transfer flag, chuyển phần chưa chi một lần sang ally sống hợp lệ.|AI chọn successor theo nguy cơ, không người thì discard.|Tách phần grant còn lại sang hai successor hợp lệ, tổng giữ nguyên, expiry không kéo dài.|
+|P30|Thế Nguyện · Di Nguyện Bất Diệt|REBUILD|Thừa kế phần thệ còn dư sau cứu mạng · S2 và S4.|Khi F29 thực sự cứu một người khỏi đòn chí tử, phần còn lại rời người đó tới một bạn gần nhất trong 6 ô. Không gia hạn, không truyền lần hai.|Tiên L50 · Chọn người còn ít phần trăm máu nhất trong số người nhận hợp lệ. Không còn ai thì không chuyển.|Thần L75 · Sau khi thệ vừa cứu người khỏi đòn chí tử, phần chưa chi hóa hai cánh di nguyện tìm hai bạn yếu trong 6 ô, chia 60/40 hoặc trao hết nếu chỉ còn một. Không chuyển lần nữa, giữ hạn gốc.|
 
 ## Shared rules
 E+up to 4 learned F, 13 P autonomous only if learned and exact producer; no mandatory resource gauge. Nhân–Tiên–Thần local mastery 1–100, L1 age base, L25/50/75/100 age-qualified milestones; prior age100 and lawful source/realm acquisition, no automatic unlock. Candidate timings/caps, no final number. One body action, E fallback while F unavailable, detached effects don't seize body. Five spatial dimensions: reach/aim, footprint, path/LOS, timing and AI band are distinct; no universal target cap. Default E 4–5 ô standoff; F/P role-specific aim; no projectile/geometry bypass, movement only legal path. Owner/source/recipient generation revalidate before admission/payment; P30 holder may die but grant owner must live. Typed resistance, expiry, cleanse, no settled rewrite. F06 pre-mitigation retarget; F15 specific post-mitigation conservation; F29 new prevention grant; P30 transfer remaining grant. No forced ledger on other families. CD release candidate; canceled before release no grant, native spend/CD contract OPEN. No duplicate roots, proc recursion or XP. No final VFX, only script.
@@ -58,7 +71,7 @@ E+up to 4 learned F, 13 P autonomous only if learned and exact producer; no mand
 |Hộ Thệ|E F05 F13 F15 F29|P24 P30 P22|support, exact deferral|
 |Chuyển Mệnh|E F03 F06 F13 F29|P12 P14 P30|intent, movement, price|
 |Phệ Linh|E F01 F10 F19 F20|P02 P18 P09|pack relation, F19/P18 tradeoff|
-|Giải Ngôn|E F05 F07 F19 F27|P07 P26 P28|typed removal; P26 material viability open|
+|Giải Ngôn|E F05 F07 F19 F27|P07 P26 P28|typed removal; P26 gắn với F05|
 
 ## Individual cards: 12-part / 18-trace design
 These are authored candidate specifications, not evidence. Fields 05 actual payoff, 14 moving concept, 15 decisive test OPEN for all; 07 actual mastery, 10 geometry, 11 source/state, 12 autonomous behavior require model evidence; 06 acquisition/18 approval downstream. Checks 02/03/04/16/17 traced through refs, role, failure, disposition and risks. No 18/18 PASS or READY yet. Specialization not compulsory. 
@@ -77,7 +90,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Name riêng từng owner, không phải tài nguyên. P02 đọc actual E hit, P04 đọc decoy provenance.|
 |09 AI/counter|AI đứng 4–5 ô, F hợp lệ trước, E fallback. Boss miễn CC vẫn đánh; mất generation xóa tên.|
 |10 Visual script|Chữ sáng trên nguyên thần, Thần bóng giả tan còn thân thật. Skill First, no art production.|
-|11 Thử riêng|Boss không decoy, có decoy, tường, new generation; đúng thân thật và HP thực. Positive/negative matched case pending.|
+|11 Thử riêng|Boss không decoy, có decoy, tường, new generation; đúng thân thật và HP thực. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REFINE candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f01"></a>
@@ -94,7 +107,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Grant mới cho mỗi verdict hữu hạn, không sao damage địch, owner và generation live. P16 không đọc verdict.|
 |09 AI/counter|Boss bất động vẫn có đòn mở, action thật mới có verdict. Cleanse, sai loại, hết hạn không proc.|
 |10 Visual script|Chữ Tội bám ý niệm; thiên văn đáp từng action. Skill First, no art production.|
-|11 Thử riêng|Có/không action, wrong type, cleanse trước release, hai owner. Positive/negative matched case pending.|
+|11 Thử riêng|Có/không action, wrong type, cleanse trước release, hai owner. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f03"></a>
@@ -111,7 +124,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Chỉ di chuyển owner, không đổi packet hay thân người khác. P14 không chồng action move.|
 |09 AI/counter|Không có ally hoặc đường bị khóa thì không cast. Boss telegraph utility, không giả DPS.|
 |10 Visual script|Chữ Quy hiện ở ngực, thân chuyển theo đường hợp lệ. Skill First, no art production.|
-|11 Thử riêng|Tường, ô bị chiếm, ally chết, điểm cũ nguy hiểm, HP so đối chứng. Positive/negative matched case pending.|
+|11 Thử riêng|Tường, ô bị chiếm, ally chết, điểm cũ nguy hiểm, HP so đối chứng. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REFINE candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f05"></a>
@@ -128,7 +141,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Cắt exact lease, không hoàn damage đã settle, không miễn nhiễm toàn cục.|
 |09 AI/counter|Chỉ dùng khi hậu quả thật, target dead/immune/expired thì fail; không cần Boss damage.|
 |10 Visual script|Hai tiếng khóa mở, dây nhân quả cùng nguồn đứt. Skill First, no art production.|
-|11 Thử riêng|Typed vs unrelated, same root, pending vs canceled, immune. Positive/negative matched case pending.|
+|11 Thử riêng|Typed vs unrelated, same root, pending vs canceled, immune. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REFINE candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f06"></a>
@@ -145,7 +158,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Exact packet đổi target trước giảm trừ, không sao raw, một lần/root.|
 |09 AI/counter|Không đổi AoE khóa vùng; new target invalid giữ gốc; Boss targeted warning hữu ích.|
 |10 Visual script|Tên trên warning đổi, hướng đòn theo quyền mới. Skill First, no art production.|
-|11 Thử riêng|Targeted vs AoE, launch, new target invalid, tổng packet không tăng. Positive/negative matched case pending.|
+|11 Thử riêng|Targeted vs AoE, launch, new target invalid, tổng packet không tăng. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f07"></a>
@@ -162,7 +175,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Prevented shield grant không thành damage; heal riêng, typed immunity.|
 |09 AI/counter|Boss không tạo khiên vẫn có mở đòn; shield cycle specialist.|
 |10 Visual script|Vòng hộ thể chưa thành nứt theo tiếng Rạn. Skill First, no art production.|
-|11 Thử riêng|Existing vs new shield, heal, wrong source/root, immunity. Positive/negative matched case pending.|
+|11 Thử riêng|Existing vs new shield, heal, wrong source/root, immunity. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f08"></a>
@@ -179,7 +192,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Exact interrupt receipt, một nhánh fallback, không interrupt giả.|
 |09 AI/counter|Boss immune nhận fallback, source chết hay warning quá hạn fail đúng nhánh.|
 |10 Visual script|Âm đối ứng cắt lời niệm tại nguồn, Thần nghe cả nguồn ủy quyền. Skill First, no art production.|
-|11 Thử riêng|Before/after release, immune, no warning, source dead, multi-phase. Positive/negative matched case pending.|
+|11 Thử riêng|Before/after release, immune, no warning, source dead, multi-phase. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f10"></a>
@@ -196,7 +209,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Grant mới per recipient, de-dup generation, owner/target live, không chia ngân sách.|
 |09 AI/counter|Boss một đích vẫn nhận phán. Pack có quan hệ mở rộng admission, không fake soul.|
 |10 Visual script|Hồn ảnh từng địch hiển lộ trước thiên thư vô tự. Skill First, no art production.|
-|11 Thử riêng|Boss, pack, relation outside AoE, duplicate path, dead/immune. Positive/negative matched case pending.|
+|11 Thử riêng|Boss, pack, relation outside AoE, duplicate path, dead/immune. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REFINE candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f11"></a>
@@ -213,7 +226,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Pending→suspended→released/discarded same root; no re-spend. Immune/no warning fallback độc lập.|
 |09 AI/counter|Chỉ trước release; Boss immune vẫn có fallback, nguồn chết không resume.|
 |10 Visual script|Chữ Định làm warning treo giữa hư không rồi tiếp diễn. Skill First, no art production.|
-|11 Thử riêng|Suspend/resume, canceled/dead, immune, already paid, matched pressure. Positive/negative matched case pending.|
+|11 Thử riêng|Suspend/resume, canceled/dead, immune, already paid, matched pressure. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f13"></a>
@@ -230,7 +243,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Không ngăn damage/hard CC, no duplicate release/XP, one holder.|
 |09 AI/counter|No interrupt thì không tăng DPS; AI chỉ dùng cho caster thực đang bị áp lực.|
 |10 Visual script|Hai lời niệm đồng âm, giữ nửa câu chưa đọc, Thần đổi người đọc. Skill First, no art production.|
-|11 Thử riêng|Actual interrupted, invalid resume, transfer before/after commit, source. Positive/negative matched case pending.|
+|11 Thử riêng|Actual interrupted, invalid resume, transfer before/after commit, source. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f15"></a>
@@ -247,7 +260,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|P=immediate+deferred, same source/recipient/root, settle once, no re-mitigation/recursion. Dead discard receipt.|
 |09 AI/counter|Dùng khi có cơ hội hồi/hoạt động trước due; immunity hoặc hết hạn không defer.|
 |10 Visual script|Kiếp số treo thành nửa vầng chuông rồi vết thương đến hạn. Skill First, no art production.|
-|11 Thử riêng|100→60+40 ví dụ, shield trước split, heal giữa, dead, duplicate. Positive/negative matched case pending.|
+|11 Thử riêng|100→60+40 ví dụ, shield trước split, heal giữa, dead, duplicate. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f19"></a>
@@ -264,7 +277,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Denied heal không damage/XP; P18 chỉ đọc heal thực đã nhận; typed immunity.|
 |09 AI/counter|Boss không heal có đòn mở; healer pack specialist.|
 |10 Visual script|Ánh hồi không vào nguyên thần, Thần từng nhịp tắt theo nguồn. Skill First, no art production.|
-|11 Thử riêng|Heal vs overheal, shield, wrong source, cleanse, immune, same root. Positive/negative matched case pending.|
+|11 Thử riêng|Heal vs overheal, shield, wrong source, cleanse, immune, same root. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f20"></a>
@@ -281,7 +294,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|No copy HP/status, phase rights riêng, cleanse individual leaves group.|
 |09 AI/counter|Solo Boss có thân/hồn thực; tầng ý chỉ có payoff khi trợ chiến thật.|
 |10 Visual script|Cửu U thiên môn và ba lần phán khác quyền, không tạo trận topology. Skill First, no art production.|
-|11 Thử riêng|Boss solo, healer pack, outsider, dead, immune, phase grant. Positive/negative matched case pending.|
+|11 Thử riêng|Boss solo, healer pack, outsider, dead, immune, phase grant. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f21"></a>
@@ -298,7 +311,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Không cap3 toàn cục, không sửa packet đã commit, typed immunity.|
 |09 AI/counter|Boss single target chỉ có mở đòn; chain Boss có payoff, AoE vật lý giữ nguyên.|
 |10 Visual script|Chữ Giới trên tên đã chọn, đường tìm đích mới tắt. Skill First, no art production.|
-|11 Thử riêng|Chain vs area, primary dead, immune, already committed. Positive/negative matched case pending.|
+|11 Thử riêng|Chain vs area, primary dead, immune, already committed. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f27"></a>
@@ -315,7 +328,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Không cướp skill, không tước đã học/đã dùng, no recursive revoke.|
 |09 AI/counter|Boss không ngoại cấp vẫn có đòn mở; immune giữ lease.|
 |10 Visual script|Dây ủy quyền bị gọi tên, đứt trước khi quyền phụ thành pháp. Skill First, no art production.|
-|11 Thử riêng|Foreign vs self, spent grant, wrong regrant source, dead, immune. Positive/negative matched case pending.|
+|11 Thử riêng|Foreign vs self, spent grant, wrong regrant source, dead, immune. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="f29"></a>
@@ -332,7 +345,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|New prevention grant, không chia HP caster; one settlement, no over-cap rescue.|
 |09 AI/counter|AI xét cap và cost, không dùng khi không có ally phù hợp. Owner death invalidates remaining grant.|
 |10 Visual script|Vầng thệ vàng trắng đỡ đúng hit, caster mất tiếng; không đủ thì vỡ. Skill First, no art production.|
-|11 Thử riêng|Lethal within/above cap, no hit, dead owner, switch after hit, actual F forfeiture. Positive/negative matched case pending.|
+|11 Thử riêng|Lethal within/above cap, no hit, dead owner, switch after hit, actual F forfeiture. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="p02"></a>
@@ -349,7 +362,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|New P grant, no E overkill transfer, no recursion.|
 |09 AI/counter|Nhân pack niche, Tiên+ Boss; no relation/no hit no proc.|
 |10 Visual script|Âm cuối E thành tiếng gọi độc lập vào chân danh khác. Skill First, no art production.|
-|11 Thử riêng|Kill vs no kill, shield, Boss actual action, wrong source. Positive/negative matched case pending.|
+|11 Thử riêng|Kill vs no kill, shield, Boss actual action, wrong source. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="p04"></a>
@@ -366,7 +379,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|No extra cast/damage, không biết hidden target ngoài luật, không xóa summon tự chủ.|
 |09 AI/counter|No decoy thì không proc, không tăng giả DPS Boss.|
 |10 Visual script|Mắt vô tự mở, tên giả phai, thân thật sáng. Skill First, no art production.|
-|11 Thử riêng|Decoy vs agent, original illegal, transform same/new generation. Positive/negative matched case pending.|
+|11 Thử riêng|Decoy vs agent, original illegal, transform same/new generation. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="p07"></a>
@@ -383,7 +396,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Same grant move before apply, not copy; depth≤1, new target mitigation/immunity.|
 |09 AI/counter|Không hợp lệ giữ gốc, không tự miễn mọi chú.|
 |10 Visual script|Chữ Nguyền quay hướng theo đường nhân quả. Skill First, no art production.|
-|11 Thử riêng|Wrong type, source immune, already applied, two P07, odds open. Positive/negative matched case pending.|
+|11 Thử riêng|Wrong type, source immune, already applied, two P07, odds open. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REFINE candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="p09"></a>
@@ -400,7 +413,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Independent grant, one branch only, scheduler lawful, no new F slot/recursive P.|
 |09 AI/counter|Boss có phán, ally cần consumer; không cố bảo đảm mọi branch payoff.|
 |10 Visual script|Thiên thư mở một sắc lệnh khác quyền năng. Skill First, no art production.|
-|11 Thử riêng|Forced all branches, seeded sample, no recipient, occupied ally, cooldown. Positive/negative matched case pending.|
+|11 Thử riêng|Forced all branches, seeded sample, no recipient, occupied ally, cooldown. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="p12"></a>
@@ -417,7 +430,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Target right only, source/stat owner recipient, no new grant.|
 |09 AI/counter|Pack/waves hữu ích; Boss đơn đích ít value; không target hợp lệ thì hủy.|
 |10 Visual script|Đường ý định đổi hướng, không phát hit giả. Skill First, no art production.|
-|11 Thử riêng|Dead before/after commit, legal vs locked, recipient rights. Positive/negative matched case pending.|
+|11 Thử riêng|Dead before/after commit, legal vs locked, recipient rights. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="p14"></a>
@@ -434,7 +447,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|No dodge stat, no fake miss, action scheduler occupancy, path legal; F03 không chồng move.|
 |09 AI/counter|Nếu đang cast/không kịp/không ô hợp lệ vẫn chịu hit.|
 |10 Visual script|Thiên cơ hiện hai vết mệnh, nhân vật bước thật. Skill First, no art production.|
-|11 Thử riêng|Warning, blocked path, occupied body, second warning, actual HP. Positive/negative matched case pending.|
+|11 Thử riêng|Warning, blocked path, occupied body, second warning, actual HP. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="p16"></a>
@@ -451,7 +464,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Exact parent→child, no damage, no cancel after commit.|
 |09 AI/counter|Boss follow-up niche, one-phase no proc, typed immune.|
 |10 Visual script|Lời sau bị nuốt, lời trước vẫn thành pháp. Skill First, no art production.|
-|11 Thử riêng|Main+child, independent root, already committed, wrong owner/immune. Positive/negative matched case pending.|
+|11 Thử riêng|Main+child, independent root, already committed, wrong owner/immune. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="p18"></a>
@@ -468,7 +481,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|New grant, không chuyển heal thành damage, no blocked heal trigger; F19 tradeoff.|
 |09 AI/counter|Boss self-heal Tiên+; no heal no proc, source dead/immune invalid.|
 |10 Visual script|Lần theo đường hồi về chính người hồi. Skill First, no art production.|
-|11 Thử riêng|Actual vs blocked/overheal, self/external, out of range, root ticks. Positive/negative matched case pending.|
+|11 Thử riêng|Actual vs blocked/overheal, self/external, out of range, root ticks. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="p22"></a>
@@ -485,7 +498,7 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Không grant taunt free, AoE giữ, exact accepted root; F06 prelaunch khác P22 future selection.|
 |09 AI/counter|Taunt-immune Boss no proc; holder dead invalid.|
 |10 Visual script|Tên người chắn giữ sáng khi nguồn định đổi đích. Skill First, no art production.|
-|11 Thử riêng|Accepted vs resisted, dead, forced AoE, wrong root, volunteer. Positive/negative matched case pending.|
+|11 Thử riêng|Accepted vs resisted, dead, forced AoE, wrong root, volunteer. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="p24"></a>
@@ -502,27 +515,26 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|Actual forfeited ticket, no fake CD, no HP refund, no unrelated cleanse.|
 |09 AI/counter|Chủ stun/no opportunity không được admit; immune không báo thành công.|
 |10 Visual script|Chủ nuốt lời tấn công, chữ Sám làm chú tan. Skill First, no art production.|
-|11 Thử riêng|No action right, actual E/F cost, same root vs unrelated, immune. Positive/negative matched case pending.|
+|11 Thử riêng|No action right, actual E/F cost, same root vs unrelated, immune. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="p26"></a>
 ### P26 — Tán Ấn · Tán Ngôn Hoàn Quyền
 |Mục|Ứng viên|
 |---|---|
-|01 Nhận diện|Close own law to reopen unused right; REBUILD; S4.|
+|01 Nhận diện|Chặn tái chú sau khi giải · S4. Giữ nguyên lý hóa giải, giới hạn theo người niệm.|
 |02 Học|Age/source/mastery prerequisite chung; learned automatic trigger, không slot P. Exact fee/XP/source OPEN.|
-|03 Thông số|6 ô recipient, own active law, ICD 8s, trước settle. Hệ số/cap cuối OPEN.|
-|04 Kích hoạt/vòng đời|Nhân: Tự đóng luật của chủ khi exact pending consumer ally bị ràng buộc gián tiếp, phục hồi quyền chưa chi nếu producer còn hợp lệ. Tiên: Đóng luật đã xong mục đích để mở một lựa chọn target của ally liên quan, không tái cấp damage. Thần: Tháo một nút ủy quyền cùng root trên recipient thứ hai, chỉ phần chưa sử dụng.|
+|03 Thông số|F05 giải thành công, hồi nội bộ 8s. Dấu nhớ 4 hoặc 6s.|
+|04 Kích hoạt/vòng đời|Nhân · Giải đúng lời cấm bằng F05. Một lần trong 4 giây, nếu kẻ đó lặp cùng loại chú lên người vừa được giải, lời chú tắt trước khi bén. Tiên · Ghi nhớ giọng niệm 6 giây. Lời khác loại hoặc đổi nguồn vẫn lọt qua. Thần · Lúc giải, nếu cùng kẻ đang niệm lên người thứ hai trong 6 ô, chẻ chữ thành hai nửa. Mỗi người chỉ khước từ một lần, không phản đòn.|
 |05 Ngẫu nhiên|Main deterministic; rare N/A, không bắt buộc.|
-|06 Mastery|L1 age base. L25 own law, L50 actual consumer, L75 delegated grant, L100 net benefit. Age-qualified.|
+|06 Mastery|Nhân nhớ đúng cặp nguồn và người nhận. Tiên L50 kéo dài ký ức. Thần L75 đọc thêm đích đang bị niệm.|
 |07 Chuyên tinh|Không thêm nhánh độc quyền; vai trò qua kit. N/A specialization riêng chưa chứng minh giá trị.|
-|08 Tương tác/quyền|Conserve specific right, no CD/HP refund, no resurrection/recursion.|
-|09 AI/counter|No actual consumer no proc. MATERIAL CREATIVE BLOCKER nếu chỉ dựng fixture nhân tạo, cần thay quyền năng.|
-|10 Visual script|Chủ xóa lời mình, đúng cửa quyền mở, không nổ damage. Skill First, no art production.|
-|11 Thử riêng|Own/foreign, spent, invalid consumer, actual opportunity cost. Positive/negative matched case pending.|
-|12 Quyết định|REBUILD candidate. SK05–07 OPEN. Material creative viability blocker, không giữ nếu chỉ có fixture.|
+|08 Tương tác/quyền|Chỉ nhận sự kiện khác gốc. Mỗi dấu dùng một lần. Không hoàn lượt hoặc sát thương.|
+|09 AI/counter|Đổi người niệm, đổi loại chú hoặc chờ dấu tan.|
+|10 Visual script|Hai tay khép trước miệng, âm tiết hóa gương. Lời lặp làm gương rạn rồi lặng. Tiếng vọng thứ hai chỉ hiện trên người đang bị nhắm.|
+|11 Thử riêng|So F05 có và không P26, cùng nguồn và khác nguồn, lặp lần ba.|
+|12 Quyết định|Đề xuất thay điều kiện không có nguồn kích hoạt ở B2. Chờ duyệt.|
 
-<a id="p28"></a>
 ### P28 — Lặng Thinh · Vô Thanh Niệm
 |Mục|Ứng viên|
 |---|---|
@@ -536,27 +548,27 @@ These are authored candidate specifications, not evidence. Fields 05 actual payo
 |08 Tương tác/quyền|No bypass hard CC/death, scheduler and CD unchanged, one entitlement.|
 |09 AI/counter|Không bị silence hoặc skill không hợp lệ thì không proc; Boss silence niche.|
 |10 Visual script|Miệng khép, mi tâm niệm; chữ vô thanh thành pháp. Skill First, no art production.|
-|11 Thử riêng|Silence vs stun, equipped vs unlearned, already paid, CD. Positive/negative matched case pending.|
+|11 Thử riêng|Silence vs stun, equipped vs unlearned, already paid, CD. Xem bảng đối chứng. Tình huống chưa ghi nhận riêng vẫn để mở.|
 |12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
 
 <a id="p30"></a>
 ### P30 — Thế Nguyện · Di Nguyện Bất Diệt
 |Mục|Ứng viên|
 |---|---|
-|01 Nhận diện|Transfer unused vow entitlement; REBUILD; S2/S4.|
+|01 Nhận diện|Thừa kế phần thệ còn dư sau cứu mạng · S2 và S4.|
 |02 Học|Age/source/mastery prerequisite chung; learned automatic trigger, không slot P. Exact fee/XP/source OPEN.|
 |03 Thông số|6 ô từ holder cũ, owner live, ICD 15s, one generation. Hệ số/cap cuối OPEN.|
-|04 Kích hoạt/vòng đời|Nhân: Ally chết khi còn grant hộ mệnh của chủ có transfer flag, chuyển phần chưa chi một lần sang ally sống hợp lệ. Tiên: AI chọn successor theo nguy cơ, không người thì discard. Thần: Tách phần grant còn lại sang hai successor hợp lệ, tổng giữ nguyên, expiry không kéo dài.|
+|04 Kích hoạt/vòng đời|Nhân · Khi F29 thực sự cứu một người khỏi đòn chí tử, phần còn lại rời người đó tới một bạn gần nhất trong 6 ô. Không gia hạn, không truyền lần hai. Tiên · Tiên L50 · Chọn người còn ít phần trăm máu nhất trong số người nhận hợp lệ. Không còn ai thì không chuyển. Thần · Thần L75 · Sau khi thệ vừa cứu người khỏi đòn chí tử, phần chưa chi hóa hai cánh di nguyện tìm hai bạn yếu trong 6 ô, chia 60/40 hoặc trao hết nếu chỉ còn một. Không chuyển lần nữa, giữ hạn gốc.|
 |05 Ngẫu nhiên|Main deterministic; rare N/A, không bắt buộc.|
-|06 Mastery|L1 age base. L25 transfer flag, L50 successor, L75 split entitlement, L100 distribution. Age-qualified.|
+|06 Mastery|L1 giữ hạn cũ. Tiên L50 đổi ưu tiên theo tỷ lệ máu. Thần L75 chia 60/40, L100 vẫn giữ cùng giới hạn quỹ.|
 |07 Chuyên tinh|Không thêm nhánh độc quyền; vai trò qua kit. N/A specialization riêng chưa chứng minh giá trị.|
 |08 Tương tác/quyền|Specific unspent grant, no new budget, no corpse targeting, no recursion. F29 chỉ khi transfer flag.|
 |09 AI/counter|No eligible grant/dead owner/all dead thì discard; không phải free rescue.|
-|10 Visual script|Lời thề rời linh ảnh đã tắt, hai nửa thiên văn cùng ngân sách. Skill First, no art production.|
-|11 Thử riêng|100 còn35→35 hoặc20+15; wrong flag, dead owner, repeated death, expiry. Positive/negative matched case pending.|
-|12 Quyết định|REBUILD candidate. SK05–07 OPEN. Không giữ chỉ vì tên hoặc một proc.|
+|10 Visual script|Vành thệ nứt ngay khi cứu mạng, nét sáng thừa bay sang người nhận. Hai cánh lớn nhỏ cho biết phần 60 và 40.|
+|11 Thử riêng|Thử 320 trừ 51 còn 269. Hai người nhận 161,4 và 107,6. Hết quỹ thì không được chuyển.|
+|12 Quyết định|Đề xuất thêm cửa chuyển ngay sau cứu mạng. Chờ duyệt.|
 
-## CHU01-B2 actual model evidence — 26/12/2026
+## Lịch sử B2, đã thay thế · CHU01-B2 actual model evidence — 26/12/2026
 
 Model commit fa6540b059fa56180df9621894163d8be59d9520; exact HTML blob 56e433d205518ba54c51f838c5f14e1ad51a4da9: [single CHU01 HTML](../../Chu_Tu_Total_Creative_Design_CHU01.html). Existing Phù review layout reused read-only. 29 candidate cards; 28 model branches attempted (P26 unimplemented), 26 families with positive direct case; 29/31 direct assertions passed, NOT 29 family PASS. Direct JavaScript execution of the model function embedded in this blob; no independent Chromium/UI, no artifact, no native. Exact commit workflow query push/pull_request returned no runs at verification. Candidate coefficients only.
 
@@ -573,4 +585,4 @@ Direct positive cases: E HP; F01 verdict and no-action negative; F05 cleanse; F0
 
 Six autonomous profiles, Thần mastery100, 70s cap. Boss immune interrupt/suspend/taunt. Last wave run wipe, enemy HP4550; no forced balancing. These are direct simulations, not browser receipts. No final coefficient approval.
 
-**Material OPEN before grouped SK07:** F03 lawful path/positive versus blocked fixture; P26 natural producer/consumer or replace creative concept (no artificial-only procurement); P30 viable unspent transfer or replace trigger (ordinary F29 lethal consumes ward). B2 source inspection additionally finds P09 branch1 self-exclusion compares object with ID, F20 group lifetime tied to primary death, F29 forfeit expiry/actual F opportunity not yet proved, immunity root accounting needs issued/denied consistency. F01 child/root distinction, P04 actual preference, F06 subsequent generation validity, F13 resume, all typed resistance/cleanse and exact source rights remain partial. Full three-age qualitative forms and independent family mastery 1–100, matched cases and natural rare frequency not demonstrated. Long hunt, browser controls and evidence playback OPEN. Research synthesis based on selected translated excerpts, not exhaustive original text. SK07 not ready; SK08–10/native/Save/CF02/HOLD/VFX/final coefficients/main untouched. Nine creative masters not edited by this batch. 261/348 creative LOCK unchanged.
+**Các lỗi ghi nhận ở B2 trước khi sửa trong B3.** F03 lawful path/positive versus blocked fixture; P26 natural producer/consumer or replace creative concept (no artificial-only procurement); P30 viable unspent transfer or replace trigger (ordinary F29 lethal consumes ward). B2 source inspection additionally finds P09 branch1 self-exclusion compares object with ID, F20 group lifetime tied to primary death, F29 forfeit expiry/actual F opportunity not yet proved, immunity root accounting needs issued/denied consistency. F01 child/root distinction, P04 actual preference, F06 subsequent generation validity, F13 resume, all typed resistance/cleanse and exact source rights remain partial. Full three-age qualitative forms and independent family mastery 1–100, matched cases and natural rare frequency not demonstrated. Long hunt, browser controls and evidence playback OPEN. Research synthesis based on selected translated excerpts, not exhaustive original text. SK07 not ready; SK08–10/native/Save/CF02/HOLD/VFX/final coefficients/main untouched. Nine creative masters not edited by this batch. 261/348 creative LOCK unchanged.

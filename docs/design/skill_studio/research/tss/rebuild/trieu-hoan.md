@@ -1,8 +1,23 @@
-# Triệu Hoán · TSS10
+# Triệu Hoán · TH01
 
-[Quy ước](README.md) · [Thẻ 12 mục](../review/trieu-hoan.md) · [Đối chiếu TSS09](../refine/trieu-hoan.md) · [Tra K](../../SKILL_KNOWLEDGE_MASTER_INDEX_R19.md)
+[**Mở 29 thẻ và mô phỏng**](../../Trieu_Hoan_Total_Creative_Design_TH01.html) · [Quy trình và form](../../../README.md#master-skill-production-handbook--owner-lock-2026-12-25)
 
-## Đánh thường và chủ động
+**Đề xuất sáng tạo SK02–04, mô hình SK05–06 có giới hạn, chờ duyệt SK07.** Mỗi phái có một kho gồm E, 15 chủ động và 13 nội tại. Chọn tối đa bốn F đã học. Các bộ phối hợp chỉ là ví dụ. Chưa duyệt thông số cuối, mỹ thuật, hợp đồng chiến đấu và Godot SK08–10. Không đổi Save, CF02, HOLD hay chuyển ID.
+
+Điểm Tướng ghi mục tiêu trong ba giây ở tầm 5 ô. Sói mất lượt nếu chưa tới nơi. Kiếm cần đường phóng thật. Hộ pháp chỉ che phía sau, dùng quỹ hữu hạn. Đổi lệnh hoặc thu kiếm phải trả bằng nhịp độc lập đã bỏ. Giữ kiếm để gạt đạn khi đồng đội thấp máu hoặc thu kiếm lấy tối đa ba E tăng lực trong phần tuổi còn lại. Hộ pháp rời mặt chắn lúc hóa xe, địch có thể ép chủ lộ sườn trong lúc chờ.
+
+F29 tách lực đi và về theo tỷ lệ 65/35 khi có thiên mã. Quỹ chắn tách riêng. Kiểm lệnh thu trước lúc kiếm tự tan, gọi về và tự nối lại, vỡ khiên gần và xa chủ, xe bị phá trước khi xuất phát. Mô hình thu gọn lệnh hộ tống và Bảo Linh về sói, chưa kiểm đủ các loại linh thể, hình va chạm hoặc mọi xác suất hiếm.
+
+### Đọc kết quả
+
+Mỗi thẻ có 12 mục và chỉ dẫn tra 18 câu duyệt. Trình duyệt Chromium đã mở từng thẻ ở ba cảnh giới, đổi đối chứng, chạy đội hình, thử tường và tìm kiếm ở chiều rộng 390 px. Trong HTML, chọn **Kiểm tra** để xem 14 kiểm tra cơ chế và 29 kiểm tra cấu trúc. Có thể chạy lại bằng `rerunChecks()` trong bảng điều khiển trình duyệt. Kết quả lưu trong `TH01_RECEIPT`.
+
+- 27 trận với sáu đệ tử, Boss đứng yên, bầy và nhiều đợt, ba cảnh giới, hạt giống 17, 73, 119. Hạt 119 tăng áp lực lên 2,1 lần. Chưa thấy sự kiện trong loạt này đối với **P16, P22, P26**. Đã thử riêng có và thiếu điều kiện. Tần suất thực còn mở.
+- 29 × 3 × 5 lượt thử ở L1/25/50/75/100, kể cả bậc chưa mở. Thần 100 có 29 lượt so sánh giữ nguyên E. Một mã xuất hiện trong nhật ký chưa chứng minh mọi quyền và biến thể đều hoạt động. Các thử nghiệm kiểm mô hình thiết kế, chưa đo DPS chuẩn hay chạy trên Godot.
+
+[Quy ước](README.md) · [Thẻ nền TSS10](../review/trieu-hoan.md) · [Đối chiếu TSS09](../refine/trieu-hoan.md) · [Tra K](../../SKILL_KNOWLEDGE_MASTER_INDEX_R19.md)
+
+## Đối chiếu nguồn gốc · đánh thường và chủ động
 
 |Thẻ|Mẫu tham khảo|Cách dùng và phối hợp|
 |---|---|---|
@@ -27,16 +42,16 @@
 
 |Thẻ|Mẫu tham khảo|Nội tại đề xuất hoặc quyết định giữ|
 |---|---|---|
-|[P02 Ngửi Dấu](../review/trieu-hoan.md#p02)|K206 · Kế thừa có chọn lọc thuộc tính chủ cho linh thú|Linh thú tăng 12/20/28% lực cắn cơ sở theo liên kết chủ, mất khi đứt liên lạc.|
-|[P04 Song Liệp](../review/trieu-hoan.md#p04)|K32 · Conditional cooperation|Chủ và thú đánh hai phía trong 1s thêm 55/75/95% công một lần.|
-|[P07 Định Chủ](../review/trieu-hoan.md#p07)|K16 · Shield resource conversion|Con đầu về che chủ 100% công 2s.|
-|[P09 Hợp Âm](../review/trieu-hoan.md#p09)|K01 · Multi-strike tempo|Kiếm rồi E cùng thân trong 0,6s tăng 20 điểm crit cho E đó.|
-|[P12 Dư Kiếm](../review/trieu-hoan.md#p12)|K14 · Defense-triggered retaliation|Gạt thật khiến E kế lên nguồn thêm 80% công.|
-|[P14 Cơ Quan](../review/trieu-hoan.md#p14)|K15 · Finite typed blocks|Quỹ hộ pháp dưới nửa giảm 20% hao cú kế một lần.|
-|[P16 Tái Hợp](../review/trieu-hoan.md#p16)|K28 · Summon lifecycle|Tự về sau đứt liên lạc hồi 20% HP thú một lần mỗi đời.|
-|[P18 Dẫn Bầy](../review/trieu-hoan.md#p18)|K04 · Kill continuation|Thú góp hạ địch chuyển dấu sang thân gần giữ hạn.|
-|[P22 Hộ Ấn](../review/trieu-hoan.md#p22)|K16 · Shield resource conversion|Vỡ khiên F05 che chủ 120% công 1,5s.|
-|[P24 Thú Tâm](../review/trieu-hoan.md#p24)|K07 · Target intent|Thú cắn kẻ nhắm chủ tăng 25% lực cắn.|
-|[P26 Hồi Linh](../review/trieu-hoan.md#p26)|K31 · Death and recall command|Kiếm hết tuổi sau khi trúng hồi chủ 145% công, hợp nhất không tính.|
-|[P28 Cự Môn](../review/trieu-hoan.md#p28)|K22 · Ally link and role support|Hộ pháp che hai bạn trong 2s hồi 15% HP thân, không nạp quỹ.|
-|[P30 Vạn Linh Đồng Quy](../review/trieu-hoan.md#p30)|K32 · Conditional cooperation|Thú và kiếm cùng trúng trong 2s khi hộ pháp sống thêm 185% công vào E kế, xóa bộ.|
+|[P02 Ngửi Dấu](../mastery/trieu-hoan.md#p02)|K206 · Kế thừa có chọn lọc thuộc tính chủ cho linh thú|Linh thú tăng 12/20/28% lực cắn cơ sở theo liên kết chủ, mất khi đứt liên lạc.|
+|[P04 Song Liệp](../mastery/trieu-hoan.md#p04)|K32 · Conditional cooperation|Chủ và thú đánh hai phía trong 1s thêm 55/75/95% công một lần.|
+|[P07 Định Chủ](../mastery/trieu-hoan.md#p07)|K16 · Shield resource conversion|Con đầu về che chủ 100% công 2s.|
+|[P09 Hợp Âm](../mastery/trieu-hoan.md#p09)|K01 · Multi-strike tempo|Kiếm rồi E cùng thân trong 0,6s tăng 20 điểm crit cho E đó.|
+|[P12 Dư Kiếm](../mastery/trieu-hoan.md#p12)|K14 · Defense-triggered retaliation|Gạt thật khiến E kế lên nguồn thêm 80% công.|
+|[P14 Cơ Quan](../mastery/trieu-hoan.md#p14)|K15 · Finite typed blocks|Quỹ hộ pháp dưới nửa giảm 20% hao cú kế một lần.|
+|[P16 Tái Hợp](../mastery/trieu-hoan.md#p16)|K28 · Summon lifecycle|Tự về sau đứt liên lạc hồi 20% HP thú một lần mỗi đời.|
+|[P18 Dẫn Bầy](../mastery/trieu-hoan.md#p18)|K04 · Kill continuation|Thú góp hạ địch chuyển dấu sang thân gần giữ hạn.|
+|[P22 Hộ Ấn](../mastery/trieu-hoan.md#p22)|K16 · Shield resource conversion|Vỡ khiên F05 che chủ 120% công 1,5s.|
+|[P24 Thú Tâm](../mastery/trieu-hoan.md#p24)|K07 · Target intent|Thú cắn kẻ nhắm chủ tăng 25% lực cắn.|
+|[P26 Hồi Linh](../mastery/trieu-hoan.md#p26)|K31 · Death and recall command|Kiếm hết tuổi sau khi trúng hồi chủ 145% công, hợp nhất không tính.|
+|[P28 Cự Môn](../mastery/trieu-hoan.md#p28)|K22 · Ally link and role support|Hộ pháp che hai bạn trong 2s hồi 15% HP thân, không nạp quỹ.|
+|[P30 Vạn Linh Đồng Quy](../mastery/trieu-hoan.md#p30)|K32 · Conditional cooperation|Thú và kiếm cùng trúng trong 2s khi hộ pháp sống thêm 185% công vào E kế, xóa bộ.|

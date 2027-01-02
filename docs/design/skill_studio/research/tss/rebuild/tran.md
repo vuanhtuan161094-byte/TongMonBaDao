@@ -1,8 +1,23 @@
-# Trận Tu · TSS10
+# Trận Tu · TR01
 
-[Quy ước](README.md) · [Thẻ 12 mục](../review/tran.md) · [Đối chiếu TSS09](../refine/tran.md) · [Tra K](../../SKILL_KNOWLEDGE_MASTER_INDEX_R19.md)
+[**Mở 29 thẻ và mô phỏng**](../../Tran_Tu_Total_Creative_Design_TR01.html) · [Quy trình và form](../../../README.md#master-skill-production-handbook--owner-lock-2026-12-25)
 
-## Đánh thường và chủ động
+**Đề xuất sáng tạo SK02–04, mô hình SK05–06 có giới hạn, chờ duyệt SK07.** Mỗi phái có một kho gồm E, 15 chủ động và 13 nội tại. Chọn tối đa bốn F đã học. Các bộ phối hợp chỉ là ví dụ. Chưa duyệt thông số cuối, mỹ thuật, hợp đồng chiến đấu và Godot SK08–10. Không đổi Save, CF02, HOLD hay chuyển ID.
+
+Điểm Tinh Bút đánh đơn trong 5 ô, để lại tọa độ ba giây. Sát Nhãn biến vị trí thành đỉnh có thể phá. Cạnh nối hai mắt cùng chủ, miền cần ba cạnh và diện tích ít nhất một ô vuông. Không tạo mắt bằng E. Đặt mắt sát để lấy mặt cắt sớm sẽ bớt chỗ dành cho mắt thu. Nếu bầy đã ra khỏi vùng, AI giữ Đoạn Mạch hoặc trở về E. Thu ba cạnh bằng F10 hy sinh cả vùng và cơ hội hồi F29. Dời mắt để cứu góc sắp vỡ không tính là địch tự vượt cửa.
+
+F20 dựng bốn trụ riêng. Đập một trụ trước lúc đóng nắp chỉ còn nửa lực trong tam giác và không phong. Mất hai trụ thì tan. Ca phá mắt giữa quá trình thu kiểm P24 và P30. Tách phần giảm lực P22 khỏi chuyển quỹ P18. Cần tiếp tục đánh giá vị trí đứng của sáu người, chọn cạnh khi địch đổi hướng và mức đáng dùng của từng biến thể hiếm.
+
+### Đọc kết quả
+
+Mỗi thẻ có 12 mục và chỉ dẫn tra 18 câu duyệt. Trình duyệt Chromium đã mở từng thẻ ở ba cảnh giới, đổi đối chứng, chạy đội hình, thử tường và tìm kiếm ở chiều rộng 390 px. Trong HTML, chọn **Kiểm tra** để xem 17 kiểm tra cơ chế và 29 kiểm tra cấu trúc. Có thể chạy lại bằng `rerunChecks()` trong bảng điều khiển trình duyệt. Kết quả lưu trong `TR01_RECEIPT`.
+
+- 27 trận với sáu đệ tử, Boss đứng yên, bầy và nhiều đợt, ba cảnh giới, hạt giống 17, 73, 119. Hạt 119 tăng áp lực lên 2,1 lần. Chưa thấy sự kiện trong loạt này đối với **P14, P18, P24, P28**. Đã thử riêng có và thiếu điều kiện. Tần suất thực còn mở.
+- 29 × 3 × 5 lượt thử ở L1/25/50/75/100, kể cả bậc chưa mở. Thần 100 có 29 lượt so sánh giữ nguyên E. Một mã xuất hiện trong nhật ký chưa chứng minh mọi quyền và biến thể đều hoạt động. Các thử nghiệm kiểm mô hình thiết kế, chưa đo DPS chuẩn hay chạy trên Godot.
+
+[Quy ước](README.md) · [Thẻ nền TSS10](../review/tran.md) · [Đối chiếu TSS09](../refine/tran.md) · [Tra K](../../SKILL_KNOWLEDGE_MASTER_INDEX_R19.md)
+
+## Đối chiếu nguồn gốc · đánh thường và chủ động
 
 |Thẻ|Mẫu tham khảo|Cách dùng và phối hợp|
 |---|---|---|
@@ -27,16 +42,16 @@
 
 |Thẻ|Mẫu tham khảo|Nội tại đề xuất hoặc quyết định giữ|
 |---|---|---|
-|[P02 Địa Lợi](../review/tran.md#p02)|K93 · Hào quang tương hỗ theo ally hiện diện|Khi có mắt, chủ và bạn trong 3 ô quanh mắt tăng 6/10/14% công, chỉ nhận nguồn mạnh nhất.|
-|[P04 Lưu Đồ](../review/tran.md#p04)|K24 · Formation interaction|Đặt đúng điểm E tăng 1s tuổi mắt một lần.|
-|[P07 Hồi Cục](../review/tran.md#p07)|K16 · Shield resource conversion|Mắt bị phá khi kín che chủ 110% công 2s.|
-|[P09 Định Biên](../review/tran.md#p09)|K18 · Persistent area|Địch đứng trong miền giảm 10/15/20% tốc đánh, ra ngoài mất ngay.|
-|[P12 Thiên Cơ](../review/tran.md#p12)|K72 · Xuyên kích lưu lực trên đích cho hit sau|Cạnh vừa nối có địch cho F07 xuyên 30% giáp.|
-|[P14 Huyền Môn](../review/tran.md#p14)|K20 · Typed control, cleanse, trade|Địch đi ngược chiều tuyến bị chậm 20% trong 1s, mỗi thân một lần.|
-|[P16 Hữu Ích](../review/tran.md#p16)|K30 · Heal/overheal transformation|Hồi thật cho lần tích mắt kế thêm 40% công.|
-|[P18 Mộc Tủy](../review/tran.md#p18)|K09 · Transferable marks/links|Mắt thu vỡ chuyển nửa dư sang mắt còn nối.|
-|[P22 Cân Bằng](../review/tran.md#p22)|K15 · Finite typed blocks|Mắt được nạp đầy giảm 25% đòn kế trong 2s.|
-|[P24 Bế Trận](../review/tran.md#p24)|K24 · Formation interaction|Kín 3s cho F10 thêm 80% công ở cạnh cuối nếu còn ba mắt trước thu.|
-|[P26 Tam Tài](../review/tran.md#p26)|K22 · Ally link and role support|Hồi thật ba người cùng đợt cho người yếu nhất khiên 150% công.|
-|[P28 Ngược Dòng](../review/tran.md#p28)|K18 · Persistent area|Vào lại từ cạnh khác trong 2s chịu 120% công một lần.|
-|[P30 Nhãn Tâm](../review/tran.md#p30)|K276 · Hào quang duy trì có thể đổi thành một thức kết thúc|Khi thu đủ ba mắt duy trì hào quang quanh chủ 3s, không cộng với mắt mới.|
+|[P02 Địa Lợi](../mastery/tran.md#p02)|K93 · Hào quang tương hỗ theo ally hiện diện|Khi có mắt, chủ và bạn trong 3 ô quanh mắt tăng 6/10/14% công, chỉ nhận nguồn mạnh nhất.|
+|[P04 Lưu Đồ](../mastery/tran.md#p04)|K24 · Formation interaction|Đặt đúng điểm E tăng 1s tuổi mắt một lần.|
+|[P07 Hồi Cục](../mastery/tran.md#p07)|K16 · Shield resource conversion|Mắt bị phá khi kín che chủ 110% công 2s.|
+|[P09 Định Biên](../mastery/tran.md#p09)|K18 · Persistent area|Địch đứng trong miền giảm 10/15/20% tốc đánh, ra ngoài mất ngay.|
+|[P12 Thiên Cơ](../mastery/tran.md#p12)|K72 · Xuyên kích lưu lực trên đích cho hit sau|Cạnh vừa nối có địch cho F07 xuyên 30% giáp.|
+|[P14 Huyền Môn](../mastery/tran.md#p14)|K20 · Typed control, cleanse, trade|Địch đi ngược chiều tuyến bị chậm 20% trong 1s, mỗi thân một lần.|
+|[P16 Hữu Ích](../mastery/tran.md#p16)|K30 · Heal/overheal transformation|Hồi thật cho lần tích mắt kế thêm 40% công.|
+|[P18 Mộc Tủy](../mastery/tran.md#p18)|K09 · Transferable marks/links|Mắt thu vỡ chuyển nửa dư sang mắt còn nối.|
+|[P22 Cân Bằng](../mastery/tran.md#p22)|K15 · Finite typed blocks|Mắt được nạp đầy giảm 25% đòn kế trong 2s.|
+|[P24 Bế Trận](../mastery/tran.md#p24)|K24 · Formation interaction|Kín 3s cho F10 thêm 80% công ở cạnh cuối nếu còn ba mắt trước thu.|
+|[P26 Tam Tài](../mastery/tran.md#p26)|K22 · Ally link and role support|Hồi thật ba người cùng đợt cho người yếu nhất khiên 150% công.|
+|[P28 Ngược Dòng](../mastery/tran.md#p28)|K18 · Persistent area|Vào lại từ cạnh khác trong 2s chịu 120% công một lần.|
+|[P30 Nhãn Tâm](../mastery/tran.md#p30)|K276 · Hào quang duy trì có thể đổi thành một thức kết thúc|Khi thu đủ ba mắt duy trì hào quang quanh chủ 3s, không cộng với mắt mới.|
