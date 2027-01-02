@@ -1,4 +1,4 @@
-# Trận Tu · TR02
+# Trận Tu · TR03
 
 [**Mở 29 thẻ và mô phỏng**](../../Tran_Tu_Total_Creative_Design_TR01.html) · [Quy trình và form](../../../README.md#master-skill-production-handbook--owner-lock-2026-12-25)
 
@@ -8,7 +8,7 @@
 
 F20 dựng bốn trụ riêng. Đập một trụ trước lúc đóng nắp chỉ còn nửa lực trong tam giác và không phong. Mất hai trụ thì tan. Ca phá mắt giữa quá trình thu kiểm P24 và P30. Tách phần giảm lực P22 khỏi chuyển quỹ P18. Cần tiếp tục đánh giá vị trí đứng của sáu người, chọn cạnh khi địch đổi hướng và mức đáng dùng của từng biến thể hiếm.
 
-### Rà soát sau Q9 · TR02
+### Rà soát sau Q9 · TR03
 
 Thần L75 · Tam Thiên Chiết Ảnh. Lúc chuông ngân, trận in bóng người trong miền lên đất. Né được một mặt trời đang gập vẫn có thể bị nó nghiền trúng bóng, chịu nửa lực. Mỗi bóng vỡ đúng một lần. Ba cạnh quét về tâm cách nhau 0,4 giây. Ưu tiên thân thật trên từng mặt. Bước xa dấu hơn 2 ô hoặc đánh vỡ một mắt để xóa quyền đánh bóng. Cạnh có hai đầu sống vẫn quét được thân. Bóng không hưởng lực Bế Trận.
 
@@ -21,11 +21,29 @@ Thần L75 · Tam Thiên Chiết Ảnh. Lúc chuông ngân, trận in bóng ngư
 |Boss|36.6 · 2270 / 0|39.65 · 2060 / 0|
 |Ba đợt|25.7 · 3824 / 0|29.1 · 3552 / 0|
 
-Trong 27 trận đội hình, nếu loại bước niệm và nhả, nhật ký chưa tách được sự kiện riêng của **F06, F13, P24, P28**. Một số lệnh đổi trạng thái trực tiếp. Không thể suy từ việc nhả thành công rằng hiệu quả đã xảy ra. 18 câu duyệt trên từng thẻ dẫn tới cơ chế, đánh đổi, nhật ký và phần còn thiếu. Quyết định ở mục 12 của HTML thay nhận xét cũ.
+### Kiểm chứng bổ sung · TR03
+
+Tái Nối chỉ mở rộng tầm của cặp mắt đã chọn. Sinh Nhãn ghi phần thực tích sau giới hạn quỹ. Khi đổi bộ ba đỉnh, xóa lịch sử vượt cạnh của miền cũ. Đội thử dựng mắt công và mắt thu trong cùng bộ, địch chạy vòng rồi áp sát để thử Bế Trận và Ngược Dòng.
+
+Trong HTML chọn mã rồi bấm **Có chiêu**, **Bỏ chiêu** hoặc **Phá điều kiện**. Mỗi bộ dùng cùng mô hình, Thần 100 và hạt giống 17. Cảnh dựng có thể đặt sẵn mắt, linh thể, máu hoặc vị trí để kiểm một tương tác. Cột đội thường đếm trận có sự kiện sau khi loại bước niệm và nhả, không dùng làm tần suất kích hoạt chuẩn.
+
+|Kỹ năng|Đại lượng|Có / bỏ / bị phá|Đội thường|Tình huống|
+|---|---|---|---|---|
+|F06 Tái Nối|Số cạnh nối xa|1 / 0 / 0|13/27|Hai mắt cách 6,5 ô. Đẩy đầu xa qua mốc 7 ô để chặn nối.|
+|F13 Sinh Nhãn|Quỹ mắt thu|117 / 0 / 0|18/27|Có một người bị thương trong vùng. Đội đầy máu thì mắt không tích.|
+|P24 Bế Trận|Lực thêm cạnh cuối|80 / 0 / 0|0/27|Ba mắt đứng vững ba giây. Phá đỉnh trước nhịp thu cuối để mất lực thêm.|
+|P28 Ngược Dòng|Sát thương tái nhập|120 / 0 / 0|0/27|Địch đi vòng qua góc rồi vượt cạnh khác. Lùi qua đúng cửa cũ để tránh.|
+
+**Đối chứng đội 6 người** · 18 giây, ba đợt, máu địch đợt đầu được tăng để đủ thời gian thử. Hai nút đội hình dùng cùng hạt giống và cùng hành vi địch. Số liệu tách khỏi 27 trận chuẩn.
+
+- P24 · hạt 17 · gập trời 4 lần, lần đầu ở 9.2 giây. Khi bỏ nội tại ghi nhận 0 lần.
+- P28 · hạt 17 · trúng 34 lần, lần đầu ở 5.6 giây. Khi bỏ nội tại ghi nhận 0 lần.
+
+Đo hiệu ứng theo từng vai trò ở các điều kiện trên. Tỷ lệ xuất hiện trong chiến dịch, cân bằng, mỹ thuật và thực thi Godot chưa được xác nhận.
 
 ### Đọc kết quả
 
-Mỗi thẻ có 12 mục và chỉ dẫn tra 18 câu duyệt. Trình duyệt Chromium đã mở từng thẻ ở ba cảnh giới, đổi đối chứng, chạy đội hình, thử tường và tìm kiếm ở chiều rộng 390 px. Trong HTML, chọn **Kiểm tra** để xem 19 kiểm tra cơ chế và 29 kiểm tra cấu trúc. Có thể chạy lại bằng `rerunChecks()` trong bảng điều khiển trình duyệt. Kết quả lưu trong `TR01_RECEIPT`.
+Mỗi thẻ có 12 mục và chỉ dẫn tra 18 câu duyệt. Trình duyệt Chromium đã mở từng thẻ ở ba cảnh giới, đổi đối chứng, chạy đội hình, thử tường và tìm kiếm ở chiều rộng 390 px. Trong HTML, chọn **Kiểm tra** để xem 35 kiểm tra cơ chế và 29 kiểm tra cấu trúc. Có thể chạy lại bằng `rerunChecks()` trong bảng điều khiển trình duyệt. Kết quả lưu trong `TR01_RECEIPT`.
 
 - 27 trận với sáu đệ tử, Boss đứng yên, bầy và nhiều đợt, ba cảnh giới, hạt giống 17, 73, 119. Hạt 119 tăng áp lực lên 2,1 lần. Chưa thấy sự kiện trong loạt này đối với **P24, P28**. Đã thử riêng có và thiếu điều kiện. Tần suất thực còn mở.
 - 29 × 3 × 5 lượt thử ở L1/25/50/75/100, kể cả bậc chưa mở. Thần 100 có 29 lượt so sánh giữ nguyên E. Một mã xuất hiện trong nhật ký chưa chứng minh mọi quyền và biến thể đều hoạt động. Các thử nghiệm kiểm mô hình thiết kế, chưa đo DPS chuẩn hay chạy trên Godot.

@@ -1,4 +1,4 @@
-# Chú Tu · CHU01 B4
+# Chú Tu · CHU01 B5
 
 [**Mở 29 thẻ và mô phỏng**](../../Chu_Tu_Total_Creative_Design_CHU01.html) · [Quy trình và form](../../../README.md#master-skill-production-handbook--owner-lock-2026-12-25)
 
@@ -6,7 +6,7 @@
 
 Mỗi lời chú ràng buộc người niệm và đích nhận. F03 cần đường trống tới điểm cách người neo 0,65 ô. P26 học giọng đối phương sau F05, một lời cùng loại từ nguồn khác vẫn qua. P30 chuyển phần dư sau cứu mạng, khi đòn 150 chạm người còn 100 HP ở Thần L75, quỹ 320 chi 51 và chỉ chuyển 269, giữ hạn gốc. P22 cần đồng đội khiêu khích thành công. Kịch bản tự chiến cùng phái thiếu nguồn này. Kiểm riêng bằng sự kiện được nhận và bị từ chối.
 
-### Rà soát sau Q9 · CHU01 B4
+### Rà soát sau Q9 · CHU01 B5
 
 Thần L75 · Sinh Tử Lưỡng Diện. Thiên thư mở trên đầu địch, đánh 60% tại chỗ. Sau 0,75 giây, trang sau đòi 40% nếu còn trong vòng hoặc có tên trong lời chứng. Kẻ gây hại ngoài vòng chỉ chịu một lần đủ lực khi khép sách. Chọn đồng đội có tỷ lệ máu thấp nhất lúc mở. Chỉ nhận kẻ đã làm họ mất máu trong 8 giây. Chạy khỏi bán kính 3 và cắt đường nhìn hoặc vượt 10 ô để thoát truy hồn. Người làm chứng ngã thì liên hệ mất. Một thân trong cả hai tập vẫn chỉ nhận tối đa một suất.
 
@@ -19,11 +19,25 @@ Thần L75 · Sinh Tử Lưỡng Diện. Thiên thư mở trên đầu địch, 
 |Boss|59.8 · 3188 / 0|60 · 3039 / 4714|
 |Ba đợt|35.6 · 3062 / 0|58.65 · 1537 / 0|
 
-Trong 27 trận đội hình, nếu loại bước niệm và nhả, nhật ký chưa tách được sự kiện riêng của **P22**. Một số lệnh đổi trạng thái trực tiếp. Không thể suy từ việc nhả thành công rằng hiệu quả đã xảy ra. 18 câu duyệt trên từng thẻ dẫn tới cơ chế, đánh đổi, nhật ký và phần còn thiếu. Quyết định ở mục 12 của HTML thay nhận xét cũ.
+### Kiểm chứng bổ sung · CHU01 B5
+
+Cố Kết giữ lần chọn đích chính của đòn đơn hoặc chuỗi. Đòn vùng, pha con, đích đã khóa và phép hỗ trợ không tiêu dấu. Thử cho đối thủ tự hồi trước khi đánh. Đội có một sự kiện khiêu khích từ đồng đội được chấp nhận, đội thuần Chú không tự tạo quyền này.
+
+Trong HTML chọn mã rồi bấm **Có chiêu**, **Bỏ chiêu** hoặc **Phá điều kiện**. Mỗi bộ dùng cùng mô hình, Thần 100 và hạt giống 17. Cảnh dựng có thể đặt sẵn mắt, linh thể, máu hoặc vị trí để kiểm một tương tác. Cột đội thường đếm trận có sự kiện sau khi loại bước niệm và nhả, không dùng làm tần suất kích hoạt chuẩn.
+
+|Kỹ năng|Đại lượng|Có / bỏ / bị phá|Đội thường|Tình huống|
+|---|---|---|---|---|
+|P22 Cố Kết · Thủ Ước Chân Danh|Máu giữ cho người bị nhắm|180 / 0 / 0|0/27|Đồng đội khiêu khích thành công trước một đòn đơn. Đối thủ kháng khiêu khích trong ca phá.|
+
+**Đối chứng đội 6 người** · 18 giây, ba đợt, máu địch đợt đầu được tăng để đủ thời gian thử. Hai nút đội hình dùng cùng hạt giống và cùng hành vi địch. Số liệu tách khỏi 27 trận chuẩn.
+
+- P22 · hạt 17 · giữ đích 1 lần, lần đầu ở 0.4 giây. Khi bỏ nội tại ghi nhận 0 lần.
+
+Đo hiệu ứng theo từng vai trò ở các điều kiện trên. Tỷ lệ xuất hiện trong chiến dịch, cân bằng, mỹ thuật và thực thi Godot chưa được xác nhận.
 
 ### Đọc kết quả
 
-Mỗi thẻ có 12 mục và chỉ dẫn tra 18 câu duyệt. Trình duyệt Chromium đã mở từng thẻ ở ba cảnh giới, đổi đối chứng, chạy đội hình, thử tường và tìm kiếm ở chiều rộng 390 px. Trong HTML, chọn **Kiểm tra** để xem 18 kiểm tra cơ chế và 29 kiểm tra cấu trúc. Có thể chạy lại bằng `rerunChecks()` trong bảng điều khiển trình duyệt. Kết quả lưu trong `CHU01_RECEIPT`.
+Mỗi thẻ có 12 mục và chỉ dẫn tra 18 câu duyệt. Trình duyệt Chromium đã mở từng thẻ ở ba cảnh giới, đổi đối chứng, chạy đội hình, thử tường và tìm kiếm ở chiều rộng 390 px. Trong HTML, chọn **Kiểm tra** để xem 23 kiểm tra cơ chế và 29 kiểm tra cấu trúc. Có thể chạy lại bằng `rerunChecks()` trong bảng điều khiển trình duyệt. Kết quả lưu trong `CHU01_RECEIPT`.
 
 - 27 trận với sáu đệ tử, Boss đứng yên, bầy và nhiều đợt, ba cảnh giới, hạt giống 17, 73, 119. Hạt 119 tăng áp lực lên 2,1 lần. Chưa thấy sự kiện trong loạt này đối với **P22**. Đã thử riêng có và thiếu điều kiện. Tần suất thực còn mở.
 - 29 × 3 × 5 lượt thử ở L1/25/50/75/100, kể cả bậc chưa mở. Thần 100 có 29 lượt so sánh giữ nguyên E. Một mã xuất hiện trong nhật ký chưa chứng minh mọi quyền và biến thể đều hoạt động. Các thử nghiệm kiểm mô hình thiết kế, chưa đo DPS chuẩn hay chạy trên Godot.

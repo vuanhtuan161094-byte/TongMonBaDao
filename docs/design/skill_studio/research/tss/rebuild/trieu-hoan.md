@@ -1,4 +1,4 @@
-# Triệu Hoán · TH02
+# Triệu Hoán · TH03
 
 [**Mở 29 thẻ và mô phỏng**](../../Trieu_Hoan_Total_Creative_Design_TH01.html) · [Quy trình và form](../../../README.md#master-skill-production-handbook--owner-lock-2026-12-25)
 
@@ -8,7 +8,7 @@
 
 F29 tách lực đi và về theo tỷ lệ 65/35 khi có thiên mã. Quỹ chắn tách riêng. Kiểm lệnh thu trước lúc kiếm tự tan, gọi về và tự nối lại, vỡ khiên gần và xa chủ, xe bị phá trước khi xuất phát. Mô hình thu gọn lệnh hộ tống và Bảo Linh về sói, chưa kiểm đủ các loại linh thể, hình va chạm hoặc mọi xác suất hiếm.
 
-### Rà soát sau Q9 · TH02
+### Rà soát sau Q9 · TH03
 
 Thần L75 · Nguyệt Hạ Bách Lang. Từ dấu răng thật, một lang ảnh lao qua sườn tới con mồi yếu thứ hai. Có đích phụ thì tách 40% phần khế cho bóng. Đơn đấu giữ đủ lực trên một thân. Bốn lượt trong 6 giây, cùng lịch cắn. Chọn địch ít máu nhất trong 3 ô từ vết cắn và 6 ô từ chủ. Sau 0,45 giây kiểm lại vị trí trong 0,75 ô quanh điểm chốt và trong 3 ô từ vết cắn. Rời điểm hoặc giết sói làm mất phần tách. Bóng không lập khế hay kích nội tại cắn.
 
@@ -21,13 +21,36 @@ Thần L75 · Nguyệt Hạ Bách Lang. Từ dấu răng thật, một lang ản
 |Boss|36.9 · 1480 / 0|41.25 · 1270 / 0|
 |Ba đợt|35.3 · 1736 / 0|38.35 · 1784 / 0|
 
-Trong 27 trận đội hình, nếu loại bước niệm và nhả, nhật ký chưa tách được sự kiện riêng của **F03, F06, F15, F21, P16, P22, P26, P28**. Một số lệnh đổi trạng thái trực tiếp. Không thể suy từ việc nhả thành công rằng hiệu quả đã xảy ra. 18 câu duyệt trên từng thẻ dẫn tới cơ chế, đánh đổi, nhật ký và phần còn thiếu. Quyết định ở mục 12 của HTML thay nhận xét cũ.
+### Kiểm chứng bổ sung · TH03
+
+Quy Quần ghi cả lúc phát lệnh và lúc tới nơi. Thế Vai đưa linh thể còn sống về vị trí canh trước chủ trong hai giây, vẫn giữ lịch đánh riêng. Chuyển Diện chỉ xoay nếu mục tiêu nằm ngoài cung. Đội thử chia ba người dùng sói và Bảo Linh, ba người dùng kiếm. Địch rút xa rồi quay lại.
+
+Trong HTML chọn mã rồi bấm **Có chiêu**, **Bỏ chiêu** hoặc **Phá điều kiện**. Mỗi bộ dùng cùng mô hình, Thần 100 và hạt giống 17. Cảnh dựng có thể đặt sẵn mắt, linh thể, máu hoặc vị trí để kiểm một tương tác. Cột đội thường đếm trận có sự kiện sau khi loại bước niệm và nhả, không dùng làm tần suất kích hoạt chuẩn.
+
+|Kỹ năng|Đại lượng|Có / bỏ / bị phá|Đội thường|Tình huống|
+|---|---|---|---|---|
+|F03 Quy Quần|Linh thể về tới chủ|1 / 0 / 0|27/27|Sói đang truy. Hạ sói giữa đường về để phá lần tập kết.|
+|F06 Thế Vai|Linh thể giữ chỗ|1 / 0 / 0|24/27|Kiếm bị phá, sói nhận chỗ trống. Mất cả hai con thì không ai nhận lệnh.|
+|F15 Chuyển Diện|Lực đỡ sau xoay|90 / 0 / 0|8/27|Địch đổi sườn 90°. Lách về sau lưng ngay sau khi tượng quay.|
+|F21 Hồi Trảo|Lực quạt trúng|270 / 0 / 0|1/27|Địch đuổi theo sói về. Bước ngang ra khỏi quạt trước lúc nhả.|
+|P16 Tái Hợp|Máu sói hồi|50 / 0 / 0|0/27|Sói bị thương lạc ngoài tám ô tự trở về. Chủ gọi về trước khi lạc thì mất hồi.|
+|P22 Hộ Ấn|Khiên trả về chủ|120 / 0 / 0|0/27|Phá giáp sói khi nó đứng sát chủ. Kéo ra ngoài ba ô rồi phá.|
+|P26 Hồi Linh|Máu trả về chủ|145 / 0 / 0|0/27|Kiếm đã trúng, gần hết tuổi. Phá kiếm trước lúc tự tan.|
+|P28 Cự Môn|Máu tượng hồi|37.5 / 0 / 0|1/27|Đỡ đòn cho hai người trong hai giây. Dồn cả hai đòn lên cùng người.|
+
+**Đối chứng đội 6 người** · 18 giây, ba đợt, máu địch đợt đầu được tăng để đủ thời gian thử. Hai nút đội hình dùng cùng hạt giống và cùng hành vi địch. Số liệu tách khỏi 27 trận chuẩn.
+
+- P16 · hạt 23 · hồi 1 lần, lần đầu ở 6.55 giây. Khi bỏ nội tại ghi nhận 0 lần.
+- P22 · hạt 79 · che 1 lần, lần đầu ở 17.3 giây. Khi bỏ nội tại ghi nhận 0 lần.
+- P26 · hạt 17 · hồi 3 lần, lần đầu ở 12.35 giây. Khi bỏ nội tại ghi nhận 0 lần.
+
+Đo hiệu ứng theo từng vai trò ở các điều kiện trên. Tỷ lệ xuất hiện trong chiến dịch, cân bằng, mỹ thuật và thực thi Godot chưa được xác nhận.
 
 ### Đọc kết quả
 
-Mỗi thẻ có 12 mục và chỉ dẫn tra 18 câu duyệt. Trình duyệt Chromium đã mở từng thẻ ở ba cảnh giới, đổi đối chứng, chạy đội hình, thử tường và tìm kiếm ở chiều rộng 390 px. Trong HTML, chọn **Kiểm tra** để xem 22 kiểm tra cơ chế và 29 kiểm tra cấu trúc. Có thể chạy lại bằng `rerunChecks()` trong bảng điều khiển trình duyệt. Kết quả lưu trong `TH01_RECEIPT`.
+Mỗi thẻ có 12 mục và chỉ dẫn tra 18 câu duyệt. Trình duyệt Chromium đã mở từng thẻ ở ba cảnh giới, đổi đối chứng, chạy đội hình, thử tường và tìm kiếm ở chiều rộng 390 px. Trong HTML, chọn **Kiểm tra** để xem 52 kiểm tra cơ chế và 29 kiểm tra cấu trúc. Có thể chạy lại bằng `rerunChecks()` trong bảng điều khiển trình duyệt. Kết quả lưu trong `TH01_RECEIPT`.
 
-- 27 trận với sáu đệ tử, Boss đứng yên, bầy và nhiều đợt, ba cảnh giới, hạt giống 17, 73, 119. Hạt 119 tăng áp lực lên 2,1 lần. Chưa thấy sự kiện trong loạt này đối với **P16, P22, P26, P28**. Đã thử riêng có và thiếu điều kiện. Tần suất thực còn mở.
+- 27 trận với sáu đệ tử, Boss đứng yên, bầy và nhiều đợt, ba cảnh giới, hạt giống 17, 73, 119. Hạt 119 tăng áp lực lên 2,1 lần. Chưa thấy sự kiện trong loạt này đối với **P16, P22, P26**. Đã thử riêng có và thiếu điều kiện. Tần suất thực còn mở.
 - 29 × 3 × 5 lượt thử ở L1/25/50/75/100, kể cả bậc chưa mở. Thần 100 có 29 lượt so sánh giữ nguyên E. Một mã xuất hiện trong nhật ký chưa chứng minh mọi quyền và biến thể đều hoạt động. Các thử nghiệm kiểm mô hình thiết kế, chưa đo DPS chuẩn hay chạy trên Godot.
 
 [Quy ước](README.md) · [Thẻ nền TSS10](../review/trieu-hoan.md) · [Đối chiếu TSS09](../refine/trieu-hoan.md) · [Tra K](../../SKILL_KNOWLEDGE_MASTER_INDEX_R19.md)
